@@ -1,0 +1,68 @@
+{
+  "note": "Public health insurance policy documents published by Indian insurers. They are downloaded at build time from the listed URLs and are not redistributed in this repository. sha256 values are filled in by scripts/fetch_corpus.py on first download.",
+  "documents": [
+    {
+      "doc_id": "hdfc_arogya_sanjeevani_pw",
+      "insurer": "HDFC ERGO General Insurance",
+      "product": "Arogya Sanjeevani Policy (retail)",
+      "kind": "policy_wording",
+      "url": "https://www.hdfcergo.com/docs/default-source/downloads/policy-wordings/health/arogya-sanjeevani-policy-retail-pw.pdf",
+      "sha256": "317a5d6e8ce1e72117132779462ec6276b7fd06758767b92a56d5da74b8b0d25",
+      "pages": 29
+    },
+    {
+      "doc_id": "hdfc_optima_secure_pw",
+      "insurer": "HDFC ERGO General Insurance",
+      "product": "my:Optima Secure",
+      "kind": "policy_wording",
+      "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+      "sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+      "pages": 53
+    },
+    {
+      "doc_id": "hdfc_optima_secure_cis",
+      "insurer": "HDFC ERGO General Insurance",
+      "product": "my:Optima Secure",
+      "kind": "customer_information_sheet",
+      "url": "https://customer-portal-assets.hdfcergo.com/documents/CIS_Website_myOptimaSecure-751325733632.pdf",
+      "sha256": "ce6e33e8e3780b2d7f95108ca397ddd4eb42cb174cf2ad0121584225af8fbce1",
+      "pages": 8
+    },
+    {
+      "doc_id": "star_family_health_optima_pw",
+      "insurer": "Star Health and Allied Insurance",
+      "product": "Family Health Optima Insurance Plan",
+      "kind": "policy_wording",
+      "url": "https://s3.ap-south-1.amazonaws.com/ditto-partners/Family_Health_Optima_Policy_Wording_b9753cb4f0.pdf",
+      "sha256": "6a1d9b25a0d3029206f216436d4cc97cb3f40521f03b27599bd3206ec707be32",
+      "pages": 35
+    },
+    {
+      "doc_id": "niva_reassure2_pw",
+      "insurer": "Niva Bupa Health Insurance",
+      "product": "ReAssure 2.0",
+      "kind": "policy_wording",
+      "url": "https://www.nivabupa.com/content/dam/nivabupa/PDF/reassure-2-0/ReAssure%202.0%20-%20Policy%20Wording.pdf",
+      "sha256": "f187fca7e07842dfff3ef788790465f7d39c857add3a20750e2072be4005b399",
+      "pages": 24
+    },
+    {
+      "doc_id": "care_supreme_pw",
+      "insurer": "Care Health Insurance",
+      "product": "Care Supreme",
+      "kind": "policy_wording",
+      "url": "https://s3.ap-south-1.amazonaws.com/ditto-partners/Care_Supreme_Policy_Wording_dd859b2a9f.pdf",
+      "sha256": "1b1eea97989a76090767482093e663af04f8cadbd122b5f845b0b7144c6083d2",
+      "pages": 83
+    },
+    {
+      "doc_id": "tata_medicare_pw",
+      "insurer": "Tata AIG General Insurance",
+      "product": "MediCare",
+      "kind": "policy_wording",
+      "url": "https://www.tataaig.com/s3/tata_aig_medicare_policy_wordings_a9aaf64d8b.pdf",
+      "sha256": "e55f93cb36eb8262918325b0caf4432e331e75b15b3d4c5a3eb7ded809c77269",
+      "pages": 49
+    }
+  ]
+}

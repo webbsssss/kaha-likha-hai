@@ -1,0 +1,19 @@
+# environments
+.venv/
+__pycache__/
+*.pyc
+
+# third-party documents and derived images: rebuilt by scripts/fetch_corpus.py and scripts/prepare_pages.py
+data/pdfs/
+data/pages/
+data/pages.jsonl
+
+# local logs and caches
+results/logs/
+*.part
+.cache/
+
+# secrets
+.env
+*.token
+kaggle.json
