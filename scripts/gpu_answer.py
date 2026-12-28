@@ -391,6 +391,7 @@ def main() -> int:
         if a.job_regex:
             rx = re.compile(a.job_regex)
             jobs = [j for j in jobs if rx.search(j[0])]
+        jobs.sort(key=lambda j: j[0].split("|")[3] != "en")   # English first: the core comparison finishes first
         log(f"{len(jobs)} answer jobs selected")
         run_answers(jobs, ranks, texts, corpus, mmlb, data, out, a.patram, a.max_minutes)
     log("done")

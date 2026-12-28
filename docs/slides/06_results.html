@@ -1,0 +1,46 @@
+<html><head><meta charset='utf-8'><style>
+* { box-sizing: border-box; }
+body { margin: 0; width: 1920px; height: 1080px; font-family: 'Segoe UI', 'Nirmala UI', sans-serif; color: #10231b;
+       background: #f6f4ee; overflow: hidden; }
+.dark { background: #0b3d2e; color: #fff; }
+.wrap { padding: 80px 110px; height: 100%; display: flex; flex-direction: column; }
+h1 { font-size: 92px; margin: 0 0 24px; font-weight: 700; letter-spacing: -1px; }
+h2 { font-size: 64px; margin: 0 0 40px; font-weight: 700; }
+p, li { font-size: 40px; line-height: 1.35; }
+.big { font-size: 120px; font-weight: 800; color: #c0392b; line-height: 1; }
+.sub { font-size: 44px; opacity: .85; }
+.tag { display: inline-block; background: #e8b500; color: #10231b; padding: 8px 22px; border-radius: 40px;
+       font-size: 30px; font-weight: 700; margin-right: 14px; }
+.row { display: flex; gap: 60px; align-items: stretch; flex: 1; }
+.card { background: #fff; border-radius: 22px; padding: 40px 44px; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+.flow { display: flex; gap: 26px; align-items: center; margin-top: 30px; }
+.step { background: #fff; border-radius: 20px; padding: 30px; width: 380px; min-height: 300px;
+        box-shadow: 0 8px 30px rgba(0,0,0,.08); font-size: 32px; line-height: 1.3; }
+.step b { display: block; font-size: 38px; margin-bottom: 12px; color: #0b3d2e; }
+.arrow { font-size: 70px; color: #0b3d2e; }
+table { border-collapse: collapse; width: 100%; font-size: 34px; }
+td, th { padding: 18px 22px; border-bottom: 2px solid #ddd8cc; text-align: left; }
+th { font-size: 30px; color: #5b6b63; font-weight: 600; }
+td.num { font-weight: 800; font-size: 40px; text-align: right; white-space: nowrap; }
+.good { color: #1a7f37; } .bad { color: #c0392b; }
+.foot { margin-top: auto; font-size: 26px; opacity: .7; }
+.q { font-size: 50px; font-weight: 700; margin-bottom: 26px; }
+.a { font-size: 44px; border-left: 10px solid #1a7f37; padding-left: 26px; margin: 20px 0; }
+.nf { border-left-color: #e8b500; }
+.pageimg { height: 940px; border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.18); }
+</style></head><body class=''><div class='wrap'>
+<h2>Tested on 281 pages of 7 real policies, each also as a phone photo</h2>
+<table>
+<tr><th>What we measured (77 questions in Hindi + English; 11 not answerable)</th><th></th><th style='text-align:right'>Result</th></tr>
+<tr><td>Numbers on the page kept, phone photo: classic OCR (RapidOCR) → Patram 1.5</td><td></td>
+    <td class='num'><span class='bad'>70%</span> → <span class='good'>96%</span></td></tr>
+<tr><td>Right page in top 3, phone photo, English question (fused search)</td><td></td><td class='num good'>n/a</td></tr>
+<tr><td>Same, Hindi question (translated → found)</td><td></td><td class='num'>n/a</td></tr>
+<tr><td>Correct answers on photos, same pages: Patram reads image vs Patram reads OCR text</td><td></td>
+    <td class='num'><span class='good'>n/a</span> vs <span class='bad'>n/a</span></td></tr>
+<tr><td>Says “not written here” when the policy doesn't say it</td><td></td><td class='num good'>n/a</td></tr>
+<tr><td>Public benchmark MMLongBench-Doc (6 docs, 59 Q): correct · correct “not found”</td><td></td>
+    <td class='num'>39% · 60%</td></tr>
+<tr><td>Speed and cost to read a page (2x T4, fp16)</td><td></td><td class='num'>19 s · $3.78/1,000 pages</td></tr>
+</table>
+<p class='foot'>95% intervals, per-question results and one command to reproduce everything: python evaluate.py</p></div></body></html>
