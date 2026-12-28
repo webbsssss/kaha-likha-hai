@@ -17,6 +17,17 @@ def main() -> None:
     fail = json.loads((ROOT / "results" / "failures.json").read_text(encoding="utf-8")) \
         if (ROOT / "results" / "failures.json").exists() else {}
     counts = (fail.get("insurance|F1|photo|en") or fail.get("insurance|P1|photo|en") or {}).get("counts", {})
+    live_line = ""
+    pt = ROOT / "results" / "kaggle" / "kahaan-pipeline-test" / "pipeline_test.json"
+    if pt.exists():
+        res = json.loads(pt.read_text(encoding="utf-8"))
+        answers = res.get("pdf_answers", [])
+        shown = "; ".join(f"“{r['question'][:48]}” → {('p' + r['cited_page'].split('#p')[1] + ': ') if r.get('cited_page') and r.get('found') else ''}"
+                          f"{r['answer'][:70]}" for r in answers)
+        live_line = (f"\n**Live system test** (`kahaan/pipeline.py`, the code behind `app.py --live`, `ask.py` and the "
+                     f"notebook, on Kaggle 2× T4): models loaded in {res.get('load_s')} s; Patram read 12 pages of the "
+                     f"public Arogya Sanjeevani PDF in {res.get('read_pdf_s')} s; answers: {shown}. "
+                     f"Full output: `results/kaggle/kahaan-pipeline-test/pipeline_test.json`.")
     block = f"""<!-- RESULTS -->
 All numbers below are printed by `python evaluate.py` from the files in `results/` (95% bootstrap intervals in the
 output). 66 answerable + 11 unanswerable questions; 281 pages; phone photos simulated.
@@ -64,6 +75,7 @@ two T4s; a 50-page policy is indexed once in about {h['minutes_50_pages']} minut
 
 **Failures (main pipeline, photos):** {", ".join(f"{n} {k}" for k, n in counts.items()) or "see results/failures.json"}.
 Examples with pages: `python scripts/failures.py`.
+{live_line}
 <!-- /RESULTS -->"""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     glance = f"""<!-- GLANCE -->

@@ -109,6 +109,7 @@ two T4s; a 50-page policy is indexed once in about 16 minutes.
 
 **Failures (main pipeline, photos):** see results/failures.json.
 Examples with pages: `python scripts/failures.py`.
+
 <!-- /RESULTS -->
 
 ## Reproduce
