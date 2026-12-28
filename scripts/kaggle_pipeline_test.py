@@ -81,11 +81,17 @@ qs = ["How much is covered for cataract surgery?",
       "For how many days after discharge are expenses covered?",
       "What is the yearly premium for a 40-year-old with Rs 5 lakh cover?"]
 out["pdf_answers"] = []
-for q in qs:
+from kaha.highlight import highlight
+for i, q in enumerate(qs):
     r = pipe.ask(q)
     r.pop("cited_image", None)
+    if r["found"] and r.get("cited_page"):
+        img, ok = highlight(pdf, int(r["cited_page"].split("#p")[1]), r.get("quote", ""))
+        img.save(f"/kaggle/working/answer_{i}_page.png")
+        r["quote_boxed"] = ok
+    r["gpu_gb_after"] = [round(torch.cuda.max_memory_allocated(d) / 2**30, 2) for d in range(torch.cuda.device_count())]
     out["pdf_answers"].append(r)
-    print(json.dumps(r, ensure_ascii=False)[:600], flush=True)
+    print(json.dumps(r, ensure_ascii=False)[:700], flush=True)
 photos = sorted(glob.glob("/kaggle/input/**/photo/hdfc_arogya_sanjeevani_pw/p00[789].jpg", recursive=True))
 if photos:
     t0 = time.time()
@@ -141,7 +147,7 @@ def main() -> None:
                                    encoding="utf-8")
     meta = {"id": f"{user}/{name}", "title": name, "code_file": "run.py", "language": "python", "kernel_type": "script",
             "is_private": True, "enable_gpu": True, "enable_internet": True,
-            "dataset_sources": [f"{user}/{DATASET}", f"{user}/kaha-inputs"], "competition_sources": [],
+            "dataset_sources": [f"{user}/{DATASET}", f"{user}/kahaan-inputs"]  # Kaggle dataset made before the rename, "competition_sources": [],
             "kernel_sources": []}
     (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(kaggle("kernels", "push", "-p", str(folder), "--accelerator", "NvidiaTeslaT4", "-t", "3600", check=False)

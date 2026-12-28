@@ -16,7 +16,11 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from kaha.search import BM25, rrf
+# Must be set before CUDA starts: lets PyTorch reuse freed blocks, so Param2 fits beside Patram on 16 GB cards.
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+
+from kaha.search import BM25, rrf  # noqa: E402
+EMBED_BATCH = 4          # pages per Param2 call: keeps peak memory low next to Patram on a 16 GB T4
 
 PATRAM = ("bharatgenai/Patram1.5-7B", "02bef1fe7f87ee19288aacca852a7314567e3d96")
 PARAM2 = ("bharatgenai/Param2-Embedding-1.4B", "96ba7c9b464f438c46392ec3b8e7c2610d0a18f9")
@@ -95,14 +99,21 @@ class Pipeline:
             extra["max_memory"] = {i: f"{int(tot[i] - (6 if i == 0 else 4.5))}GiB" for i in range(n_gpu)}
         patram = AutoModelForImageTextToText.from_pretrained(p, trust_remote_code=True, dtype=dtype,
                                                              device_map="auto", **extra, **kw).eval()
+
+        def roomiest() -> str:
+            free = [torch.cuda.mem_get_info(i)[0] for i in range(n_gpu)]
+            return f"cuda:{max(range(n_gpu), key=lambda i: free[i])}"
+
         p, kw = src(param2_path, PARAM2)
         emb_tok = AutoTokenizer.from_pretrained(p, trust_remote_code=True, **kw)
-        last = f"cuda:{n_gpu - 1}"
-        embedder = AutoModel.from_pretrained(p, trust_remote_code=True, dtype=torch.float16, **kw).to(last).eval()
+        embedder = AutoModel.from_pretrained(p, trust_remote_code=True, dtype=torch.float16,
+                                             **kw).to(roomiest()).eval()
         to_en = to_hi = None
         if translate:
-            to_en = Translator(*src(indic_en_path, INDIC_EN), src_lang="hin_Deva", tgt_lang="eng_Latn", device=last)
-            to_hi = Translator(*src(en_indic_path, EN_INDIC), src_lang="eng_Latn", tgt_lang="hin_Deva", device=last)
+            to_en = Translator(*src(indic_en_path, INDIC_EN), src_lang="hin_Deva", tgt_lang="eng_Latn",
+                               device=roomiest())
+            to_hi = Translator(*src(en_indic_path, EN_INDIC), src_lang="eng_Latn", tgt_lang="hin_Deva",
+                               device=roomiest())
         return cls(patram, proc, embedder, emb_tok, to_en, to_hi)
 
     # ------------------------------------------------------------------ Patram calls
@@ -137,10 +148,12 @@ class Pipeline:
         """Fused index, the best setting in our evaluation: BM25 over Patram's card + the page text,
         Param2-Embedding over the page text (falls back to the card when a page has no text)."""
         import numpy as np
+        import torch
 
         self.lib.pages = pages
         dense_texts = [p.text if p.text.strip() else p.card for p in pages]
-        vecs = [self._embed(dense_texts[i:i + 16], query=False) for i in range(0, len(pages), 16)]
+        torch.cuda.empty_cache()
+        vecs = [self._embed(dense_texts[i:i + EMBED_BATCH], query=False) for i in range(0, len(pages), EMBED_BATCH)]
         self.lib.vecs = np.concatenate(vecs) if vecs else None
         self.lib.bm25 = BM25({p.page_id: p.search_text for p in pages})
 
