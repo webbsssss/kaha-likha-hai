@@ -17,3 +17,6 @@ results/logs/
 .env
 *.token
 kaggle.json
+
+# gated model files (downloaded with your HF login)
+data/patram_small/
