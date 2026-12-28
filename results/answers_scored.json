@@ -33,9 +33,4765 @@
    ],
    "seconds": 19.984915254237286,
    "n": 59
+  },
+  "MMLongBench|P3|mmlb|en": {
+   "correct": [
+    0.22727272727272727,
+    0.11363636363636363,
+    0.3409090909090909
+   ],
+   "cited_ok": [
+    0.36363636363636365,
+    0.22727272727272727,
+    0.5
+   ],
+   "retrieved_gold": [
+    0.6363636363636364,
+    0.5,
+    0.7727272727272727
+   ],
+   "false_abstain": [
+    0.4772727272727273,
+    0.3409090909090909,
+    0.6136363636363636
+   ],
+   "silent_error": [
+    0.3050847457627119,
+    0.1864406779661017,
+    0.423728813559322
+   ],
+   "abstain_ok": [
+    0.6666666666666666,
+    0.4,
+    0.8666666666666667
+   ],
+   "seconds": 4.676101694915254,
+   "n": 59
+  },
+  "insurance|P2|clean|en": {
+   "correct": [
+    0.7575757575757576,
+    0.6515151515151515,
+    0.8636363636363636
+   ],
+   "cited_ok": [
+    0.696969696969697,
+    0.5757575757575758,
+    0.803030303030303
+   ],
+   "retrieved_gold": [
+    0.8939393939393939,
+    0.8181818181818182,
+    0.9696969696969697
+   ],
+   "false_abstain": [
+    0.10606060606060606,
+    0.045454545454545456,
+    0.18181818181818182
+   ],
+   "silent_error": [
+    0.11688311688311688,
+    0.05194805194805195,
+    0.19480519480519481
+   ],
+   "abstain_ok": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "seconds": 6.500649350649351,
+   "n": 77
+  },
+  "insurance|P2|photo|en": {
+   "correct": [
+    0.6515151515151515,
+    0.5454545454545454,
+    0.7575757575757576
+   ],
+   "cited_ok": [
+    0.5303030303030303,
+    0.4090909090909091,
+    0.6515151515151515
+   ],
+   "retrieved_gold": [
+    0.803030303030303,
+    0.7121212121212122,
+    0.8939393939393939
+   ],
+   "false_abstain": [
+    0.13636363636363635,
+    0.06060606060606061,
+    0.22727272727272727
+   ],
+   "silent_error": [
+    0.18181818181818182,
+    0.09090909090909091,
+    0.2727272727272727
+   ],
+   "abstain_ok": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "seconds": 6.552987012987013,
+   "n": 77
+  },
+  "insurance|P3|clean|en": {
+   "correct": [
+    0.8181818181818182,
+    0.7272727272727273,
+    0.9090909090909091
+   ],
+   "cited_ok": [
+    0.7424242424242424,
+    0.6363636363636364,
+    0.8484848484848485
+   ],
+   "retrieved_gold": [
+    0.9242424242424242,
+    0.8484848484848485,
+    0.9848484848484849
+   ],
+   "false_abstain": [
+    0.09090909090909091,
+    0.030303030303030304,
+    0.16666666666666666
+   ],
+   "silent_error": [
+    0.07792207792207792,
+    0.025974025974025976,
+    0.14285714285714285
+   ],
+   "abstain_ok": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "seconds": 6.492987012987013,
+   "n": 77
   }
  },
  "detail": [
+  {
+   "job": "AS01|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "2% of the sum insured subject to maximum of Rs.5000/-, per day",
+   "cited": "hdfc_arogya_sanjeevani_pw#p7",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p6",
+    "hdfc_arogya_sanjeevani_pw#p21"
+   ]
+  },
+  {
+   "job": "AS01|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "2% of the sum insured subject to a maximum of Rs.5000/- per day",
+   "cited": "hdfc_arogya_sanjeevani_pw#p7",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p24",
+    "hdfc_arogya_sanjeevani_pw#p2"
+   ]
+  },
+  {
+   "job": "AS01|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "2% of the sum insured subject to maximum of Rs.5000/-, per day",
+   "cited": "hdfc_arogya_sanjeevani_pw#p7",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p6"
+   ]
+  },
+  {
+   "job": "AS02|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "5% of sum insured subject to maximum of Rs.10,000/- per day",
+   "cited": "hdfc_arogya_sanjeevani_pw#p4",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p4",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p3"
+   ]
+  },
+  {
+   "job": "AS02|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "Rs.10,000/-",
+   "cited": "hdfc_arogya_sanjeevani_pw#p4",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p4",
+    "hdfc_arogya_sanjeevani_pw#p25",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ]
+  },
+  {
+   "job": "AS02|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "5% of sum insured subject to maximum of Rs.10,000/- per day",
+   "cited": "hdfc_arogya_sanjeevani_pw#p4",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p4",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p3"
+   ]
+  },
+  {
+   "job": "AS03|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Up to 25% of Sum Insured or Rs.40,000/-, whichever is lower, per eye, under one policy year",
+   "cited": "hdfc_arogya_sanjeevani_pw#p21",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ]
+  },
+  {
+   "job": "AS03|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p10",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p10",
+    "hdfc_arogya_sanjeevani_pw#p11",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ]
+  },
+  {
+   "job": "AS03|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Up to 25% of Sum Insured or Rs.40,000/-, whichever is lower, per eye, under one policy year",
+   "cited": "hdfc_arogya_sanjeevani_pw#p8",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p21"
+   ]
+  },
+  {
+   "job": "AS04|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "36 Months waiting period",
+   "cited": "hdfc_arogya_sanjeevani_pw#p21",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p10"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p10",
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p21"
+   ]
+  },
+  {
+   "job": "AS04|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "36Monthswaitingperiod 1.Cataract and age related eye ailments",
+   "cited": "hdfc_arogya_sanjeevani_pw#p10",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p10"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p10",
+    "hdfc_arogya_sanjeevani_pw#p15",
+    "hdfc_arogya_sanjeevani_pw#p9"
+   ]
+  },
+  {
+   "job": "AS04|P3|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "36 Months waiting period",
+   "cited": "hdfc_arogya_sanjeevani_pw#p10",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p10"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p10",
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p21"
+   ]
+  },
+  {
+   "job": "AS05|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "30 days",
+   "cited": "hdfc_arogya_sanjeevani_pw#p8",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p4",
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ]
+  },
+  {
+   "job": "AS05|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "30 days",
+   "cited": "hdfc_arogya_sanjeevani_pw#p5",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p4",
+    "hdfc_arogya_sanjeevani_pw#p5",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ]
+  },
+  {
+   "job": "AS05|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "30 days",
+   "cited": "hdfc_arogya_sanjeevani_pw#p8",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p4",
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p5"
+   ]
+  },
+  {
+   "job": "AS06|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "60 days",
+   "cited": "hdfc_arogya_sanjeevani_pw#p21",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p4"
+   ]
+  },
+  {
+   "job": "AS06|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p12",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p12",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p4"
+   ]
+  },
+  {
+   "job": "AS06|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "60 days",
+   "cited": "hdfc_arogya_sanjeevani_pw#p19",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p19",
+    "hdfc_arogya_sanjeevani_pw#p9",
+    "hdfc_arogya_sanjeevani_pw#p21"
+   ]
+  },
+  {
+   "job": "AS07|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p23",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p23",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p26"
+   ]
+  },
+  {
+   "job": "AS07|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rs.2000/-per hospitalisation",
+   "cited": "hdfc_arogya_sanjeevani_pw#p7",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p23",
+    "hdfc_arogya_sanjeevani_pw#p2"
+   ]
+  },
+  {
+   "job": "AS07|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rs.2000/- per hospitalisation",
+   "cited": "hdfc_arogya_sanjeevani_pw#p7",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p23",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ]
+  },
+  {
+   "job": "AS08|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "50% of Sum Insured",
+   "cited": "hdfc_arogya_sanjeevani_pw#p8",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p21"
+   ]
+  },
+  {
+   "job": "AS08|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "50% of Sum Insured",
+   "cited": "hdfc_arogya_sanjeevani_pw#p8",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p10",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ]
+  },
+  {
+   "job": "AS08|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "50% of Sum Insured",
+   "cited": "hdfc_arogya_sanjeevani_pw#p8",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p10"
+   ]
+  },
+  {
+   "job": "AS09|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "hdfc_arogya_sanjeevani_pw#p10",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p9"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p10",
+    "hdfc_arogya_sanjeevani_pw#p9",
+    "hdfc_arogya_sanjeevani_pw#p5"
+   ]
+  },
+  {
+   "job": "AS09|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "hdfc_arogya_sanjeevani_pw#p9",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p9"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p9",
+    "hdfc_arogya_sanjeevani_pw#p10",
+    "hdfc_arogya_sanjeevani_pw#p6"
+   ]
+  },
+  {
+   "job": "AS09|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "hdfc_arogya_sanjeevani_pw#p10",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p9"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p10",
+    "hdfc_arogya_sanjeevani_pw#p9",
+    "hdfc_arogya_sanjeevani_pw#p5"
+   ]
+  },
+  {
+   "job": "AS10|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "5%",
+   "cited": "hdfc_arogya_sanjeevani_pw#p22",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p20"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p22",
+    "hdfc_arogya_sanjeevani_pw#p19",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ]
+  },
+  {
+   "job": "AS10|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "5%",
+   "cited": "hdfc_arogya_sanjeevani_pw#p22",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p20"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p13",
+    "hdfc_arogya_sanjeevani_pw#p22",
+    "hdfc_arogya_sanjeevani_pw#p14"
+   ]
+  },
+  {
+   "job": "AS10|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "5%",
+   "cited": "hdfc_arogya_sanjeevani_pw#p20",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p20"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p20",
+    "hdfc_arogya_sanjeevani_pw#p16",
+    "hdfc_arogya_sanjeevani_pw#p19"
+   ]
+  },
+  {
+   "job": "AS11|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "Medical treatment expenses traceable to childbirth (including complicated deliveries and expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period.",
+   "cited": "hdfc_arogya_sanjeevani_pw#p12",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p12"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p12",
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ]
+  },
+  {
+   "job": "AS11|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p12",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p12"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p12",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p4"
+   ]
+  },
+  {
+   "job": "AS11|P3|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "i. Medical treatment expenses traceable to childbirth (including complicated deliveries and caesarean sections incurred during hospitalization) except ectopic pregnancy; ii. expenses towards miscarriage (unless due to an accident) and lawful medical termination of pregnancy during the policy period.",
+   "cited": "hdfc_arogya_sanjeevani_pw#p12",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p12"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p12",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ]
+  },
+  {
+   "job": "AS12|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "7 days",
+   "cited": "hdfc_arogya_sanjeevani_pw#p15",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p15"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p15",
+    "hdfc_arogya_sanjeevani_pw#p14",
+    "hdfc_arogya_sanjeevani_pw#p16"
+   ]
+  },
+  {
+   "job": "AS12|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "30 days",
+   "cited": "hdfc_arogya_sanjeevani_pw#p15",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p15"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p15",
+    "hdfc_arogya_sanjeevani_pw#p9",
+    "hdfc_arogya_sanjeevani_pw#p19"
+   ]
+  },
+  {
+   "job": "AS12|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "thirty days",
+   "cited": "hdfc_arogya_sanjeevani_pw#p15",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p15"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p15",
+    "hdfc_arogya_sanjeevani_pw#p14",
+    "hdfc_arogya_sanjeevani_pw#p16"
+   ]
+  },
+  {
+   "job": "AS13|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p8",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p13"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p5",
+    "hdfc_arogya_sanjeevani_pw#p13"
+   ]
+  },
+  {
+   "job": "AS13|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p5",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p13"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p5",
+    "hdfc_arogya_sanjeevani_pw#p4",
+    "hdfc_arogya_sanjeevani_pw#p12"
+   ]
+  },
+  {
+   "job": "AS13|P3|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p8",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p13"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p13",
+    "hdfc_arogya_sanjeevani_pw#p5"
+   ]
+  },
+  {
+   "job": "AS14|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p12",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p12"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p12",
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p11"
+   ]
+  },
+  {
+   "job": "AS14|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p11",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p12"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p11",
+    "hdfc_arogya_sanjeevani_pw#p8",
+    "hdfc_arogya_sanjeevani_pw#p7"
+   ]
+  },
+  {
+   "job": "AS14|P3|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p12",
+   "gold": [
+    "hdfc_arogya_sanjeevani_pw#p12"
+   ],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p12",
+    "hdfc_arogya_sanjeevani_pw#p11",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ]
+  },
+  {
+   "job": "AS15|P2|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p21",
+   "gold": [],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p6",
+    "hdfc_arogya_sanjeevani_pw#p15"
+   ]
+  },
+  {
+   "job": "AS15|P2|photo|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p21",
+   "gold": [],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p6"
+   ]
+  },
+  {
+   "job": "AS15|P3|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p21",
+   "gold": [],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p21",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p15"
+   ]
+  },
+  {
+   "job": "AS16|P2|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p9",
+   "gold": [],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p9",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p21"
+   ]
+  },
+  {
+   "job": "AS16|P2|photo|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p9",
+   "gold": [],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p9",
+    "hdfc_arogya_sanjeevani_pw#p19",
+    "hdfc_arogya_sanjeevani_pw#p15"
+   ]
+  },
+  {
+   "job": "AS16|P3|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_arogya_sanjeevani_pw#p9",
+   "gold": [],
+   "top_pages": [
+    "hdfc_arogya_sanjeevani_pw#p9",
+    "hdfc_arogya_sanjeevani_pw#p7",
+    "hdfc_arogya_sanjeevani_pw#p8"
+   ]
+  },
+  {
+   "job": "OS01|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Upto 1% of Base Sum Insured per day",
+   "cited": "hdfc_optima_secure_pw#p12",
+   "gold": [
+    "hdfc_optima_secure_pw#p11"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p12",
+    "hdfc_optima_secure_cis#p6",
+    "hdfc_optima_secure_pw#p25"
+   ]
+  },
+  {
+   "job": "OS01|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Single Private Room Section B.I.1. Shared Room 3. Upto 1% of Base Sum Insured perday ICU limits .AtActuals Section Optional Covers: Upto2% of Base Sum Insured per day",
+   "cited": "hdfc_optima_secure_cis#p6",
+   "gold": [
+    "hdfc_optima_secure_pw#p11"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_cis#p6",
+    "hdfc_optima_secure_pw#p12",
+    "hdfc_optima_secure_pw#p25"
+   ]
+  },
+  {
+   "job": "OS01|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Single Private room (default in Optima Select plan) to At Actuals",
+   "cited": "hdfc_optima_secure_pw#p25",
+   "gold": [
+    "hdfc_optima_secure_pw#p11"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p12",
+    "hdfc_optima_secure_pw#p26",
+    "hdfc_optima_secure_pw#p25"
+   ]
+  },
+  {
+   "job": "OS02|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "180 days",
+   "cited": "hdfc_optima_secure_pw#p13",
+   "gold": [
+    "hdfc_optima_secure_pw#p13",
+    "hdfc_optima_secure_pw#p50"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p13",
+    "hdfc_optima_secure_cis#p2",
+    "hdfc_optima_secure_pw#p26"
+   ]
+  },
+  {
+   "job": "OS02|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "180 days",
+   "cited": "hdfc_optima_secure_pw#p26",
+   "gold": [
+    "hdfc_optima_secure_pw#p13",
+    "hdfc_optima_secure_pw#p50"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_cis#p2",
+    "hdfc_optima_secure_pw#p26",
+    "hdfc_optima_secure_pw#p30"
+   ]
+  },
+  {
+   "job": "OS02|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "180 days",
+   "cited": "hdfc_optima_secure_pw#p26",
+   "gold": [
+    "hdfc_optima_secure_pw#p13",
+    "hdfc_optima_secure_pw#p50"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p26",
+    "hdfc_optima_secure_pw#p13",
+    "hdfc_optima_secure_pw#p43"
+   ]
+  },
+  {
+   "job": "OS03|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "hdfc_optima_secure_pw#p7",
+   "gold": [
+    "hdfc_optima_secure_cis#p5",
+    "hdfc_optima_secure_pw#p28"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p7",
+    "hdfc_optima_secure_pw#p25",
+    "hdfc_optima_secure_pw#p28"
+   ]
+  },
+  {
+   "job": "OS03|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "hdfc_optima_secure_pw#p28",
+   "gold": [
+    "hdfc_optima_secure_cis#p5",
+    "hdfc_optima_secure_pw#p28"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p29",
+    "hdfc_optima_secure_pw#p28",
+    "hdfc_optima_secure_pw#p10"
+   ]
+  },
+  {
+   "job": "OS03|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "hdfc_optima_secure_pw#p28",
+   "gold": [
+    "hdfc_optima_secure_cis#p5",
+    "hdfc_optima_secure_pw#p28"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p7",
+    "hdfc_optima_secure_pw#p28",
+    "hdfc_optima_secure_pw#p29"
+   ]
+  },
+  {
+   "job": "OS04|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "hdfc_optima_secure_pw#p28",
+   "gold": [
+    "hdfc_optima_secure_pw#p30"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_cis#p8",
+    "hdfc_optima_secure_pw#p28",
+    "hdfc_optima_secure_pw#p10"
+   ]
+  },
+  {
+   "job": "OS04|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_optima_secure_pw#p37",
+   "gold": [
+    "hdfc_optima_secure_pw#p30"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p37",
+    "hdfc_optima_secure_cis#p8",
+    "hdfc_optima_secure_pw#p28"
+   ]
+  },
+  {
+   "job": "OS04|P3|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "hdfc_optima_secure_pw#p28",
+   "gold": [
+    "hdfc_optima_secure_pw#p30"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p28",
+    "hdfc_optima_secure_pw#p10",
+    "hdfc_optima_secure_cis#p8"
+   ]
+  },
+  {
+   "job": "OS05|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "thirty days",
+   "cited": "hdfc_optima_secure_pw#p35",
+   "gold": [
+    "hdfc_optima_secure_cis#p7",
+    "hdfc_optima_secure_pw#p35"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p35",
+    "hdfc_optima_secure_pw#p37",
+    "hdfc_optima_secure_pw#p4"
+   ]
+  },
+  {
+   "job": "OS05|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "thirty days",
+   "cited": "hdfc_optima_secure_pw#p35",
+   "gold": [
+    "hdfc_optima_secure_cis#p7",
+    "hdfc_optima_secure_pw#p35"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p35",
+    "hdfc_optima_secure_pw#p37",
+    "hdfc_optima_secure_cis#p8"
+   ]
+  },
+  {
+   "job": "OS05|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "thirty days",
+   "cited": "hdfc_optima_secure_pw#p35",
+   "gold": [
+    "hdfc_optima_secure_cis#p7",
+    "hdfc_optima_secure_pw#p35"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p35",
+    "hdfc_optima_secure_pw#p37",
+    "hdfc_optima_secure_pw#p4"
+   ]
+  },
+  {
+   "job": "OS06|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Maximum of Sum Insured as specified in the Policy Schedule",
+   "cited": "hdfc_optima_secure_pw#p15",
+   "gold": [
+    "hdfc_optima_secure_pw#p15"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p15",
+    "hdfc_optima_secure_pw#p24",
+    "hdfc_optima_secure_cis#p2"
+   ]
+  },
+  {
+   "job": "OS06|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "{\"answer\": \"The air ambulance is covered only if advised in writing by a Medical Practitioner, medically necessary treatment is not available at the location where the Insured Person is situated at the time of emergency, the air ambulance provider is a registered entity in India (except Section B-2.9 (Global Health Cover (Emergency Treatments Only)) and Section B-2.10 (Global Health Cover (Emergency and Planned Treatments Only)), the Insured Person is in India and the treatment is taken in India only (except Section B-2.9 (Global Health Cover (Emergency Treatments Only)) and Section B-2.10 (Global Health Cover (Emergency and Planned Treatments Only))), and the amount specified in the Policy schedule against this benefit denotes the Company's maximum liability in respect to the benefit and shall not reduce the Sum Insured of the policy.\", \"page\": 1, \"quote\": \"The Company shall indemnify expenses incurred by the Insured Person during the Policy",
+   "cited": null,
+   "gold": [
+    "hdfc_optima_secure_pw#p15"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p15",
+    "hdfc_optima_secure_cis#p2",
+    "hdfc_optima_secure_pw#p24"
+   ]
+  },
+  {
+   "job": "OS06|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Maximum of Sum Insured as specified in the Policy Schedule",
+   "cited": "hdfc_optima_secure_pw#p15",
+   "gold": [
+    "hdfc_optima_secure_pw#p15"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p15",
+    "hdfc_optima_secure_pw#p24",
+    "hdfc_optima_secure_pw#p21"
+   ]
+  },
+  {
+   "job": "OS07|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "An additional amount as specified in the Policy Schedule will be available to the Insured Person as Sum Insured for all claims admissible under Section B (Base Coverage) and Section B-2.3 amount, in whole or in part, will not be carried forward to the subsequent Policy Year.",
+   "cited": "hdfc_optima_secure_pw#p17",
+   "gold": [
+    "hdfc_optima_secure_pw#p17"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p17",
+    "hdfc_optima_secure_pw#p27",
+    "hdfc_optima_secure_pw#p52"
+   ]
+  },
+  {
+   "job": "OS07|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "{\"answer\": \"An additional amount as specified in the Policy Schedule will be available to the Insured Person as Sum Insured for all claims admissible under Section B (Base Coverage) and Section B-2.3 (Protect Benefit) during the Policy Year, subject to the following conditions: a. This Secure Benefit shall be applied only once during each Policy Year and any unutilized amount, in whole or in part, will not be carried forward to the subsequent Policy Year b. The Secure Benefit can be utilized for any number of claims admissible under the Policy during the Policy Year. c. The Secure Benefit will be applicable only after exhaustion of Base Sum Insured. d. In case of family floater policy, the Secure Benefit will be available on floater basis for all Insured Persons covered under the Policy and will operate in accordance with the above conditions.\", \"page\": 1, \"quote\": \"An additional amount as specified in the Policy Schedule will be available to the Ins",
+   "cited": null,
+   "gold": [
+    "hdfc_optima_secure_pw#p17"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p17",
+    "hdfc_optima_secure_pw#p27",
+    "hdfc_optima_secure_pw#p16"
+   ]
+  },
+  {
+   "job": "OS07|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "{\"answer\": \"An additional amount as specified in the Policy Schedule will be available to the Insured Person as Sum Insured for all claims admissible under Section B (Base Coverage) and Section B-2.3 (Protect Benefit) during the Policy Year, subject to the following conditions: a. This Secure Benefit shall be applied only once during each Policy Year and any unutilized amount, in whole or in part, will not be carried forward to the subsequent Policy Year. b. The Secure Benefit can be utilized for any number of claims admissible under the Policy during the Policy Year. c. The Secure Benefit will be applicable only after exhaustion of Base Sum Insured. d. In case of family floater policy, the Secure Benefit will be available on floater basis for all Insured Persons covered under the Policy and will operate in accordance with the above conditions.\", \"page\": 1, \"quote\": \"An additional amount as specified in the Policy Schedule will be available to the",
+   "cited": null,
+   "gold": [
+    "hdfc_optima_secure_pw#p17"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p17",
+    "hdfc_optima_secure_pw#p27",
+    "hdfc_optima_secure_pw#p51"
+   ]
+  },
+  {
+   "job": "OS08|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_optima_secure_pw#p49",
+   "gold": [
+    "hdfc_optima_secure_pw#p15"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p49",
+    "hdfc_optima_secure_cis#p5",
+    "hdfc_optima_secure_pw#p32"
+   ]
+  },
+  {
+   "job": "OS08|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_optima_secure_pw#p49",
+   "gold": [
+    "hdfc_optima_secure_pw#p15"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p49",
+    "hdfc_optima_secure_cis#p5",
+    "hdfc_optima_secure_pw#p32"
+   ]
+  },
+  {
+   "job": "OS08|P3|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_optima_secure_pw#p49",
+   "gold": [
+    "hdfc_optima_secure_pw#p15"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p49",
+    "hdfc_optima_secure_cis#p5",
+    "hdfc_optima_secure_pw#p32"
+   ]
+  },
+  {
+   "job": "OS09|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Upto 2% of Base Sum Insured per day",
+   "cited": "hdfc_optima_secure_pw#p6",
+   "gold": [
+    "hdfc_optima_secure_pw#p11"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p6",
+    "hdfc_optima_secure_cis#p6",
+    "hdfc_optima_secure_pw#p11"
+   ]
+  },
+  {
+   "job": "OS09|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "At Actuals",
+   "cited": "hdfc_optima_secure_pw#p6",
+   "gold": [
+    "hdfc_optima_secure_pw#p11"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p6",
+    "hdfc_optima_secure_pw#p11",
+    "hdfc_optima_secure_cis#p6"
+   ]
+  },
+  {
+   "job": "OS09|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "At Actuals",
+   "cited": "hdfc_optima_secure_pw#p12",
+   "gold": [
+    "hdfc_optima_secure_pw#p11"
+   ],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p12",
+    "hdfc_optima_secure_pw#p11",
+    "hdfc_optima_secure_pw#p6"
+   ]
+  },
+  {
+   "job": "OS10|P2|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_optima_secure_pw#p43",
+   "gold": [],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p43",
+    "hdfc_optima_secure_pw#p41",
+    "hdfc_optima_secure_pw#p6"
+   ]
+  },
+  {
+   "job": "OS10|P2|photo|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_optima_secure_pw#p43",
+   "gold": [],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p43",
+    "hdfc_optima_secure_pw#p41",
+    "hdfc_optima_secure_pw#p5"
+   ]
+  },
+  {
+   "job": "OS10|P3|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_optima_secure_pw#p43",
+   "gold": [],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p43",
+    "hdfc_optima_secure_pw#p41",
+    "hdfc_optima_secure_cis#p6"
+   ]
+  },
+  {
+   "job": "OS11|P2|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_optima_secure_cis#p6",
+   "gold": [],
+   "top_pages": [
+    "hdfc_optima_secure_cis#p6",
+    "hdfc_optima_secure_pw#p51",
+    "hdfc_optima_secure_pw#p52"
+   ]
+  },
+  {
+   "job": "OS11|P2|photo|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_optima_secure_pw#p51",
+   "gold": [],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p51",
+    "hdfc_optima_secure_pw#p52",
+    "hdfc_optima_secure_cis#p6"
+   ]
+  },
+  {
+   "job": "OS11|P3|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "hdfc_optima_secure_pw#p51",
+   "gold": [],
+   "top_pages": [
+    "hdfc_optima_secure_pw#p51",
+    "hdfc_optima_secure_pw#p52",
+    "hdfc_optima_secure_pw#p50"
+   ]
+  },
+  {
+   "job": "SF01|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "5,00,000/-",
+   "cited": "star_family_health_optima_pw#p7",
+   "gold": [
+    "star_family_health_optima_pw#p7"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p7",
+    "star_family_health_optima_pw#p14",
+    "star_family_health_optima_pw#p11"
+   ]
+  },
+  {
+   "job": "SF01|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "Zone B: Mumbai (including suburban), Rest of India",
+   "cited": "star_family_health_optima_pw#p7",
+   "gold": [
+    "star_family_health_optima_pw#p7"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p7",
+    "star_family_health_optima_pw#p14",
+    "star_family_health_optima_pw#p10"
+   ]
+  },
+  {
+   "job": "SF01|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Single Standard A/c Room",
+   "cited": "star_family_health_optima_pw#p7",
+   "gold": [
+    "star_family_health_optima_pw#p7"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p7",
+    "star_family_health_optima_pw#p11",
+    "star_family_health_optima_pw#p9"
+   ]
+  },
+  {
+   "job": "SF02|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "5,000/- per day",
+   "cited": "star_family_health_optima_pw#p7",
+   "gold": [
+    "star_family_health_optima_pw#p7"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p7",
+    "star_family_health_optima_pw#p9",
+    "star_family_health_optima_pw#p14"
+   ]
+  },
+  {
+   "job": "SF02|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rs. 3,00,000/-",
+   "cited": "star_family_health_optima_pw#p7",
+   "gold": [
+    "star_family_health_optima_pw#p7"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p7",
+    "star_family_health_optima_pw#p14",
+    "star_family_health_optima_pw#p10"
+   ]
+  },
+  {
+   "job": "SF02|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "3,00,000/-",
+   "cited": "star_family_health_optima_pw#p7",
+   "gold": [
+    "star_family_health_optima_pw#p7"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p7",
+    "star_family_health_optima_pw#p9",
+    "star_family_health_optima_pw#p14"
+   ]
+  },
+  {
+   "job": "SF03|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "Up to 12,000/- per eye, per policy",
+   "cited": "star_family_health_optima_pw#p8",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p13",
+    "star_family_health_optima_pw#p8",
+    "star_family_health_optima_pw#p14"
+   ]
+  },
+  {
+   "job": "SF03|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "Rs.5,00,000/-",
+   "cited": "star_family_health_optima_pw#p14",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p13",
+    "star_family_health_optima_pw#p8",
+    "star_family_health_optima_pw#p14"
+   ]
+  },
+  {
+   "job": "SF03|P3|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "Up to 12,000/- per eye, per policy period",
+   "cited": "star_family_health_optima_pw#p8",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p8",
+    "star_family_health_optima_pw#p13",
+    "star_family_health_optima_pw#p14"
+   ]
+  },
+  {
+   "job": "SF04|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "star_family_health_optima_pw#p5",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p5",
+    "star_family_health_optima_pw#p3",
+    "star_family_health_optima_pw#p8"
+   ]
+  },
+  {
+   "job": "SF04|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "3 days",
+   "cited": "star_family_health_optima_pw#p9",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p5",
+    "star_family_health_optima_pw#p9",
+    "star_family_health_optima_pw#p8"
+   ]
+  },
+  {
+   "job": "SF04|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "60 days",
+   "cited": "star_family_health_optima_pw#p8",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p5",
+    "star_family_health_optima_pw#p8",
+    "star_family_health_optima_pw#p3"
+   ]
+  },
+  {
+   "job": "SF05|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "15 days",
+   "cited": "star_family_health_optima_pw#p27",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p27",
+    "star_family_health_optima_pw#p5",
+    "star_family_health_optima_pw#p22"
+   ]
+  },
+  {
+   "job": "SF05|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "90 days",
+   "cited": "star_family_health_optima_pw#p27",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p22",
+    "star_family_health_optima_pw#p27",
+    "star_family_health_optima_pw#p8"
+   ]
+  },
+  {
+   "job": "SF05|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "90 days",
+   "cited": "star_family_health_optima_pw#p27",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p27",
+    "star_family_health_optima_pw#p5",
+    "star_family_health_optima_pw#p8"
+   ]
+  },
+  {
+   "job": "SF06|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rs.750/-",
+   "cited": "star_family_health_optima_pw#p8",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p8",
+    "star_family_health_optima_pw#p14",
+    "star_family_health_optima_pw#p7"
+   ]
+  },
+  {
+   "job": "SF06|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rs.750/-",
+   "cited": "star_family_health_optima_pw#p8",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p8",
+    "star_family_health_optima_pw#p14",
+    "star_family_health_optima_pw#p7"
+   ]
+  },
+  {
+   "job": "SF06|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rs. 750/- per hospitalization and overall limit of Rs.1,500/- per policy period",
+   "cited": "star_family_health_optima_pw#p8",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p8",
+    "star_family_health_optima_pw#p14",
+    "star_family_health_optima_pw#p7"
+   ]
+  },
+  {
+   "job": "SF07|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "Up to 45,000/-",
+   "cited": "star_family_health_optima_pw#p8",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p8",
+    "star_family_health_optima_pw#p10",
+    "star_family_health_optima_pw#p9"
+   ]
+  },
+  {
+   "job": "SF07|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "{\"answer\": \"NOT_FOUND\", \"page\": 1, \"quote\": \"Sum insured during the entire policy With regard to coronary stenting medicines, period, provided that Implants and such others similar items the 1. It is for life threatening emergency Company will pay cost of stent as per the health condition/s of the insured Drug Price Control Order (DPCo)/ National Pharmaceuticals Pricing Authority (NPPA) Capping hospital/medical centre that ground D. All day care procedures are covered. transportation cannot provide Expenses on Hospitalization for a minimum period of 24 hours only are admissible. However, this time limit will not apply for the insured Person is situated at the time of day care treatments/procedures, where Emergency treatment is taken in the Hospital / Nursing Home and the Insured is discharged on the same day. and is Medically Necessary E. Expenses incurred on treatment of 4. The insured person is in India and the Cataract is subject to the limit",
+   "cited": null,
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p8",
+    "star_family_health_optima_pw#p11",
+    "star_family_health_optima_pw#p10"
+   ]
+  },
+  {
+   "job": "SF07|P3|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "star_family_health_optima_pw#p8",
+   "gold": [
+    "star_family_health_optima_pw#p8"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p8",
+    "star_family_health_optima_pw#p10",
+    "star_family_health_optima_pw#p9"
+   ]
+  },
+  {
+   "job": "SF08|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "star_family_health_optima_pw#p22",
+   "gold": [
+    "star_family_health_optima_pw#p22"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p22",
+    "star_family_health_optima_pw#p3",
+    "star_family_health_optima_pw#p5"
+   ]
+  },
+  {
+   "job": "SF08|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "star_family_health_optima_pw#p5",
+   "gold": [
+    "star_family_health_optima_pw#p22"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p5",
+    "star_family_health_optima_pw#p3",
+    "star_family_health_optima_pw#p22"
+   ]
+  },
+  {
+   "job": "SF08|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "star_family_health_optima_pw#p5",
+   "gold": [
+    "star_family_health_optima_pw#p22"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p5",
+    "star_family_health_optima_pw#p22",
+    "star_family_health_optima_pw#p3"
+   ]
+  },
+  {
+   "job": "SF09|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "30 days",
+   "cited": "star_family_health_optima_pw#p23",
+   "gold": [
+    "star_family_health_optima_pw#p22"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p22",
+    "star_family_health_optima_pw#p3",
+    "star_family_health_optima_pw#p23"
+   ]
+  },
+  {
+   "job": "SF09|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "30-day waiting period",
+   "cited": "star_family_health_optima_pw#p23",
+   "gold": [
+    "star_family_health_optima_pw#p22"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p22",
+    "star_family_health_optima_pw#p23",
+    "star_family_health_optima_pw#p3"
+   ]
+  },
+  {
+   "job": "SF09|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "{\"answer\": \"24 months\", \"page\": 2, \"quote\": \"30-day waiting period - Code Excl 03 A. Expenses related to the treatment of any illness within 30 days from the first policy commencement date shall be excluded except claims arising due to an accident, provided the same are covered B. This exclusion shall not, however, apply if the Insured Person has continuous coverage for more than twelve months C. The within referred waiting period is made applicable to the enhanced Sum Insured in the event of granting higher Sum Insured subsequently 4. Investigation & Evaluation - Code Excl 04 A. Expenses related to any admission primarily for diagnostics and evaluation purposes only are excluded B. Any diagnostic expenses which are not related or not incidental to the current diagnosis and treatment are excluded 5. Rest Cure, rehabilitation and respite care - Code Excl 05: Expenses related to any admission primarily for enforced bed rest and not for receiving treatment. This also includes: 1",
+   "cited": null,
+   "gold": [
+    "star_family_health_optima_pw#p22"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p3",
+    "star_family_health_optima_pw#p23",
+    "star_family_health_optima_pw#p22"
+   ]
+  },
+  {
+   "job": "SF10|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "once",
+   "cited": "star_family_health_optima_pw#p14",
+   "gold": [
+    "star_family_health_optima_pw#p12"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p14",
+    "star_family_health_optima_pw#p29",
+    "star_family_health_optima_pw#p30"
+   ]
+  },
+  {
+   "job": "SF10|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "once",
+   "cited": "star_family_health_optima_pw#p14",
+   "gold": [
+    "star_family_health_optima_pw#p12"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p14",
+    "star_family_health_optima_pw#p29",
+    "star_family_health_optima_pw#p28"
+   ]
+  },
+  {
+   "job": "SF10|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "3 times at 100% each time, during the policy period",
+   "cited": "star_family_health_optima_pw#p12",
+   "gold": [
+    "star_family_health_optima_pw#p12"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p29",
+    "star_family_health_optima_pw#p12",
+    "star_family_health_optima_pw#p14"
+   ]
+  },
+  {
+   "job": "SF11|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "24 hours",
+   "cited": "star_family_health_optima_pw#p27",
+   "gold": [
+    "star_family_health_optima_pw#p26"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p27",
+    "star_family_health_optima_pw#p4",
+    "star_family_health_optima_pw#p3"
+   ]
+  },
+  {
+   "job": "SF11|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "24 hours",
+   "cited": "star_family_health_optima_pw#p26",
+   "gold": [
+    "star_family_health_optima_pw#p26"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p26",
+    "star_family_health_optima_pw#p27",
+    "star_family_health_optima_pw#p3"
+   ]
+  },
+  {
+   "job": "SF11|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "24 hours",
+   "cited": "star_family_health_optima_pw#p27",
+   "gold": [
+    "star_family_health_optima_pw#p26"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p27",
+    "star_family_health_optima_pw#p3",
+    "star_family_health_optima_pw#p4"
+   ]
+  },
+  {
+   "job": "SF12|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "within 15 days after the policyholder, insured person or his/ her Reimbursement completion of 90 nominees or his/ her legal representative or of Post days from the date assignee or to the Hospital, as the case may hospitalization of discharge from hospital be, for any benefit under the policy shall be a valid discharge towards payment of D. Notification of Claim",
+   "cited": "star_family_health_optima_pw#p27",
+   "gold": [
+    "star_family_health_optima_pw#p27"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p27",
+    "star_family_health_optima_pw#p13",
+    "star_family_health_optima_pw#p26"
+   ]
+  },
+  {
+   "job": "SF12|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "within 15 days after discharge",
+   "cited": "star_family_health_optima_pw#p27",
+   "gold": [
+    "star_family_health_optima_pw#p27"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p27",
+    "star_family_health_optima_pw#p31",
+    "star_family_health_optima_pw#p30"
+   ]
+  },
+  {
+   "job": "SF12|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "within 15 days from the date of discharge from the Hospital",
+   "cited": "star_family_health_optima_pw#p27",
+   "gold": [
+    "star_family_health_optima_pw#p27"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p27",
+    "star_family_health_optima_pw#p13",
+    "star_family_health_optima_pw#p31"
+   ]
+  },
+  {
+   "job": "SF13|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "2% Specified disease / procedure waiting discount on premium",
+   "cited": "star_family_health_optima_pw#p22",
+   "gold": [
+    "star_family_health_optima_pw#p22"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p22",
+    "star_family_health_optima_pw#p15",
+    "star_family_health_optima_pw#p16"
+   ]
+  },
+  {
+   "job": "SF13|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "{\"answer\": \"10% of the expiring Sum Insured\", \"page\": 1, \"quote\": \"Voluntary Co-payment: declared at the timeofapplication and If the insured person chooses voluntary acceptedbyinsurer co-payment,the Companywill provide a 2. Specified disease / procedure waiting discounton premium asperthetablegiven period-CodeExcl02 below, a.Expensesrelatedtothetreatmentofthe Co-payment% Discount% following listed Conditions,surgeries 10% 10% treatments shall be excluded until 20% 20% coverage after the date of inception the expiry of 24months of continuous Note:Ifinsured personswhoseageatthetime ofthefirstpolicywithus.This exclusion ofentryis6lyearsandabove,thevoluntary shallnotbeapplicableforclaimsarising co-payment will be in addition to the duetoan accident mandatory co-payment mentioned under b.IncaseofenhancementofsumInsured Coverage AAabove",
+   "cited": null,
+   "gold": [
+    "star_family_health_optima_pw#p22"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p22",
+    "star_family_health_optima_pw#p15",
+    "star_family_health_optima_pw#p16"
+   ]
+  },
+  {
+   "job": "SF13|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "10%",
+   "cited": "star_family_health_optima_pw#p22",
+   "gold": [
+    "star_family_health_optima_pw#p22"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p22",
+    "star_family_health_optima_pw#p15",
+    "star_family_health_optima_pw#p21"
+   ]
+  },
+  {
+   "job": "SF14|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "30 days",
+   "cited": "star_family_health_optima_pw#p30",
+   "gold": [
+    "star_family_health_optima_pw#p30"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p30",
+    "star_family_health_optima_pw#p3",
+    "star_family_health_optima_pw#p29"
+   ]
+  },
+  {
+   "job": "SF14|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "30 days",
+   "cited": "star_family_health_optima_pw#p30",
+   "gold": [
+    "star_family_health_optima_pw#p30"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p30",
+    "star_family_health_optima_pw#p29",
+    "star_family_health_optima_pw#p22"
+   ]
+  },
+  {
+   "job": "SF14|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "thirty days",
+   "cited": "star_family_health_optima_pw#p30",
+   "gold": [
+    "star_family_health_optima_pw#p30"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p30",
+    "star_family_health_optima_pw#p3",
+    "star_family_health_optima_pw#p27"
+   ]
+  },
+  {
+   "job": "SF15|P2|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "star_family_health_optima_pw#p16",
+   "gold": [],
+   "top_pages": [
+    "star_family_health_optima_pw#p16",
+    "star_family_health_optima_pw#p20",
+    "star_family_health_optima_pw#p17"
+   ]
+  },
+  {
+   "job": "SF15|P2|photo|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "star_family_health_optima_pw#p20",
+   "gold": [],
+   "top_pages": [
+    "star_family_health_optima_pw#p20",
+    "star_family_health_optima_pw#p17",
+    "star_family_health_optima_pw#p16"
+   ]
+  },
+  {
+   "job": "SF15|P3|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "star_family_health_optima_pw#p13",
+   "gold": [],
+   "top_pages": [
+    "star_family_health_optima_pw#p13",
+    "star_family_health_optima_pw#p17",
+    "star_family_health_optima_pw#p18"
+   ]
+  },
+  {
+   "job": "SF16|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "star_family_health_optima_pw#p7",
+   "gold": [
+    "star_family_health_optima_pw#p7"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p7",
+    "star_family_health_optima_pw#p13",
+    "star_family_health_optima_pw#p14"
+   ]
+  },
+  {
+   "job": "SF16|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "{\"answer\": \"NOT_FOUND\", \"page\": 1, \"quote\": \"Zone A: Delhi, New Delhi, Faridabad, Gurugram, 3,00,000/- Shahdara, Ahmedabad, surat, Vadodara, 4,00,000 Upto 5,000/- per day Gautam Buddha Nagar, Ghaziabad, Mewat Alwar, 5,00,000/- Baghpat, Bhiwani, Bulandshahar, Fatehabad, Hisar, Jhajjar, Jind, Kana, Kurukheta 10,00,000 Mahendragarh, Meerut, Muzaffarnagar, Palwal 15,00,000/- Single standard A/c Panchsheel Nagar, Panipat, Rewari, Rohtak, 20,00,000/- Room Saharanpur, Sirsa and Sonipat 25,",
+   "cited": null,
+   "gold": [
+    "star_family_health_optima_pw#p7"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p7",
+    "star_family_health_optima_pw#p13",
+    "star_family_health_optima_pw#p8"
+   ]
+  },
+  {
+   "job": "SF16|P3|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "star_family_health_optima_pw#p7",
+   "gold": [
+    "star_family_health_optima_pw#p7"
+   ],
+   "top_pages": [
+    "star_family_health_optima_pw#p7",
+    "star_family_health_optima_pw#p9",
+    "star_family_health_optima_pw#p8"
+   ]
+  },
+  {
+   "job": "NR01|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "We will pay the expenses incurred by you on treatment (Naturally this excludes expenses not linked to treatment like food, beverage, toiletries and cosmetics). We don't limit your choice. Choose the room you like, but choose judiciously to protect your Sum Insured.",
+   "cited": "niva_reassure2_pw#p4",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p18"
+   ]
+  },
+  {
+   "job": "NR01|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "niva_reassure2_pw#p21",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p21",
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p2"
+   ]
+  },
+  {
+   "job": "NR01|P3|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "Single Private Room and a Sharing Room",
+   "cited": "niva_reassure2_pw#p4",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p21"
+   ]
+  },
+  {
+   "job": "NR02|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "60 days before and 180 days after",
+   "cited": "niva_reassure2_pw#p4",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p13"
+   ]
+  },
+  {
+   "job": "NR02|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "24 consecutive hours",
+   "cited": "niva_reassure2_pw#p2",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p13",
+    "niva_reassure2_pw#p2",
+    "niva_reassure2_pw#p1"
+   ]
+  },
+  {
+   "job": "NR02|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "60 days before and 180 days after",
+   "cited": "niva_reassure2_pw#p4",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p13"
+   ]
+  },
+  {
+   "job": "NR03|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Maximum INR 2,50,000 per hospitalization",
+   "cited": "niva_reassure2_pw#p4",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p8",
+    "niva_reassure2_pw#p20"
+   ]
+  },
+  {
+   "job": "NR03|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "R2.50.000",
+   "cited": "niva_reassure2_pw#p4",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p6",
+    "niva_reassure2_pw#p20"
+   ]
+  },
+  {
+   "job": "NR03|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Maximum INR 2,50,000 per hospitalization",
+   "cited": "niva_reassure2_pw#p4",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p8",
+    "niva_reassure2_pw#p6"
+   ]
+  },
+  {
+   "job": "NR04|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Base Sum Insured",
+   "cited": "niva_reassure2_pw#p4",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p20",
+    "niva_reassure2_pw#p2"
+   ]
+  },
+  {
+   "job": "NR04|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Base Sum insured",
+   "cited": "niva_reassure2_pw#p20",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p2",
+    "niva_reassure2_pw#p20",
+    "niva_reassure2_pw#p4"
+   ]
+  },
+  {
+   "job": "NR04|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Base Sum Insured",
+   "cited": "niva_reassure2_pw#p4",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p20",
+    "niva_reassure2_pw#p2"
+   ]
+  },
+  {
+   "job": "NR05|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "niva_reassure2_pw#p10",
+   "gold": [
+    "niva_reassure2_pw#p10"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p3",
+    "niva_reassure2_pw#p2"
+   ]
+  },
+  {
+   "job": "NR05|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "niva_reassure2_pw#p10",
+   "gold": [
+    "niva_reassure2_pw#p10"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p12",
+    "niva_reassure2_pw#p3"
+   ]
+  },
+  {
+   "job": "NR05|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "niva_reassure2_pw#p10",
+   "gold": [
+    "niva_reassure2_pw#p10"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p2",
+    "niva_reassure2_pw#p3"
+   ]
+  },
+  {
+   "job": "NR06|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "24 months",
+   "cited": "niva_reassure2_pw#p10",
+   "gold": [
+    "niva_reassure2_pw#p10"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p12",
+    "niva_reassure2_pw#p2"
+   ]
+  },
+  {
+   "job": "NR06|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "4 months",
+   "cited": "niva_reassure2_pw#p10",
+   "gold": [
+    "niva_reassure2_pw#p10"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p12",
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p4"
+   ]
+  },
+  {
+   "job": "NR06|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "24 months",
+   "cited": "niva_reassure2_pw#p10",
+   "gold": [
+    "niva_reassure2_pw#p10"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p12",
+    "niva_reassure2_pw#p2"
+   ]
+  },
+  {
+   "job": "NR07|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "up to 30%",
+   "cited": "niva_reassure2_pw#p7",
+   "gold": [
+    "niva_reassure2_pw#p7"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p7",
+    "niva_reassure2_pw#p8",
+    "niva_reassure2_pw#p18"
+   ]
+  },
+  {
+   "job": "NR07|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "30%",
+   "cited": "niva_reassure2_pw#p7",
+   "gold": [
+    "niva_reassure2_pw#p7"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p7",
+    "niva_reassure2_pw#p18",
+    "niva_reassure2_pw#p14"
+   ]
+  },
+  {
+   "job": "NR07|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "up to 30%",
+   "cited": "niva_reassure2_pw#p7",
+   "gold": [
+    "niva_reassure2_pw#p7"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p7",
+    "niva_reassure2_pw#p8",
+    "niva_reassure2_pw#p18"
+   ]
+  },
+  {
+   "job": "NR08|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "3/5/10 times",
+   "cited": "niva_reassure2_pw#p6",
+   "gold": [
+    "niva_reassure2_pw#p7"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p7",
+    "niva_reassure2_pw#p9",
+    "niva_reassure2_pw#p6"
+   ]
+  },
+  {
+   "job": "NR08|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "3/5/10 times",
+   "cited": "niva_reassure2_pw#p6",
+   "gold": [
+    "niva_reassure2_pw#p7"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p6",
+    "niva_reassure2_pw#p9",
+    "niva_reassure2_pw#p7"
+   ]
+  },
+  {
+   "job": "NR08|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "3/5/10 times (based on the plan you have chosen)",
+   "cited": "niva_reassure2_pw#p7",
+   "gold": [
+    "niva_reassure2_pw#p7"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p7",
+    "niva_reassure2_pw#p9",
+    "niva_reassure2_pw#p6"
+   ]
+  },
+  {
+   "job": "NR09|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "15 / 30 days",
+   "cited": "niva_reassure2_pw#p13",
+   "gold": [
+    "niva_reassure2_pw#p13"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p13",
+    "niva_reassure2_pw#p16",
+    "niva_reassure2_pw#p8"
+   ]
+  },
+  {
+   "job": "NR09|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "15/30 days",
+   "cited": "niva_reassure2_pw#p13",
+   "gold": [
+    "niva_reassure2_pw#p13"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p13",
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p14"
+   ]
+  },
+  {
+   "job": "NR09|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "15 days (thirty days for policies with a term of 3 years, if sold through distance marketing)",
+   "cited": "niva_reassure2_pw#p13",
+   "gold": [
+    "niva_reassure2_pw#p13"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p13",
+    "niva_reassure2_pw#p16",
+    "niva_reassure2_pw#p8"
+   ]
+  },
+  {
+   "job": "NR10|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "{\"answer\": \"Yes, but only if the medical practitioner advises the insured person to undergo treatment at home, there is continuous active line of treatment with monitoring of health status by a medical practitioner for each day through the duration of the home care treatment, and the expenses are related to the condition for which hospitalization claim is paid. The benefit is covered as per section 4.3 for Home Care / Domiciliary Treatment.\", \"page\": 1, \"quote\": \"4.4.HomeCare/DomiciliaryTreatment is actually taken at home provided that: 4.4.1. The medical practitioner advises the insured person to undergo treatment at home 4.4.2.There is continuous active line of treatment with monitoring of health status by a medical practitioner for each day through the duration of the home care treatment 4.4.3. Note: We will pay for Pre & Post hospitalization benefit as per section 4.3 for Home Care / Domiciliary Treatment.",
+   "cited": null,
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p11",
+    "niva_reassure2_pw#p1"
+   ]
+  },
+  {
+   "job": "NR10|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "6 days before the date of admission and 6 days after the date of discharge",
+   "cited": "niva_reassure2_pw#p4",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p1",
+    "niva_reassure2_pw#p12"
+   ]
+  },
+  {
+   "job": "NR10|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Yes, Home Care / Domiciliary Treatment is covered. The exact words on that page that support the answer are: 'We pay for Pre & Post hospitalization benefit as per section 4.3 for Home Care / Domiciliary Treatment.'",
+   "cited": "niva_reassure2_pw#p4",
+   "gold": [
+    "niva_reassure2_pw#p4"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p1",
+    "niva_reassure2_pw#p11"
+   ]
+  },
+  {
+   "job": "NR11|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Co-payment once chosen CAN NOT be reduced",
+   "cited": "niva_reassure2_pw#p10",
+   "gold": [
+    "niva_reassure2_pw#p10"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p16",
+    "niva_reassure2_pw#p14"
+   ]
+  },
+  {
+   "job": "NR11|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "niva_reassure2_pw#p16",
+   "gold": [
+    "niva_reassure2_pw#p10"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p16",
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p17"
+   ]
+  },
+  {
+   "job": "NR11|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Co-payment once chosen CAN NOT be reduced",
+   "cited": "niva_reassure2_pw#p10",
+   "gold": [
+    "niva_reassure2_pw#p10"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p16",
+    "niva_reassure2_pw#p14"
+   ]
+  },
+  {
+   "job": "NR12|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "30-day waiting period (Code-Excl03): a.Expenses related to the treatment of any Illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an Accident, provided the same are covered.",
+   "cited": "niva_reassure2_pw#p10",
+   "gold": [
+    "niva_reassure2_pw#p10"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p13",
+    "niva_reassure2_pw#p16"
+   ]
+  },
+  {
+   "job": "NR12|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "30-day waiting period (Code-Exc10): a Expenses related to the treatment of any illness within 30 days from the first Policy commencement dates shall be excluded except claims arising due to Accident (covered from day 1) or Cancer (covered after 30-day waiting period)",
+   "cited": "niva_reassure2_pw#p10",
+   "gold": [
+    "niva_reassure2_pw#p10"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p13",
+    "niva_reassure2_pw#p16"
+   ]
+  },
+  {
+   "job": "NR12|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "30-day waiting period (Code- Excl03): a. Expenses related to the treatment of any Illness within 30 days from the first Policy commencement date shall be excluded except claims arising due to an Accident, provided the same are covered.",
+   "cited": "niva_reassure2_pw#p10",
+   "gold": [
+    "niva_reassure2_pw#p10"
+   ],
+   "top_pages": [
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p13",
+    "niva_reassure2_pw#p16"
+   ]
+  },
+  {
+   "job": "NR13|P2|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "niva_reassure2_pw#p6",
+   "gold": [],
+   "top_pages": [
+    "niva_reassure2_pw#p6",
+    "niva_reassure2_pw#p5",
+    "niva_reassure2_pw#p7"
+   ]
+  },
+  {
+   "job": "NR13|P2|photo|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "niva_reassure2_pw#p6",
+   "gold": [],
+   "top_pages": [
+    "niva_reassure2_pw#p6",
+    "niva_reassure2_pw#p7",
+    "niva_reassure2_pw#p5"
+   ]
+  },
+  {
+   "job": "NR13|P3|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "niva_reassure2_pw#p7",
+   "gold": [],
+   "top_pages": [
+    "niva_reassure2_pw#p7",
+    "niva_reassure2_pw#p6",
+    "niva_reassure2_pw#p8"
+   ]
+  },
+  {
+   "job": "NR14|P2|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "niva_reassure2_pw#p19",
+   "gold": [],
+   "top_pages": [
+    "niva_reassure2_pw#p19",
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p10"
+   ]
+  },
+  {
+   "job": "NR14|P2|photo|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "niva_reassure2_pw#p10",
+   "gold": [],
+   "top_pages": [
+    "niva_reassure2_pw#p10",
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p12"
+   ]
+  },
+  {
+   "job": "NR14|P3|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "niva_reassure2_pw#p19",
+   "gold": [],
+   "top_pages": [
+    "niva_reassure2_pw#p19",
+    "niva_reassure2_pw#p4",
+    "niva_reassure2_pw#p10"
+   ]
+  },
+  {
+   "job": "CS01|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "No limit",
+   "cited": "care_supreme_pw#p20",
+   "gold": [
+    "care_supreme_pw#p20"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p58",
+    "care_supreme_pw#p20",
+    "care_supreme_pw#p24"
+   ]
+  },
+  {
+   "job": "CS01|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "No limit",
+   "cited": "care_supreme_pw#p24",
+   "gold": [
+    "care_supreme_pw#p20"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p24",
+    "care_supreme_pw#p58",
+    "care_supreme_pw#p20"
+   ]
+  },
+  {
+   "job": "CS01|P3|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "Single Private AC Room, Twin Sharing Room",
+   "cited": "care_supreme_pw#p24",
+   "gold": [
+    "care_supreme_pw#p20"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p58",
+    "care_supreme_pw#p24",
+    "care_supreme_pw#p23"
+   ]
+  },
+  {
+   "job": "CS02|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "unlimited times",
+   "cited": "care_supreme_pw#p22",
+   "gold": [
+    "care_supreme_pw#p22"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p22",
+    "care_supreme_pw#p21",
+    "care_supreme_pw#p27"
+   ]
+  },
+  {
+   "job": "CS02|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "unlimited times",
+   "cited": "care_supreme_pw#p22",
+   "gold": [
+    "care_supreme_pw#p22"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p22",
+    "care_supreme_pw#p59",
+    "care_supreme_pw#p15"
+   ]
+  },
+  {
+   "job": "CS02|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "unlimited times",
+   "cited": "care_supreme_pw#p22",
+   "gold": [
+    "care_supreme_pw#p22"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p22",
+    "care_supreme_pw#p21",
+    "care_supreme_pw#p27"
+   ]
+  },
+  {
+   "job": "CS03|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "100% of the Sum Insured available in the expiring Policy or renewed Policy, wherever Sum Insured is lower",
+   "cited": "care_supreme_pw#p21",
+   "gold": [
+    "care_supreme_pw#p21"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p21",
+    "care_supreme_pw#p27",
+    "care_supreme_pw#p15"
+   ]
+  },
+  {
+   "job": "CS03|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "100% of the Sum Insured available in the expiring Policy or renewed Policy, where ever Sum Insured is lower",
+   "cited": "care_supreme_pw#p21",
+   "gold": [
+    "care_supreme_pw#p21"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p21",
+    "care_supreme_pw#p27",
+    "care_supreme_pw#p22"
+   ]
+  },
+  {
+   "job": "CS03|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "100% of the Sum Insured available in the expiring Policy or renewed Policy, wherever Sum Insured is lower",
+   "cited": "care_supreme_pw#p21",
+   "gold": [
+    "care_supreme_pw#p21"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p21",
+    "care_supreme_pw#p15",
+    "care_supreme_pw#p27"
+   ]
+  },
+  {
+   "job": "CS04|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months of continuous coverage after the date of inception of the first policy with the insurer",
+   "cited": "care_supreme_pw#p34",
+   "gold": [
+    "care_supreme_pw#p34"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p34",
+    "care_supreme_pw#p24",
+    "care_supreme_pw#p35"
+   ]
+  },
+  {
+   "job": "CS04|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "care_supreme_pw#p34",
+   "gold": [
+    "care_supreme_pw#p34"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p34",
+    "care_supreme_pw#p35",
+    "care_supreme_pw#p24"
+   ]
+  },
+  {
+   "job": "CS04|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months of continuous coverage after the date of inception of the first policy with the insurer",
+   "cited": "care_supreme_pw#p34",
+   "gold": [
+    "care_supreme_pw#p34"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p34",
+    "care_supreme_pw#p35",
+    "care_supreme_pw#p24"
+   ]
+  },
+  {
+   "job": "CS05|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "60 days",
+   "cited": "care_supreme_pw#p17",
+   "gold": [
+    "care_supreme_pw#p17"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p36",
+    "care_supreme_pw#p17",
+    "care_supreme_pw#p6"
+   ]
+  },
+  {
+   "job": "CS05|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "60 days",
+   "cited": "care_supreme_pw#p17",
+   "gold": [
+    "care_supreme_pw#p17"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p36",
+    "care_supreme_pw#p17",
+    "care_supreme_pw#p18"
+   ]
+  },
+  {
+   "job": "CS05|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "60 days",
+   "cited": "care_supreme_pw#p17",
+   "gold": [
+    "care_supreme_pw#p17"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p36",
+    "care_supreme_pw#p6",
+    "care_supreme_pw#p17"
+   ]
+  },
+  {
+   "job": "CS06|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Sum Insured",
+   "cited": "care_supreme_pw#p15",
+   "gold": [
+    "care_supreme_pw#p20"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p15",
+    "care_supreme_pw#p20",
+    "care_supreme_pw#p31"
+   ]
+  },
+  {
+   "job": "CS06|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Sum Insured",
+   "cited": "care_supreme_pw#p15",
+   "gold": [
+    "care_supreme_pw#p20"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p15",
+    "care_supreme_pw#p20",
+    "care_supreme_pw#p31"
+   ]
+  },
+  {
+   "job": "CS06|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Sum Insured",
+   "cited": "care_supreme_pw#p20",
+   "gold": [
+    "care_supreme_pw#p20"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p20",
+    "care_supreme_pw#p15",
+    "care_supreme_pw#p31"
+   ]
+  },
+  {
+   "job": "CS07|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "24 months",
+   "cited": "care_supreme_pw#p34",
+   "gold": [
+    "care_supreme_pw#p35"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p35",
+    "care_supreme_pw#p34",
+    "care_supreme_pw#p24"
+   ]
+  },
+  {
+   "job": "CS07|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Yes, Cataract is listed as a named ailment with a waiting period.",
+   "cited": "care_supreme_pw#p35",
+   "gold": [
+    "care_supreme_pw#p35"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p35",
+    "care_supreme_pw#p24",
+    "care_supreme_pw#p13"
+   ]
+  },
+  {
+   "job": "CS07|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "24 months",
+   "cited": "care_supreme_pw#p24",
+   "gold": [
+    "care_supreme_pw#p35"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p35",
+    "care_supreme_pw#p24",
+    "care_supreme_pw#p34"
+   ]
+  },
+  {
+   "job": "CS08|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "thirty days",
+   "cited": "care_supreme_pw#p48",
+   "gold": [
+    "care_supreme_pw#p48"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p48",
+    "care_supreme_pw#p29",
+    "care_supreme_pw#p47"
+   ]
+  },
+  {
+   "job": "CS08|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "thirty days",
+   "cited": "care_supreme_pw#p48",
+   "gold": [
+    "care_supreme_pw#p48"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p48",
+    "care_supreme_pw#p47",
+    "care_supreme_pw#p25"
+   ]
+  },
+  {
+   "job": "CS08|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "thirty days",
+   "cited": "care_supreme_pw#p48",
+   "gold": [
+    "care_supreme_pw#p48"
+   ],
+   "top_pages": [
+    "care_supreme_pw#p48",
+    "care_supreme_pw#p47",
+    "care_supreme_pw#p29"
+   ]
+  },
+  {
+   "job": "CS09|P2|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "care_supreme_pw#p54",
+   "gold": [],
+   "top_pages": [
+    "care_supreme_pw#p54",
+    "care_supreme_pw#p52",
+    "care_supreme_pw#p43"
+   ]
+  },
+  {
+   "job": "CS09|P2|photo|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "care_supreme_pw#p54",
+   "gold": [],
+   "top_pages": [
+    "care_supreme_pw#p54",
+    "care_supreme_pw#p83",
+    "care_supreme_pw#p43"
+   ]
+  },
+  {
+   "job": "CS09|P3|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "care_supreme_pw#p54",
+   "gold": [],
+   "top_pages": [
+    "care_supreme_pw#p54",
+    "care_supreme_pw#p52",
+    "care_supreme_pw#p33"
+   ]
+  },
+  {
+   "job": "CS10|P2|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "care_supreme_pw#p13",
+   "gold": [],
+   "top_pages": [
+    "care_supreme_pw#p13",
+    "care_supreme_pw#p59",
+    "care_supreme_pw#p47"
+   ]
+  },
+  {
+   "job": "CS10|P2|photo|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "care_supreme_pw#p13",
+   "gold": [],
+   "top_pages": [
+    "care_supreme_pw#p13",
+    "care_supreme_pw#p59",
+    "care_supreme_pw#p2"
+   ]
+  },
+  {
+   "job": "CS10|P3|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "care_supreme_pw#p13",
+   "gold": [],
+   "top_pages": [
+    "care_supreme_pw#p13",
+    "care_supreme_pw#p59",
+    "care_supreme_pw#p47"
+   ]
+  },
+  {
+   "job": "TM01|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "60 days",
+   "cited": "tata_medicare_pw#p12",
+   "gold": [
+    "tata_medicare_pw#p12"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p12",
+    "tata_medicare_pw#p14",
+    "tata_medicare_pw#p24"
+   ]
+  },
+  {
+   "job": "TM01|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "60 days",
+   "cited": "tata_medicare_pw#p12",
+   "gold": [
+    "tata_medicare_pw#p12"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p12",
+    "tata_medicare_pw#p9",
+    "tata_medicare_pw#p39"
+   ]
+  },
+  {
+   "job": "TM01|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "60 days",
+   "cited": "tata_medicare_pw#p12",
+   "gold": [
+    "tata_medicare_pw#p12"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p12",
+    "tata_medicare_pw#p14",
+    "tata_medicare_pw#p13"
+   ]
+  },
+  {
+   "job": "TM02|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "90 days",
+   "cited": "tata_medicare_pw#p12",
+   "gold": [
+    "tata_medicare_pw#p12"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p12",
+    "tata_medicare_pw#p13",
+    "tata_medicare_pw#p14"
+   ]
+  },
+  {
+   "job": "TM02|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "60 days",
+   "cited": "tata_medicare_pw#p13",
+   "gold": [
+    "tata_medicare_pw#p12"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p13",
+    "tata_medicare_pw#p22",
+    "tata_medicare_pw#p9"
+   ]
+  },
+  {
+   "job": "TM02|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "90 days",
+   "cited": "tata_medicare_pw#p12",
+   "gold": [
+    "tata_medicare_pw#p12"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p12",
+    "tata_medicare_pw#p13",
+    "tata_medicare_pw#p22"
+   ]
+  },
+  {
+   "job": "TM03|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rs. 3000 per Hospitalization",
+   "cited": "tata_medicare_pw#p14",
+   "gold": [
+    "tata_medicare_pw#p14"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p20",
+    "tata_medicare_pw#p14",
+    "tata_medicare_pw#p17"
+   ]
+  },
+  {
+   "job": "TM03|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rs.3000 per Hospitalization",
+   "cited": "tata_medicare_pw#p14",
+   "gold": [
+    "tata_medicare_pw#p14"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p14",
+    "tata_medicare_pw#p17",
+    "tata_medicare_pw#p7"
+   ]
+  },
+  {
+   "job": "TM03|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rs. 3000 per Hospitalization",
+   "cited": "tata_medicare_pw#p14",
+   "gold": [
+    "tata_medicare_pw#p14"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p20",
+    "tata_medicare_pw#p14",
+    "tata_medicare_pw#p17"
+   ]
+  },
+  {
+   "job": "TM04|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "once during the policy period",
+   "cited": "tata_medicare_pw#p13",
+   "gold": [
+    "tata_medicare_pw#p13"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p13",
+    "tata_medicare_pw#p36",
+    "tata_medicare_pw#p18"
+   ]
+  },
+  {
+   "job": "TM04|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "annually",
+   "cited": "tata_medicare_pw#p13",
+   "gold": [
+    "tata_medicare_pw#p13"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p13",
+    "tata_medicare_pw#p18",
+    "tata_medicare_pw#p36"
+   ]
+  },
+  {
+   "job": "TM04|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "once",
+   "cited": "tata_medicare_pw#p13",
+   "gold": [
+    "tata_medicare_pw#p13"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p13",
+    "tata_medicare_pw#p33",
+    "tata_medicare_pw#p36"
+   ]
+  },
+  {
+   "job": "TM05|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "tata_medicare_pw#p22",
+   "gold": [
+    "tata_medicare_pw#p22"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p22",
+    "tata_medicare_pw#p8",
+    "tata_medicare_pw#p9"
+   ]
+  },
+  {
+   "job": "TM05|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "tata_medicare_pw#p22",
+   "gold": [
+    "tata_medicare_pw#p22"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p22",
+    "tata_medicare_pw#p5",
+    "tata_medicare_pw#p8"
+   ]
+  },
+  {
+   "job": "TM05|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "36 months",
+   "cited": "tata_medicare_pw#p22",
+   "gold": [
+    "tata_medicare_pw#p22"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p22",
+    "tata_medicare_pw#p8",
+    "tata_medicare_pw#p5"
+   ]
+  },
+  {
+   "job": "TM06|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "thirty days",
+   "cited": "tata_medicare_pw#p33",
+   "gold": [
+    "tata_medicare_pw#p33"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p33",
+    "tata_medicare_pw#p32",
+    "tata_medicare_pw#p14"
+   ]
+  },
+  {
+   "job": "TM06|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "thirty days",
+   "cited": "tata_medicare_pw#p33",
+   "gold": [
+    "tata_medicare_pw#p33"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p33",
+    "tata_medicare_pw#p32",
+    "tata_medicare_pw#p31"
+   ]
+  },
+  {
+   "job": "TM06|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "thirty days",
+   "cited": "tata_medicare_pw#p33",
+   "gold": [
+    "tata_medicare_pw#p33"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p33",
+    "tata_medicare_pw#p32",
+    "tata_medicare_pw#p5"
+   ]
+  },
+  {
+   "job": "TM07|P2|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "50% cumulative bonus",
+   "cited": "tata_medicare_pw#p18",
+   "gold": [
+    "tata_medicare_pw#p18"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p19",
+    "tata_medicare_pw#p18",
+    "tata_medicare_pw#p33"
+   ]
+  },
+  {
+   "job": "TM07|P2|photo|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "50%",
+   "cited": "tata_medicare_pw#p18",
+   "gold": [
+    "tata_medicare_pw#p18"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p18",
+    "tata_medicare_pw#p33",
+    "tata_medicare_pw#p32"
+   ]
+  },
+  {
+   "job": "TM07|P3|clean|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "50% cumulative bonus",
+   "cited": "tata_medicare_pw#p19",
+   "gold": [
+    "tata_medicare_pw#p18"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p19",
+    "tata_medicare_pw#p18",
+    "tata_medicare_pw#p33"
+   ]
+  },
+  {
+   "job": "TM08|P2|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "tata_medicare_pw#p26",
+   "gold": [
+    "tata_medicare_pw#p26"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p26",
+    "tata_medicare_pw#p12",
+    "tata_medicare_pw#p24"
+   ]
+  },
+  {
+   "job": "TM08|P2|photo|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "a.Medical treatment expenses traceable to childbirth (including complicateddeliveries andcaesareansections incurred during hospitalization)exceptectopicpregnancy",
+   "cited": "tata_medicare_pw#p26",
+   "gold": [
+    "tata_medicare_pw#p26"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p26",
+    "tata_medicare_pw#p22",
+    "tata_medicare_pw#p27"
+   ]
+  },
+  {
+   "job": "TM08|P3|clean|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "tata_medicare_pw#p26",
+   "gold": [
+    "tata_medicare_pw#p26"
+   ],
+   "top_pages": [
+    "tata_medicare_pw#p26",
+    "tata_medicare_pw#p12",
+    "tata_medicare_pw#p24"
+   ]
+  },
+  {
+   "job": "TM09|P2|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "tata_medicare_pw#p14",
+   "gold": [],
+   "top_pages": [
+    "tata_medicare_pw#p14",
+    "tata_medicare_pw#p37",
+    "tata_medicare_pw#p17"
+   ]
+  },
+  {
+   "job": "TM09|P2|photo|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "tata_medicare_pw#p37",
+   "gold": [],
+   "top_pages": [
+    "tata_medicare_pw#p37",
+    "tata_medicare_pw#p32",
+    "tata_medicare_pw#p14"
+   ]
+  },
+  {
+   "job": "TM09|P3|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "tata_medicare_pw#p14",
+   "gold": [],
+   "top_pages": [
+    "tata_medicare_pw#p14",
+    "tata_medicare_pw#p17",
+    "tata_medicare_pw#p37"
+   ]
+  },
+  {
+   "job": "TM10|P2|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "tata_medicare_pw#p47",
+   "gold": [],
+   "top_pages": [
+    "tata_medicare_pw#p47",
+    "tata_medicare_pw#p39",
+    "tata_medicare_pw#p3"
+   ]
+  },
+  {
+   "job": "TM10|P2|photo|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "tata_medicare_pw#p39",
+   "gold": [],
+   "top_pages": [
+    "tata_medicare_pw#p39",
+    "tata_medicare_pw#p47",
+    "tata_medicare_pw#p40"
+   ]
+  },
+  {
+   "job": "TM10|P3|clean|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "tata_medicare_pw#p47",
+   "gold": [],
+   "top_pages": [
+    "tata_medicare_pw#p47",
+    "tata_medicare_pw#p39",
+    "tata_medicare_pw#p3"
+   ]
+  },
+  {
+   "job": "MM001|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_0b854773#p12",
+   "gold": [
+    "mmlb_0b854773#p2"
+   ],
+   "top_pages": [
+    "mmlb_0b854773#p12",
+    "mmlb_0b854773#p2",
+    "mmlb_0b854773#p15"
+   ]
+  },
+  {
+   "job": "MM002|P3|mmlb|en",
+   "answerable": false,
+   "correct": false,
+   "abstained": false,
+   "answer": "Capt. John W. Sanders III, CAPT, MC, USN",
+   "cited": "mmlb_0b854773#p12",
+   "gold": [],
+   "top_pages": [
+    "mmlb_0b854773#p12",
+    "mmlb_0b854773#p2",
+    "mmlb_0b854773#p1"
+   ]
+  },
+  {
+   "job": "MM003|P3|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rear Adm. (Ret.) Tim Ziemer",
+   "cited": "mmlb_0b854773#p1",
+   "gold": [
+    "mmlb_0b854773#p1"
+   ],
+   "top_pages": [
+    "mmlb_0b854773#p1",
+    "mmlb_0b854773#p4",
+    "mmlb_0b854773#p12"
+   ]
+  },
+  {
+   "job": "MM004|P3|mmlb|en",
+   "answerable": false,
+   "correct": false,
+   "abstained": false,
+   "answer": "Rear Adm. (Ret.) Tim Ziemer",
+   "cited": "mmlb_0b854773#p1",
+   "gold": [],
+   "top_pages": [
+    "mmlb_0b854773#p1",
+    "mmlb_0b854773#p4",
+    "mmlb_0b854773#p15"
+   ]
+  },
+  {
+   "job": "MM005|P3|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": [
+    "Dr. Walter Gwenigale",
+    "Dr. Fatorma Bolay",
+    "U.S. Marine Col. Vernon Graham"
+   ],
+   "cited": "mmlb_0b854773#p7",
+   "gold": [
+    "mmlb_0b854773#p7"
+   ],
+   "top_pages": [
+    "mmlb_0b854773#p7",
+    "mmlb_0b854773#p1",
+    "mmlb_0b854773#p3"
+   ]
+  },
+  {
+   "job": "MM006|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "{\"answer\": \"2\", \"page\": 1, \"quote\": \"Photo from DVIDS. families in need,” said Chief Petty Officer Arvin Salas, a hospital corpsman with 21st Dental Company. “Every 300 that register, one gets called,” Salas said. “The more people we can help the better.” Salas said a bone marrow transplant can raise a patient’s chances of living from zero to 80 percent. “It can happen to anybody,” said Petty Officer 1st Class Dennis Gonzales of being chosen to donate. “It’s a one in 300 chance. You can always be that one. Who’s to say it won’t be my kid 10 years from now [who needs marrow].” Gonzales added that service members are “prime donors,” as they are already required to be physically fit to serve in the military. “Everyone should have a second chance at life,” said Pfc. Tommy Arko, a mortar",
+   "cited": null,
+   "gold": [
+    "mmlb_0b854773#p14",
+    "mmlb_0b854773#p15",
+    "mmlb_0b854773#p2",
+    "mmlb_0b854773#p4",
+    "mmlb_0b854773#p5"
+   ],
+   "top_pages": [
+    "mmlb_0b854773#p5",
+    "mmlb_0b854773#p6",
+    "mmlb_0b854773#p4"
+   ]
+  },
+  {
+   "job": "MM007|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": null,
+   "gold": [
+    "mmlb_0b854773#p9"
+   ],
+   "top_pages": [
+    "mmlb_0b854773#p6",
+    "mmlb_0b854773#p5",
+    "mmlb_0b854773#p16"
+   ]
+  },
+  {
+   "job": "MM008|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_f8d3a162#p17",
+   "gold": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p16"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p17",
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p1"
+   ]
+  },
+  {
+   "job": "MM009|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "3",
+   "cited": "mmlb_f8d3a162#p15",
+   "gold": [
+    "mmlb_f8d3a162#p4",
+    "mmlb_f8d3a162#p5",
+    "mmlb_f8d3a162#p6"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p11",
+    "mmlb_f8d3a162#p6"
+   ]
+  },
+  {
+   "job": "MM010|P3|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Florida Department of Health",
+   "cited": "mmlb_e79deb02#p2",
+   "gold": [
+    "mmlb_e79deb02#p2"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p16",
+    "mmlb_e79deb02#p5"
+   ]
+  },
+  {
+   "job": "MM011|P3|mmlb|en",
+   "answerable": false,
+   "correct": false,
+   "abstained": false,
+   "answer": "Florida Department of Health",
+   "cited": "mmlb_e79deb02#p2",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p5",
+    "mmlb_e79deb02#p6"
+   ]
+  },
+  {
+   "job": "MM012|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "Version 1.3 Revised May 2016",
+   "cited": "mmlb_e79deb02#p2",
+   "gold": [
+    "mmlb_e79deb02#p5"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p6"
+   ]
+  },
+  {
+   "job": "MM013|P3|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "By December 31, 2018, reduce the average time to issue a license from 65 days (2015) to 49 days.",
+   "cited": "mmlb_e79deb02#p6",
+   "gold": [
+    "mmlb_e79deb02#p5"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p6",
+    "mmlb_e79deb02#p5",
+    "mmlb_e79deb02#p16"
+   ]
+  },
+  {
+   "job": "MM014|P3|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rick Scott",
+   "cited": "mmlb_e79deb02#p1",
+   "gold": [
+    "mmlb_e79deb02#p1"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p1",
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p9"
+   ]
+  },
+  {
+   "job": "MM015|P3|mmlb|en",
+   "answerable": false,
+   "correct": false,
+   "abstained": false,
+   "answer": "Rick Scott",
+   "cited": "mmlb_e79deb02#p1",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p1",
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p9"
+   ]
+  },
+  {
+   "job": "MM016|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p6",
+   "gold": [
+    "mmlb_e79deb02#p1"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p6",
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p5"
+   ]
+  },
+  {
+   "job": "MM017|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p3",
+   "gold": [
+    "mmlb_e79deb02#p4"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p16",
+    "mmlb_e79deb02#p6"
+   ]
+  },
+  {
+   "job": "MM018|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p3",
+   "gold": [
+    "mmlb_e79deb02#p12"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p17",
+    "mmlb_e79deb02#p2"
+   ]
+  },
+  {
+   "job": "MM019|P3|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p3",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p13",
+    "mmlb_e79deb02#p17"
+   ]
+  },
+  {
+   "job": "MM020|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p6",
+   "gold": [
+    "mmlb_e79deb02#p5"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p6",
+    "mmlb_e79deb02#p16",
+    "mmlb_e79deb02#p5"
+   ]
+  },
+  {
+   "job": "MM021|P3|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p6",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p6",
+    "mmlb_e79deb02#p17",
+    "mmlb_e79deb02#p3"
+   ]
+  },
+  {
+   "job": "MM022|P3|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p17",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p17",
+    "mmlb_e79deb02#p4",
+    "mmlb_e79deb02#p2"
+   ]
+  },
+  {
+   "job": "MM023|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "10",
+   "cited": "mmlb_e79deb02#p13",
+   "gold": [
+    "mmlb_e79deb02#p13",
+    "mmlb_e79deb02#p14"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p13",
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p16"
+   ]
+  },
+  {
+   "job": "MM024|P3|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p13",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p13",
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p11"
+   ]
+  },
+  {
+   "job": "MM025|P3|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "5",
+   "cited": "mmlb_e79deb02#p3",
+   "gold": [
+    "mmlb_e79deb02#p11",
+    "mmlb_e79deb02#p13",
+    "mmlb_e79deb02#p16",
+    "mmlb_e79deb02#p17",
+    "mmlb_e79deb02#p7"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p11"
+   ]
+  },
+  {
+   "job": "MM026|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p11",
+   "gold": [
+    "mmlb_e79deb02#p7",
+    "mmlb_e79deb02#p9"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p11",
+    "mmlb_e79deb02#p7",
+    "mmlb_e79deb02#p9"
+   ]
+  },
+  {
+   "job": "MM027|P3|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p11",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p11",
+    "mmlb_e79deb02#p7",
+    "mmlb_e79deb02#p9"
+   ]
+  },
+  {
+   "job": "MM028|P3|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "2021-02-08",
+   "cited": "mmlb_a5879805#p14",
+   "gold": [
+    "mmlb_a5879805#p14"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p3",
+    "mmlb_a5879805#p14",
+    "mmlb_a5879805#p11"
+   ]
+  },
+  {
+   "job": "MM029|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "1",
+   "cited": "mmlb_a5879805#p14",
+   "gold": [],
+   "top_pages": [
+    "mmlb_a5879805#p14",
+    "mmlb_a5879805#p5",
+    "mmlb_a5879805#p4"
+   ]
+  },
+  {
+   "job": "MM030|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_a5879805#p14",
+   "gold": [
+    "mmlb_a5879805#p14"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p14",
+    "mmlb_a5879805#p15",
+    "mmlb_a5879805#p10"
+   ]
+  },
+  {
+   "job": "MM031|P3|mmlb|en",
+   "answerable": false,
+   "correct": false,
+   "abstained": false,
+   "answer": "514-312-0292",
+   "cited": "mmlb_a5879805#p14",
+   "gold": [],
+   "top_pages": [
+    "mmlb_a5879805#p14",
+    "mmlb_a5879805#p15",
+    "mmlb_a5879805#p3"
+   ]
+  },
+  {
+   "job": "MM032|P3|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "CANADA SUPERIOR COURT (Class Action) PROVINCE OF QUÉBEC DISTRICT OF MONTRÉAL",
+   "cited": "mmlb_a5879805#p1",
+   "gold": [
+    "mmlb_a5879805#p1"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p3",
+    "mmlb_a5879805#p1",
+    "mmlb_a5879805#p4"
+   ]
+  },
+  {
+   "job": "MM033|P3|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "lnahmiash@infavocats.com",
+   "cited": "mmlb_a5879805#p14",
+   "gold": [
+    "mmlb_a5879805#p14"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p14",
+    "mmlb_a5879805#p15",
+    "mmlb_a5879805#p1"
+   ]
+  },
+  {
+   "job": "MM034|P3|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_a5879805#p14",
+   "gold": [
+    "mmlb_a5879805#p2"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p2",
+    "mmlb_a5879805#p14",
+    "mmlb_a5879805#p4"
+   ]
+  },
+  {
+   "job": "MM035|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "12",
+   "cited": "mmlb_a5879805#p4",
+   "gold": [
+    "mmlb_a5879805#p1",
+    "mmlb_a5879805#p10",
+    "mmlb_a5879805#p11",
+    "mmlb_a5879805#p12",
+    "mmlb_a5879805#p2",
+    "mmlb_a5879805#p3",
+    "mmlb_a5879805#p4",
+    "mmlb_a5879805#p5",
+    "mmlb_a5879805#p6",
+    "mmlb_a5879805#p9"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p4",
+    "mmlb_a5879805#p3",
+    "mmlb_a5879805#p5"
+   ]
+  },
+  {
+   "job": "MM036|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "{\"answer\": \"P-26\", \"page\": 1, \"quote\": \"the 2016 MD&A filed as Exhibit P-7 and denies anything inconsistent therewith; 19. As regards the allegations set forth at paragraph 44 of the Application, it refers this Honourable Court to the 2016 Annual Report filed as Exhibit P-8 and denies anything inconsistent therewith; 20. As regards the allegations set forth at paragraph 45 of the Application, it refers this Honourable Court to the quarterly MD&As filed as Exhibit P-19 and denies anything inconsistent therewith; 21. As regards the allegations set forth at paragraph 46 of the Application, it refers this Honourable Court to Exhibit P-23 and denies anything inconsistent therewith; 22. It denies the allegation set forth at paragraph 47 of the Application and adds that it is exclusively predicated on the two inadmissible CBC Reports communicated as Exhibits P-10 and P-11",
+   "cited": null,
+   "gold": [],
+   "top_pages": [
+    "mmlb_a5879805#p3",
+    "mmlb_a5879805#p2",
+    "mmlb_a5879805#p4"
+   ]
+  },
+  {
+   "job": "MM037|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": 2,
+   "cited": null,
+   "gold": [
+    "mmlb_a5879805#p1",
+    "mmlb_a5879805#p10",
+    "mmlb_a5879805#p2",
+    "mmlb_a5879805#p3"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p3",
+    "mmlb_a5879805#p2",
+    "mmlb_a5879805#p4"
+   ]
+  },
+  {
+   "job": "MM038|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p3",
+   "gold": [
+    "mmlb_3276a5b9#p16"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p3",
+    "mmlb_3276a5b9#p1",
+    "mmlb_3276a5b9#p7"
+   ]
+  },
+  {
+   "job": "MM039|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p5",
+   "gold": [
+    "mmlb_3276a5b9#p11"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p5",
+    "mmlb_3276a5b9#p1",
+    "mmlb_3276a5b9#p3"
+   ]
+  },
+  {
+   "job": "MM040|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p4",
+   "gold": [
+    "mmlb_3276a5b9#p15"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p4",
+    "mmlb_3276a5b9#p3",
+    "mmlb_3276a5b9#p1"
+   ]
+  },
+  {
+   "job": "MM041|P3|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p3",
+   "gold": [
+    "mmlb_3276a5b9#p10"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p3",
+    "mmlb_3276a5b9#p4",
+    "mmlb_3276a5b9#p1"
+   ]
+  },
+  {
+   "job": "MM042|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p5",
+   "gold": [
+    "mmlb_3276a5b9#p13",
+    "mmlb_3276a5b9#p14"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p5",
+    "mmlb_3276a5b9#p3",
+    "mmlb_3276a5b9#p6"
+   ]
+  },
+  {
+   "job": "MM043|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p15",
+   "gold": [
+    "mmlb_3276a5b9#p15",
+    "mmlb_3276a5b9#p16"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p15",
+    "mmlb_3276a5b9#p16",
+    "mmlb_3276a5b9#p5"
+   ]
+  },
+  {
+   "job": "MM044|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p4",
+   "gold": [],
+   "top_pages": [
+    "mmlb_3276a5b9#p4",
+    "mmlb_3276a5b9#p7",
+    "mmlb_3276a5b9#p5"
+   ]
+  },
+  {
+   "job": "MM045|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p15",
+   "gold": [
+    "mmlb_3276a5b9#p15",
+    "mmlb_3276a5b9#p16"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p15",
+    "mmlb_3276a5b9#p16",
+    "mmlb_3276a5b9#p5"
+   ]
+  },
+  {
+   "job": "MM046|P3|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_7c3f6204#p8",
+   "gold": [],
+   "top_pages": [
+    "mmlb_7c3f6204#p8",
+    "mmlb_7c3f6204#p15",
+    "mmlb_7c3f6204#p4"
+   ]
+  },
+  {
+   "job": "MM047|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_7c3f6204#p13",
+   "gold": [
+    "mmlb_7c3f6204#p1"
+   ],
+   "top_pages": [
+    "mmlb_7c3f6204#p13",
+    "mmlb_7c3f6204#p5",
+    "mmlb_7c3f6204#p4"
+   ]
+  },
+  {
+   "job": "MM048|P3|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_7c3f6204#p5",
+   "gold": [
+    "mmlb_7c3f6204#p1"
+   ],
+   "top_pages": [
+    "mmlb_7c3f6204#p5",
+    "mmlb_7c3f6204#p15",
+    "mmlb_7c3f6204#p12"
+   ]
+  },
+  {
+   "job": "MM049|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_7c3f6204#p10",
+   "gold": [
+    "mmlb_7c3f6204#p13",
+    "mmlb_7c3f6204#p14"
+   ],
+   "top_pages": [
+    "mmlb_7c3f6204#p10",
+    "mmlb_7c3f6204#p6",
+    "mmlb_7c3f6204#p13"
+   ]
+  },
+  {
+   "job": "MM050|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_7c3f6204#p15",
+   "gold": [
+    "mmlb_7c3f6204#p1",
+    "mmlb_7c3f6204#p10",
+    "mmlb_7c3f6204#p11",
+    "mmlb_7c3f6204#p12",
+    "mmlb_7c3f6204#p13",
+    "mmlb_7c3f6204#p14",
+    "mmlb_7c3f6204#p15",
+    "mmlb_7c3f6204#p2",
+    "mmlb_7c3f6204#p3",
+    "mmlb_7c3f6204#p4",
+    "mmlb_7c3f6204#p5",
+    "mmlb_7c3f6204#p6",
+    "mmlb_7c3f6204#p7",
+    "mmlb_7c3f6204#p8",
+    "mmlb_7c3f6204#p9"
+   ],
+   "top_pages": [
+    "mmlb_7c3f6204#p15",
+    "mmlb_7c3f6204#p5",
+    "mmlb_7c3f6204#p1"
+   ]
+  },
+  {
+   "job": "MM051|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "Hanson",
+   "cited": "mmlb_7c3f6204#p11",
+   "gold": [
+    "mmlb_7c3f6204#p1"
+   ],
+   "top_pages": [
+    "mmlb_7c3f6204#p11",
+    "mmlb_7c3f6204#p5",
+    "mmlb_7c3f6204#p13"
+   ]
+  },
+  {
+   "job": "MM052|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "0",
+   "cited": "mmlb_f8d3a162#p11",
+   "gold": [
+    "mmlb_f8d3a162#p1"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p11",
+    "mmlb_f8d3a162#p13",
+    "mmlb_f8d3a162#p5"
+   ]
+  },
+  {
+   "job": "MM053|P3|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_f8d3a162#p12",
+   "gold": [],
+   "top_pages": [
+    "mmlb_f8d3a162#p12",
+    "mmlb_f8d3a162#p3",
+    "mmlb_f8d3a162#p8"
+   ]
+  },
+  {
+   "job": "MM054|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_f8d3a162#p16",
+   "gold": [
+    "mmlb_f8d3a162#p16"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p16",
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p7"
+   ]
+  },
+  {
+   "job": "MM055|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_f8d3a162#p15",
+   "gold": [
+    "mmlb_f8d3a162#p1",
+    "mmlb_f8d3a162#p2"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p5",
+    "mmlb_f8d3a162#p7"
+   ]
+  },
+  {
+   "job": "MM056|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "We Want Our MTV (International)",
+   "cited": "mmlb_f8d3a162#p7",
+   "gold": [
+    "mmlb_f8d3a162#p7"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p7",
+    "mmlb_f8d3a162#p12"
+   ]
+  },
+  {
+   "job": "MM057|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "2",
+   "cited": "mmlb_f8d3a162#p15",
+   "gold": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p3",
+    "mmlb_f8d3a162#p4",
+    "mmlb_f8d3a162#p7"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p7",
+    "mmlb_f8d3a162#p14"
+   ]
+  },
+  {
+   "job": "MM058|P3|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "8",
+   "cited": "mmlb_f8d3a162#p3",
+   "gold": [
+    "mmlb_f8d3a162#p6",
+    "mmlb_f8d3a162#p7"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p3",
+    "mmlb_f8d3a162#p6",
+    "mmlb_f8d3a162#p7"
+   ]
+  },
+  {
+   "job": "MM059|P3|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Using Financial Information and Accounting",
+   "cited": "mmlb_f8d3a162#p15",
+   "gold": [
+    "mmlb_f8d3a162#p10"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p10",
+    "mmlb_f8d3a162#p8"
+   ]
+  },
   {
    "job": "MM001|P1|mmlb|en",
    "answerable": true,

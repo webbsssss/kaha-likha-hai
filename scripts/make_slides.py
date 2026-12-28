@@ -155,6 +155,25 @@ def main() -> None:
         "Not written in this policy. Ask the insurer in writing.",
         "Patram read the closest pages and found no premium table, so it says so instead of guessing.",
         nf_img, False, "Abstention · phone photo")
+    # Failures slide from the real misses of the main pipeline.
+    fpath = ROOT / "results" / "failures.json"
+    fails = json.loads(fpath.read_text(encoding="utf-8")).get("insurance|F1|photo|en", {}) if fpath.exists() else {}
+    counts = fails.get("counts", {})
+    total = sum(counts.values()) or 1
+    rows_html = "".join(f"<tr><td>{k}</td><td class='num'>{n}</td></tr>" for k, n in
+                        sorted(counts.items(), key=lambda kv: -kv[1]) if not k.startswith("ok"))
+    ex = []
+    for cat in ("search miss", "wrong reading", "false not found", "answered an unanswerable question"):
+        for e in fails.get("examples", {}).get(cat, [])[:1]:
+            ex.append(f"<li><b>{cat}:</b> “{e['question']}” expected <i>{e['expected'] or 'not found'}</i>, "
+                      f"got <i>{e['got']}</i></li>")
+    slides["07_failures"] = page(f"""
+<h2>Where it still fails (phone photos, {total} questions)</h2>
+<div class='row'>
+  <div class='card' style='flex: .8'><table>{rows_html}</table></div>
+  <div class='card' style='flex: 1.2'><ul style='font-size: 30px; line-height: 1.35'>{''.join(ex[:3])}</ul></div>
+</div>
+<p class='foot'>Most misses are search misses: if the right page is not among the 3 Patram sees, it cannot answer. Next: page-aware search.</p>""")
     for name, html in sorted(slides.items()):
         (out / f"{name}.html").write_text(html, encoding="utf-8")
     from render import render
