@@ -28,6 +28,8 @@ def _gpu_reads(task: str, condition: str) -> dict[str, str]:
     """Patram reads from every Kaggle/HF run folder under results/ (first one found wins per page)."""
     out: dict[str, str] = {}
     for base in sorted((ROOT / "results").glob("**/reads")):
+        if "smoke" in base.as_posix():      # the smoke test used the same prompt on 4 pages; full runs only
+            continue
         folder = base / task / condition
         if not folder.exists():
             continue
