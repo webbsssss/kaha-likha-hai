@@ -120,7 +120,7 @@ Examples with pages: `python scripts/failures.py`.
   benchmark, image reading beats the text layer {h['mmlb_img_correct']} vs {h['mmlb_txt_correct']} ({h['mmlb_diff']}).
 - Free to run: {h['card_s_per_page']} s per page on Kaggle's 2× T4, {h['cost_per_1000']} per 1,000 pages at cloud rates.
 - **Browse every answer with its boxed page:** [results explorer](https://huggingface.co/spaces/beingwebs/kaha-likha-hai-results)
-- Video: [docs/video.mp4](docs/video.mp4) · Write-up: [docs/writeup.pdf](docs/writeup.pdf) · Try your own policy:
+- Video (2:57, narrated by Anumit Bajpai): [docs/video.mp4](docs/video.mp4) · Write-up: [docs/writeup.pdf](docs/writeup.pdf) · Try your own policy:
   [notebooks/try_your_policy.ipynb](notebooks/try_your_policy.ipynb)
 <!-- /GLANCE -->"""
     if "<!-- GLANCE -->" in readme:

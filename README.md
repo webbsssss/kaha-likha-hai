@@ -14,7 +14,7 @@ Track 2 (Read, then retrieve) of the Patram Innovision Hackathon by BharatGen. P
   benchmark, image reading beats the text layer 36% vs 23% (+13.6 points [+4.5, +25.0]).
 - Free to run: 19 s per page on Kaggle's 2× T4, $3.78 per 1,000 pages at cloud rates.
 - **Browse every answer with its boxed page:** [results explorer](https://huggingface.co/spaces/beingwebs/kaha-likha-hai-results)
-- Video: [docs/video.mp4](docs/video.mp4) · Write-up: [docs/writeup.pdf](docs/writeup.pdf) · Try your own policy:
+- Video (2:57, narrated by Anumit Bajpai): [docs/video.mp4](docs/video.mp4) · Write-up: [docs/writeup.pdf](docs/writeup.pdf) · Try your own policy:
   [notebooks/try_your_policy.ipynb](notebooks/try_your_policy.ipynb)
 <!-- /GLANCE -->
 

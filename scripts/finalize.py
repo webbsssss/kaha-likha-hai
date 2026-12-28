@@ -45,6 +45,8 @@ def main() -> None:
     run("scripts/make_slides.py")
     if "--no-video" not in sys.argv:
         run("scripts/make_video.py")
+        if (ROOT / "build" / "anumit_video" / "words.json").exists():
+            run("scripts/make_video_voice.py")
     run("scripts/make_explorer.py")
 
 

@@ -1,4 +1,5 @@
-"""Build the 3-minute video: slides (build/video/slides/*.png) + narration (edge-tts) -> docs/video.mp4
+"""Build the fallback video with synthetic narration (edge-tts): slides + app clip -> build/video/video_tts.mp4
+(docs/video.mp4 is Anumit's own narration, built by scripts/make_video_voice.py)
 
     python scripts/make_video.py
 Narration numbers are read from results/headline.json, like the slides. Voices: en-IN-PrabhatNeural (narrator),
@@ -142,7 +143,7 @@ def main() -> None:
         print(f"{slide:22} {d:5.1f}s  (total {total:5.1f}s)")
     lst = V / "clips.txt"
     lst.write_text("".join(f"file '{c.as_posix()}'\n" for c in clips), encoding="utf-8")
-    out = ROOT / "docs" / "video.mp4"
+    out = ROOT / "build" / "video" / "video_tts.mp4"
     subprocess.run([ff, "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)],
                    check=True, capture_output=True)
     print(f"wrote {out.relative_to(ROOT)}: {total:.0f} s" + ("  ** OVER 3 MINUTES **" if total > 180 else ""))

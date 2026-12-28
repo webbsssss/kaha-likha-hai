@@ -27,7 +27,7 @@ We tested it honestly: 281 pages of 7 real public policies, each also as a simul
 **Use of Patram 1.5:** page reading (OCR 3.0 card prompt), full-page Markdown (reading-quality test), multi-image question answering with page citation and quote, and abstention (NOT_FOUND).
 
 **Form fields**
-- Video URL: https://beingwebs-kaha-likha-hai-results.static.hf.space/video.mp4 (same file as docs/video.mp4, 2:50)
+- Video URL: https://beingwebs-kaha-likha-hai-results.static.hf.space/video.mp4 (same file as docs/video.mp4, 2:57, narrated by Anumit Bajpai)
 - Presentation: docs/slides.pdf (10 slides)
 - Demo Link: https://huggingface.co/spaces/beingwebs/kaha-likha-hai-results (every question, Patram's answer, the boxed page)
 - Repository URL: https://github.com/webbsssss/kaha-likha-hai
