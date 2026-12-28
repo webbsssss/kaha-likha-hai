@@ -67,8 +67,11 @@ def norm(s: str) -> str:
     return s
 
 
-def insurance_correct(q: dict, parsed: dict) -> bool:
-    ans = norm(" ".join(str(parsed.get(k, "")) for k in ("answer", "quote")))
+def insurance_correct(q: dict, parsed: dict, strict: bool = False) -> bool:
+    """Every answer key must match. By default the answer and the quote shown next to it are read together (what the
+    user sees); strict=True reads the answer text alone."""
+    fields = ("answer",) if strict else ("answer", "quote")
+    ans = norm(" ".join(str(parsed.get(k, "")) for k in fields))
     for key in q["answer_keys"]:
         if key == "NEG":
             if not NEG.search(ans):
@@ -99,7 +102,11 @@ def mmlb_correct(q: dict, parsed: dict) -> bool:
         except (ValueError, SyntaxError):
             items = [gold]
         a = " ".join(_tokens(ans))
-        return all(" ".join(_tokens(str(it))) in a for it in items)
+        if not all(" ".join(_tokens(str(it))) in a for it in items):
+            return False
+        # A reply that lists far more items than asked for is not a correct answer (e.g. every exhibit P-5..P-26).
+        n_reply = len([x for x in re.split(r",|;|\band\b|\n", ans) if x.strip()])
+        return n_reply <= len(items) + 1
     g, a = _tokens(gold), _tokens(ans)
     if " ".join(g) in " ".join(a):
         return True
@@ -140,8 +147,10 @@ def main() -> None:
         g = groups[(("MMLongBench" if is_mmlb else "insurance"), pipe, cond, lang)]
         if q["answerable"]:
             ok = (not abst) and (mmlb_correct(q, parsed) if is_mmlb else insurance_correct(q, parsed))
+            ok_strict = (not abst) and (mmlb_correct(q, parsed) if is_mmlb else insurance_correct(q, parsed, True))
             cp = cited_page(r, parsed)
             g["correct"].append(float(ok))
+            g["correct_strict"].append(float(ok_strict))
             g["cited_ok"].append(float(bool(cp and cp in gold)))
             g["retrieved_gold"].append(float(bool(gold & set(r["top_pages"]))))
             g["false_abstain"].append(float(abst))
