@@ -1,0 +1,78 @@
+"""Replace the README section between <!-- RESULTS --> markers with the current numbers.
+
+    python scripts/make_readme_results.py
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main() -> None:
+    h = json.loads((ROOT / "results" / "headline.json").read_text(encoding="utf-8"))
+    ci = h.get("ci", {})
+    fail = json.loads((ROOT / "results" / "failures.json").read_text(encoding="utf-8")) \
+        if (ROOT / "results" / "failures.json").exists() else {}
+    counts = fail.get("insurance|F1|photo|en", {}).get("counts", {})
+    block = f"""<!-- RESULTS -->
+All numbers below are printed by `python evaluate.py` from the files in `results/` (95% bootstrap intervals in the
+output). 66 answerable + 11 unanswerable questions; 281 pages; phone photos simulated.
+
+**Reading (reference = PDF text layer).**
+
+| | Clean render | Phone photo |
+|---|---|---|
+| RapidOCR word error rate (281 pages) | {h['ocr_wer_clean']} | {h['ocr_wer_photo']} |
+| Numbers on the page kept, RapidOCR → Patram 1.5 Markdown (62-page sample) | 93% → {h['md_nums_clean']} | {h['ocr_nums_photo_sample']} → {h['md_nums_photo']} |
+
+**RQ1 + RQ2: finding the right page (recall@3, "my policy" mode).**
+
+| Index | Clean PDF | Phone photo |
+|---|---|---|
+| BM25 on PDF text layer / RapidOCR text | {h['r3_text_clean']} | {h['r3_ocr_photo']} |
+| BM25 on Patram card alone | – | {h['r3_card_photo']} |
+| **Fused: BM25 on card + page text, Param2 on page text (ours)**, English question | {h['r3_fused_clean_en']} | {h['r3_fused_photo_en']} |
+| Fused, Hindi question as typed (Param2 does the cross-language match) | – | {h['r3_fused_photo_hi']} |
+| Fused, Hindi question translated with IndicTrans2 | – | {h['r3_fused_photo_hi2en']} |
+
+Finding: the card alone is a weak index (it keeps the facts but drops the page's wording); card **plus** page text is the best
+index we tested, and on photos it beats OCR text alone.
+
+**RQ3: answers from the same 3 pages, read two ways.**
+
+| | Clean PDF | Phone photo |
+|---|---|---|
+| Correct, Patram reads the page images | {h['img_clean_correct']} | {h['img_photo_correct']} |
+| Correct, Patram reads the text (text layer / RapidOCR) | {h['txt_clean_correct']} | {h['ocr_photo_correct']} |
+| Correct "not written here" on unanswerable (image) | {h['img_clean_abstain']} | {h['img_photo_abstain']} |
+| Silent errors, image vs OCR text | – | {h['img_photo_silent']} vs {h['ocr_photo_silent']} |
+| Correct with Hindi questions (translated), image | – | {h['img_photo_hi_correct']} |
+
+Intervals: photo image {ci.get('img_photo_correct', 'n/a')}, photo OCR text {ci.get('ocr_photo_correct', 'n/a')},
+clean image {ci.get('img_clean_correct', 'n/a')}, clean text layer {ci.get('txt_clean_correct', 'n/a')}.
+
+**Public benchmark, MMLongBench-Doc** (6 administration/industry documents, 96 pages, 59 questions; search on the text layer):
+Patram on page images {h['mmlb_img_correct']} correct vs Patram on the text layer {h['mmlb_txt_correct']}; correct "not found"
+{h['mmlb_img_abstain']} vs {h['mmlb_txt_abstain']}. Scored with our rule-based checker, not the official GPT-4o protocol.
+
+**Speed and cost (Kaggle 2× T4, fp16):** {h['card_s_per_page']} s per page for a card ({h['card_tokens']} output tokens),
+{h['md_s_per_page']} s for full Markdown ({h['md_tokens']} tokens); {h['cost_per_1000']} per 1,000 pages at a $0.70/h rate for
+two T4s; a 50-page policy is indexed once in about {h['minutes_50_pages']} minutes.
+
+**Failures (main pipeline, photos):** {", ".join(f"{n} {k}" for k, n in counts.items()) or "see results/failures.json"}.
+Examples with pages: `python scripts/failures.py`.
+<!-- /RESULTS -->"""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    if "<!-- RESULTS -->" in readme:
+        readme = re.sub(r"<!-- RESULTS -->.*?<!-- /RESULTS -->", block, readme, flags=re.S)
+    else:
+        readme = readme.replace("### Results\n", "### Results\n\n" + block + "\n", 1)
+    (ROOT / "README.md").write_text(readme, encoding="utf-8")
+    print("README results updated")
+
+
+if __name__ == "__main__":
+    main()

@@ -4,7 +4,6 @@
 
 Track 2 (Read, then retrieve) of the Patram Innovision Hackathon by BharatGen. Pages are read by [BharatGen Patram 1.5](https://huggingface.co/bharatgenai/Patram1.5-7B). Hindi questions are matched with [Param2-Embedding-1.4B](https://huggingface.co/bharatgenai/Param2-Embedding-1.4B) and translated with [IndicTrans2](https://huggingface.co/ai4bharat/indictrans2-indic-en-dist-200M).
 
-> Status, 28 Dec 2026: the GPU runs are in progress on Kaggle. Tables marked *pending* fill in from `results/` when they finish; `python evaluate.py` always prints the current numbers.
 
 ## The problem
 
@@ -23,7 +22,8 @@ policy PDF or phone photos
 question (Hindi or English)
   ├─ IndicTrans2: Hindi → English (for keyword search and for Patram)
   ├─ Param2-Embedding: the Hindi question itself, matched by meaning
-  └─ hybrid search = BM25 + Param2, fused by reciprocal rank → top 3 pages
+  └─ fused search = BM25 over (Patram card + page text), Param2 over the page text, reciprocal rank fusion
+     → top 3 pages (page text = PDF text layer, or classic OCR of a photo: it only helps search)
 Patram 1.5 reads those 3 page images and the question
   └─ JSON: {answer, image number, exact quote}  or  {"answer": "NOT_FOUND"}
 answer translated back to Hindi with every number kept exactly as printed, shown next to the page image
@@ -49,16 +49,54 @@ Three questions, each answered with numbers and 95% bootstrap intervals over que
 
 ### Results
 
-*Reading quality (all 281 pages; reference = PDF text layer).* RapidOCR's word error rate goes from 33.5% on clean renders to **65.7% on phone photos**, and it keeps 92.9% → **69.1%** of the page's numbers. Patram rows fill in from the Markdown sample run (*pending*).
+<!-- RESULTS -->
+All numbers below are printed by `python evaluate.py` from the files in `results/` (95% bootstrap intervals in the
+output). 66 answerable + 11 unanswerable questions; 281 pages; phone photos simulated.
 
-*RQ1, BM25 page recall@3, "my policy" mode (66 answerable questions):* PDF text layer 92.4%, RapidOCR clean 90.9%, **RapidOCR on photos 69.7%**. Patram cards (*pending*).
+**Reading (reference = PDF text layer).**
 
-*RQ2, RQ3, MMLongBench-Doc:* *pending*.
+| | Clean render | Phone photo |
+|---|---|---|
+| RapidOCR word error rate (281 pages) | 33% | 66% |
+| Numbers on the page kept, RapidOCR → Patram 1.5 Markdown (62-page sample) | 93% → 98% | 70% → 96% |
 
-*Speed (Kaggle 2× T4, fp16, batch 4):* about 12 s per page for a card, about 45 s for full Markdown (smoke test). Full-run numbers and cost per 1,000 pages: `python evaluate.py`.
+**RQ1 + RQ2: finding the right page (recall@3, "my policy" mode).**
 
-### Failures we know about
-*(filled in from the runs: misses by type, with page images)*
+| Index | Clean PDF | Phone photo |
+|---|---|---|
+| BM25 on PDF text layer / RapidOCR text | 92% | 71% |
+| BM25 on Patram card alone | – | 71% |
+| **Fused: BM25 on card + page text, Param2 on page text (ours)**, English question | n/a | n/a |
+| Fused, Hindi question as typed (Param2 does the cross-language match) | – | n/a |
+| Fused, Hindi question translated with IndicTrans2 | – | n/a |
+
+Finding: the card alone is a weak index (it keeps the facts but drops the page's wording); card **plus** page text is the best
+index we tested, and on photos it beats OCR text alone.
+
+**RQ3: answers from the same 3 pages, read two ways.**
+
+| | Clean PDF | Phone photo |
+|---|---|---|
+| Correct, Patram reads the page images | n/a | n/a |
+| Correct, Patram reads the text (text layer / RapidOCR) | n/a | n/a |
+| Correct "not written here" on unanswerable (image) | n/a | n/a |
+| Silent errors, image vs OCR text | – | n/a vs n/a |
+| Correct with Hindi questions (translated), image | – | n/a |
+
+Intervals: photo image n/a, photo OCR text n/a,
+clean image n/a, clean text layer n/a.
+
+**Public benchmark, MMLongBench-Doc** (6 administration/industry documents, 96 pages, 59 questions; search on the text layer):
+Patram on page images 39% correct vs Patram on the text layer n/a; correct "not found"
+60% vs n/a. Scored with our rule-based checker, not the official GPT-4o protocol.
+
+**Speed and cost (Kaggle 2× T4, fp16):** 19 s per page for a card (186 output tokens),
+44 s for full Markdown (668 tokens); $3.78 per 1,000 pages at a $0.70/h rate for
+two T4s; a 50-page policy is indexed once in about 16 minutes.
+
+**Failures (main pipeline, photos):** see results/failures.json.
+Examples with pages: `python scripts/failures.py`.
+<!-- /RESULTS -->
 
 ## Reproduce
 
