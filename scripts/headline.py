@@ -111,6 +111,18 @@ def main() -> None:
                "img_clean_correct": ci(a("insurance|P1|clean|en", "correct")),
                "txt_clean_correct": ci(a("insurance|P3|clean|en", "correct"))}
     # Real phone photos (a teammate photographed printed pages of one policy), when that run exists.
+    rq = load("reading_quality.json")
+    if "real|rapidocr|real" in rq:
+        h["real_ocr_wer"] = pct(rq.get("real|rapidocr|real", {}).get("wer"))
+        h["sim_ocr_wer_same"] = pct(rq.get("real|rapidocr|photo", {}).get("wer"))
+        h["clean_ocr_wer_same"] = pct(rq.get("real|rapidocr|clean", {}).get("wer"))
+        h["real_ocr_nums"] = pct(rq.get("real|rapidocr|real", {}).get("number_recall"))
+        h["sim_ocr_nums_same"] = pct(rq.get("real|rapidocr|photo", {}).get("number_recall"))
+        h["clean_ocr_nums_same"] = pct(rq.get("real|rapidocr|clean", {}).get("number_recall"))
+        h["real_ocr_pages"] = rq.get("real|rapidocr|real", {}).get("pages")
+        h["real_ocr_nums_body"] = pct(rq.get("real|rapidocr|real", {}).get("number_recall_body"))
+        h["sim_ocr_nums_body"] = pct(rq.get("real|rapidocr|photo", {}).get("number_recall_body"))
+        h["clean_ocr_nums_body"] = pct(rq.get("real|rapidocr|clean", {}).get("number_recall_body"))
     if "insurance|F1|real|en" in t:
         real_f = ROOT / "data" / "real_photos" / "pages.jsonl"
         h["real_pages"] = sum(1 for _ in open(real_f, encoding="utf-8")) if real_f.exists() else 0
@@ -131,12 +143,6 @@ def main() -> None:
         h["img_sim_same_q"] = f"{100 * sum(sim) / len(sim):.0f}%" if sim else "n/a"
         tr = trust.get("F1|real|en", {})
         h["trust_real_verified"] = pct(tr.get("verified_share"))
-        rq = load("reading_quality.json")
-        h["real_ocr_wer"] = pct(rq.get("real|rapidocr|real", {}).get("wer"))
-        h["sim_ocr_wer_same"] = pct(rq.get("real|rapidocr|photo", {}).get("wer"))
-        h["real_ocr_nums"] = pct(rq.get("real|rapidocr|real", {}).get("number_recall"))
-        h["sim_ocr_nums_same"] = pct(rq.get("real|rapidocr|photo", {}).get("number_recall"))
-        h["real_card_nums"] = pct(rq.get("real|patram_card|real", {}).get("number_recall"))
         h["ci"]["img_real_correct"] = ci(a("insurance|F1|real|en", "correct"))
         h["ci"]["ocr_real_correct"] = ci(a("insurance|F2|real|en", "correct"))
     (R / "headline.json").write_text(json.dumps(h, indent=1, ensure_ascii=False), encoding="utf-8")

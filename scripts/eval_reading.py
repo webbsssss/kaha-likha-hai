@@ -69,6 +69,18 @@ def main() -> None:
     # Real phone photos of printed pages: same pages, real photo vs our simulated photo vs clean render.
     real_ids = set(load_texts("rapidocr", "real"))
     if real_ids:
+        # Numbers printed on at least half of a document's pages are header/footer small print (registration numbers,
+        # address); "body" numbers leave them out.
+        from collections import defaultdict as _dd
+
+        per_doc = _dd(list)
+        for pid, txt in ref.items():
+            per_doc[pid.split("#")[0]].append(set(numbers(txt)))
+        boiler = {d: {n for n in set().union(*s) if sum(n in x for x in s) >= len(s) / 2} for d, s in per_doc.items()}
+
+        def body(pid, cnt):
+            return Counter({n: v for n, v in cnt.items() if n not in boiler.get(pid.split("#")[0], set())})
+
         for reader in ("rapidocr", "patram_card"):
             for cond in ("real", "photo", "clean"):
                 texts = readers.get((reader, cond)) or load_texts(reader, cond)
@@ -77,10 +89,11 @@ def main() -> None:
                     continue
                 w = [wer(words(ref[i]), words(texts[i])) for i in ids] if reader != "patram_card" else []
                 nr = [x for x in (number_recall(numbers(ref[i]), numbers(texts[i])) for i in ids) if x is not None]
+                nb = [x for x in (number_recall(body(i, numbers(ref[i])), numbers(texts[i])) for i in ids) if x is not None]
                 out[f"real|{reader}|{cond}"] = {"pages": len(ids), "wer": mean_ci(w) if w else None,
-                                                "number_recall": mean_ci(nr)}
+                                                "number_recall": mean_ci(nr), "number_recall_body": mean_ci(nb)}
                 print(f"{reader:12} {cond:6} {len(ids):5}  {fmt(mean_ci(w)) if w else '-':>20}  "
-                      f"{fmt(mean_ci(nr)):>20}   [pages with a real photo]")
+                      f"{fmt(mean_ci(nr)):>20}   body {fmt(mean_ci(nb)):>20}   [pages with a real photo]")
     dst = ROOT / "results" / "reading_quality.json"
     dst.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"\nwrote {dst.relative_to(ROOT)}")

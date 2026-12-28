@@ -99,6 +99,8 @@ index we tested, and on photos it beats OCR text alone.
 Intervals: photo image 81.8% [71.2, 90.9], photo OCR text 68.2% [57.6, 78.8],
 clean image 80.3% [71.2, 89.4], clean text layer 81.8% [72.7, 90.9].
 
+**Real phone photos.** A teammate printed the Arogya Sanjeevani policy and photographed 22 pages with his phone (`data/real_photos/`, matched to pages automatically by `scripts/real_photos_prepare.py`). RapidOCR on these photos: word error 27% (our simulated photos of the same pages: 77%; clean renders: 29%). Numbers in the body text kept: 80% (simulated 87%; clean 90%). Real photos lose the tiny footer print and a sideways table page (all numbers: 57% vs 71% vs 93%). So our simulated photos are harsher than a careful real photo, which makes the simulated results conservative.
+
 **Public benchmark, MMLongBench-Doc** (6 administration/industry documents, 96 pages, 59 questions; search on the text layer):
 Patram on page images 36% correct vs Patram on the text layer 23%; correct "not found"
 60% vs 67%. Scored with our rule-based checker, not the official GPT-4o protocol.
@@ -163,6 +165,6 @@ The notebooks are private. Your Hugging Face token never leaves your machine: th
 
 ## Limits
 - Patram's model card lists English and code-mixed pages; Hindi support here is on the question side (policies in English).
-- The phone photos are simulated. Real photos (folds, glare, fingers, shadows) are harder; a real-photo test set is next.
+- The main photo results use simulated photos of all 281 pages. Real photos were taken of one policy only (22 of its 29 pages; see "Real phone photos" above): that is a check, not a full test set.
 - 77 questions over 7 documents is small; intervals are wide and reported.
 - Gold labels come from the PDF text layer: reviewed by a native Hindi speaker on the team, and auditable through evidence patterns.

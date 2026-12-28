@@ -33,6 +33,16 @@ def main() -> None:
         if (ROOT / "results" / "failures.json").exists() else {}
     main_f = (fail.get("insurance|F1|photo|en") or fail.get("insurance|P1|photo|en") or {}).get("counts", {})
     fails_line = ", ".join(f"{n} {k}" for k, n in sorted(main_f.items(), key=lambda kv: -kv[1]) if not k.startswith("ok"))
+    real_li = "The phone photos are simulated; real photos (folds, glare, fingers) are harder. Labels come from the text layer."
+    if h.get("real_ocr_wer"):
+        real_li = (f"<b>Real photos</b> ({h['real_ocr_pages']} printed pages photographed by a teammate): RapidOCR word error "
+                   f"{h['real_ocr_wer']} vs {h['sim_ocr_wer_same']} on our simulated photos of the same pages; body-text "
+                   f"numbers kept {h['real_ocr_nums_body']} vs {h['sim_ocr_nums_body']}, so the simulation is the harsher "
+                   f"test (real photos lose footer small print and sideways tables)")
+        if h.get("img_real_correct"):
+            real_li += (f"; answers ({h['real_n']} questions): Patram on the photo {h['img_real_correct']} vs OCR text "
+                        f"{h['ocr_real_correct']}")
+        real_li += ". Labels come from the text layer."
     html = f"""<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>
 <h1>Kaha Likha Hai? · कहाँ लिखा है? (Where is it written?)</h1>
 <div class='sub'>Ask your health insurance policy a question in Hindi or English; get the answer with the page it is written on,
@@ -98,7 +108,7 @@ Patram cannot recover; multi-page answers (a clause plus a table elsewhere) are 
 wrong answers, because search does not know page order and Patram matches the nearest event. Counting questions across many
 pictures also fail.</li>
 <li>Hindi as typed by users mixes scripts; pure-Devanagari queries give keyword search nothing to match, so they rely on Param2.</li>
-<li>The phone photos are simulated; real photos (folds, glare, fingers) are harder. Labels come from the text layer.</li>
+<li>{real_li}</li>
 </ul>
 
 <h2>6. Impact and next steps</h2>

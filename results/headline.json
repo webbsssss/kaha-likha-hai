@@ -64,5 +64,15 @@
   "ocr_photo_correct": "68.2% [57.6, 78.8]",
   "img_clean_correct": "80.3% [71.2, 89.4]",
   "txt_clean_correct": "81.8% [72.7, 90.9]"
- }
+ },
+ "real_ocr_wer": "27%",
+ "sim_ocr_wer_same": "77%",
+ "clean_ocr_wer_same": "29%",
+ "real_ocr_nums": "57%",
+ "sim_ocr_nums_same": "71%",
+ "clean_ocr_nums_same": "93%",
+ "real_ocr_pages": 22,
+ "real_ocr_nums_body": "80%",
+ "sim_ocr_nums_body": "87%",
+ "clean_ocr_nums_body": "90%"
 }

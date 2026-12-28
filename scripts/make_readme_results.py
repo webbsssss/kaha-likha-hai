@@ -28,6 +28,24 @@ def main() -> None:
                      f"notebook, on Kaggle 2× T4): models loaded in {res.get('load_s')} s; Patram read 12 pages of the "
                      f"public Arogya Sanjeevani PDF in {res.get('read_pdf_s')} s; answers: {shown}. "
                      f"Full output: `results/kaggle/kaha-pipeline-test/pipeline_test.json`.")
+    real_line = ""
+    if h.get("real_ocr_wer"):
+        real_line = (f"\n**Real phone photos.** A teammate printed the Arogya Sanjeevani policy and photographed "
+                     f"{h['real_ocr_pages']} pages with his phone (`data/real_photos/`, matched to pages automatically by "
+                     f"`scripts/real_photos_prepare.py`). RapidOCR on these photos: word error {h['real_ocr_wer']} (our simulated "
+                     f"photos of the same pages: {h['sim_ocr_wer_same']}; clean renders: {h['clean_ocr_wer_same']}). Numbers in "
+                     f"the body text kept: {h['real_ocr_nums_body']} (simulated {h['sim_ocr_nums_body']}; clean "
+                     f"{h['clean_ocr_nums_body']}). Real photos lose the tiny footer print and a sideways table page (all "
+                     f"numbers: {h['real_ocr_nums']} vs {h['sim_ocr_nums_same']} vs {h['clean_ocr_nums_same']}). So our "
+                     f"simulated photos are harsher than a careful real photo, which makes the simulated results conservative.")
+        if h.get("img_real_correct"):
+            real_line += (f" Answers ({h['real_n']} questions whose evidence pages were photographed, "
+                          f"{h['real_answerable']} answerable): Patram reading the photo is correct on {h['img_real_correct']} vs "
+                          f"{h['ocr_real_correct']} when it reads the OCR text of the same pages ({h['real_diff']}); the same "
+                          f"questions on simulated photos: {h['img_sim_same_q']}. Hindi questions (translated): "
+                          f"{h['img_real_hi_correct']}. Silent errors {h['img_real_silent']} vs {h['ocr_real_silent']}. "
+                          f"A small set: read it as a check that the simulated result carries over to real photos.")
+        real_line += "\n"
     block = f"""<!-- RESULTS -->
 All numbers below are printed by `python evaluate.py` from the files in `results/` (95% bootstrap intervals in the
 output). 66 answerable + 11 unanswerable questions; 281 pages; phone photos simulated.
@@ -64,7 +82,7 @@ index we tested, and on photos it beats OCR text alone.
 
 Intervals: photo image {ci.get('img_photo_correct', 'n/a')}, photo OCR text {ci.get('ocr_photo_correct', 'n/a')},
 clean image {ci.get('img_clean_correct', 'n/a')}, clean text layer {ci.get('txt_clean_correct', 'n/a')}.
-
+{real_line}
 **Public benchmark, MMLongBench-Doc** (6 administration/industry documents, 96 pages, 59 questions; search on the text layer):
 Patram on page images {h['mmlb_img_correct']} correct vs Patram on the text layer {h['mmlb_txt_correct']}; correct "not found"
 {h['mmlb_img_abstain']} vs {h['mmlb_txt_abstain']}. Scored with our rule-based checker, not the official GPT-4o protocol.
@@ -89,11 +107,14 @@ Examples with pages: `python scripts/failures.py`.
 {live_line}
 <!-- /RESULTS -->"""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    real_bullet = (f"\n- On **real phone photos** of a printed policy ({h['real_ocr_pages']} pages, {h['real_n']} questions), Patram "
+                   f"reading the photo answers {h['img_real_correct']} correctly vs {h['ocr_real_correct']} with OCR text."
+                   if h.get("img_real_correct") else "")
     glance = f"""<!-- GLANCE -->
 **At a glance** (281 pages of 7 real policies, 77 questions in Hindi and English, phone photos simulated):
 - On phone photos, classic OCR keeps {h['ocr_nums_photo_sample']} of a page's numbers; **Patram 1.5 keeps {h['md_nums_photo']}**.
 - Patram reading the photo answers **{h['img_photo_correct']}** correctly vs {h['ocr_photo_correct']} when it reads OCR text
-  ({h['photo_comparison']}: {h['photo_diff']}), with fewer silent errors ({h['img_photo_silent']} vs {h['ocr_photo_silent']}).
+  ({h['photo_comparison']}: {h['photo_diff']}), with fewer silent errors ({h['img_photo_silent']} vs {h['ocr_photo_silent']}).{real_bullet}
 - Hindi questions (translated with IndicTrans2) are answered correctly {h['img_photo_hi_correct']} of the time vs {h['img_photo_correct']} in English ({h['hindi_diff']}); on the public MMLongBench-Doc
   benchmark, image reading beats the text layer {h['mmlb_img_correct']} vs {h['mmlb_txt_correct']} ({h['mmlb_diff']}).
 - Free to run: {h['card_s_per_page']} s per page on Kaggle's 2× T4, {h['cost_per_1000']} per 1,000 pages at cloud rates.
