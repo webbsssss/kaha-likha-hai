@@ -138,7 +138,8 @@ args = [sys.executable, "/tmp/gpu_answer.py", "--data", str(root), "--out", "/ka
         "--patram", str(dirs["patram"]), "--param2", str(dirs["param2"]), "--indic-en", str(dirs["indic_en"]),
         "--search-module", "/tmp/search.py", "--max-minutes", str(JOB["max_minutes"]),
         "--pipelines", JOB["pipelines"], "--conditions", JOB.get("conditions", ""),
-        "--fill-cards", JOB.get("fill_cards", ""), "--reader", "/tmp/gpu_read.py"]
+        "--fill-cards", JOB.get("fill_cards", ""), "--reader", "/tmp/gpu_read.py",
+        "--job-regex", JOB.get("job_regex", "")]
 if cards_root:
     args += ["--cards", str(cards_root)]
 log("starting", " ".join(args[2:]))
@@ -152,6 +153,7 @@ def main() -> None:
     ap.add_argument("--pipelines", default="P1")
     ap.add_argument("--conditions", default="")
     ap.add_argument("--fill-cards", default="", help="e.g. photo,clean: read cards the card run did not finish")
+    ap.add_argument("--job-regex", default="", help="only answer jobs whose id matches this regex")
     ap.add_argument("--hours", type=float, default=3.0)
     ap.add_argument("--max-minutes", type=float, default=160)
     ap.add_argument("--skip-data", action="store_true")
@@ -168,7 +170,7 @@ def main() -> None:
             "gpu_read.py": (ROOT / "scripts" / "gpu_read.py").read_text(encoding="utf-8"),
             "search.py": (ROOT / "kahaan" / "search.py").read_text(encoding="utf-8")}
     job = {"files": files, "pip": PIP, "max_minutes": a.max_minutes, "pipelines": a.pipelines,
-           "conditions": a.conditions, "fill_cards": a.fill_cards,
+           "conditions": a.conditions, "fill_cards": a.fill_cards, "job_regex": a.job_regex,
            "code": {k: base64.b64encode(v.encode()).decode() for k, v in code.items()}}
     folder = BUILD / "kernels" / a.name
     shutil.rmtree(folder, ignore_errors=True)

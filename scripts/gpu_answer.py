@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -303,6 +304,7 @@ def main() -> int:
     ap.add_argument("--conditions", default="", help="comma list of conditions to answer (clean,photo,mmlb)")
     ap.add_argument("--fill-cards", default="", help="read missing Patram cards first, for these conditions")
     ap.add_argument("--fill-minutes", type=float, default=90, help="time budget for reading missing cards")
+    ap.add_argument("--job-regex", default="", help="only answer jobs whose id matches, e.g. '\\|mmlb\\||\\|P2\\|'")
     ap.add_argument("--reader", default="/tmp/gpu_read.py", help="path to scripts/gpu_read.py (for --fill-cards)")
     a = ap.parse_args()
     data, out = Path(a.data), Path(a.out)
@@ -355,6 +357,10 @@ def main() -> int:
         if a.conditions:
             keep_c = set(a.conditions.split(","))
             jobs = [j for j in jobs if j[2] in keep_c]
+        if a.job_regex:
+            rx = re.compile(a.job_regex)
+            jobs = [j for j in jobs if rx.search(j[0])]
+        log(f"{len(jobs)} answer jobs selected")
         run_answers(jobs, ranks, texts, corpus, mmlb, data, out, a.patram, a.max_minutes)
     log("done")
     return 0
