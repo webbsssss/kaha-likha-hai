@@ -45,27 +45,27 @@ everything from committed results without a GPU.</p>
 <tr><td>Words lost by RapidOCR (WER vs text layer, 281 pages)</td><td class='n'>33%</td><td class='n'>66%</td></tr>
 <tr><td>Numbers on the page kept (62-page sample): RapidOCR → Patram Markdown</td><td class='n'>93% → 98%</td>
     <td class='n'>70% → 96%</td></tr>
-<tr><td>Right page in top 3, English (BM25 text layer / OCR → fused with Patram card)</td><td class='n'>92% → n/a</td>
-    <td class='n'>71% → n/a</td></tr>
+<tr><td>Right page in top 3, English (BM25 text layer / OCR → fused with Patram card)</td><td class='n'>92% → 92%</td>
+    <td class='n'>71% → 86%</td></tr>
 <tr><td>Right page in top 3, Hindi question: as is (Param2) · translated</td><td class='n'>–</td>
-    <td class='n'>n/a · n/a</td></tr>
+    <td class='n'>70% · 80%</td></tr>
 <tr><td>Correct answers: Patram reads page images vs Patram reads text (text layer on PDFs, OCR on photos)</td>
-    <td class='n'>80% vs 82%</td><td class='n'>76% vs 65%</td></tr>
+    <td class='n'>80% vs 82%</td><td class='n'>82% vs 68%</td></tr>
 <tr><td>Correct answers with Hindi questions (translated), photos</td><td class='n'>–</td><td class='n'>76%</td></tr>
 <tr><td>“Not written here” on the 11 unanswerable questions (image vs OCR text)</td><td class='n'>91%</td>
-    <td class='n'>73% vs 100%</td></tr>
-<tr><td>Silent errors (wrong and unflagged), image vs OCR text</td><td class='n'>–</td><td class='n'>10% vs 18%</td></tr>
+    <td class='n'>91% vs 100%</td></tr>
+<tr><td>Silent errors (wrong and unflagged), image vs OCR text</td><td class='n'>–</td><td class='n'>8% vs 18%</td></tr>
 <tr><td>MMLongBench-Doc: correct, page images vs text layer · correct “not found”</td>
     <td class='n' colspan='2'>39% vs 23% · 60% vs 67%</td></tr>
 </table>
-<p class='small'><b>Speed and cost</b> (2× T4 fp16, free Kaggle): 19 s per page for a card, 44 s for full Markdown (186 vs 668 output tokens); $3.78 per 1,000 pages at $0.70/h; a 50-page policy is indexed once in about 16 min, then each answer takes about 19 s. 95% intervals: photo answers image 75.8% [65.2, 86.4], OCR text 65.2% [54.5, 75.8];
+<p class='small'><b>Speed and cost</b> (2× T4 fp16, free Kaggle): 19 s per page for a card, 44 s for full Markdown (186 vs 668 output tokens); $3.78 per 1,000 pages at $0.70/h; a 50-page policy is indexed once in about 16 min, then each answer takes about 18 s. 95% intervals: photo answers image 81.8% [71.2, 90.9], OCR text 68.2% [57.6, 78.8];
 clean image 80.3% [71.2, 89.4], text layer 81.8% [72.7, 90.9]. Small set (66 answerable): read
 differences with their intervals.</p>
-<p><b>Findings.</b> (1) <b>Phone photos:</b> Patram reading the page image answers 76% correctly vs 65% when it reads OCR text (each with its own search; +10.6 points [-3.0, +24.2]), with fewer silent errors (10% vs 18%). OCR keeps 70% of a photographed page's numbers; Patram keeps 96%. (2) <b>Clean digital PDFs:</b> the PDF's own text layer is as good as the image (80% vs 82%; -1.5 points [-9.1, +6.1]), so the gain is specific to photos and scans. (3) <b>MMLongBench-Doc</b> (charts, figures, layout): image reading wins clearly, 39% vs 23% (+15.9 points [+6.8, +27.3]). (4) The card alone is a weak search index (73% R@3 on clean pages vs 92% for the text layer); card + page text is the best index on photos (n/a). Translated Hindi questions are answered as well as English (76%; +0.0 points [-10.6, +10.6]). (5) Trade-off: reading images answers more often, so it says &ldquo;not found&rdquo; on fewer unanswerable questions (73% vs 100% on photos).</p>
+<p><b>Findings.</b> (1) <b>Phone photos:</b> Patram reading the page image answers 82% correctly vs 68% when it reads OCR text (same 3 pages; +13.6 points [+3.0, +25.8]), with fewer silent errors (8% vs 18%). OCR keeps 70% of a photographed page's numbers; Patram keeps 96%. (2) <b>Clean digital PDFs:</b> the PDF's own text layer is as good as the image (80% vs 82%; -1.5 points [-9.1, +6.1]), so the gain is specific to photos and scans. (3) <b>MMLongBench-Doc</b> (charts, figures, layout): image reading wins clearly, 39% vs 23% (+15.9 points [+6.8, +27.3]). (4) The card alone is a weak search index (73% R@3 on clean pages vs 92% for the text layer); card + page text is the best index on photos (86%). Hindi questions, translated, are answered 76% correctly vs 82% in English (-6.1 points [-15.2, +3.0]): a small gap, mostly from translation. (5) Trade-off: reading images answers more often, so it says &ldquo;not found&rdquo; on fewer unanswerable questions (91% vs 100% on photos).</p>
 
 <h2>5. Failures (honest account)</h2>
 <ul>
-<li>Main pipeline on photos: see results/failures.json. Search misses dominate: when the right page is not in the top 3,
+<li>Main pipeline on photos: 5 search miss, 4 false not found, 3 wrong reading, 1 answered an unanswerable question. Search misses dominate: when the right page is not in the top 3,
 Patram cannot recover; multi-page answers (a clause plus a table elsewhere) are the hardest.</li>
 <li>MMLongBench-Doc: questions about page position (“on the last page”, “page two”) and near-miss dates (2020 vs 2012) get confident
 wrong answers, because search does not know page order and Patram matches the nearest event. Counting questions across many

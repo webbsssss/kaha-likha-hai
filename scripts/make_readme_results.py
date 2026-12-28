@@ -83,7 +83,7 @@ Examples with pages: `python scripts/failures.py`.
 - On phone photos, classic OCR keeps {h['ocr_nums_photo_sample']} of a page's numbers; **Patram 1.5 keeps {h['md_nums_photo']}**.
 - Patram reading the photo answers **{h['img_photo_correct']}** correctly vs {h['ocr_photo_correct']} when it reads OCR text
   ({h['photo_comparison']}: {h['photo_diff']}), with fewer silent errors ({h['img_photo_silent']} vs {h['ocr_photo_silent']}).
-- Hindi questions (translated) are answered as well as English ({h['img_photo_hi_correct']}); on the public MMLongBench-Doc
+- Hindi questions (translated with IndicTrans2) are answered correctly {h['img_photo_hi_correct']} of the time vs {h['img_photo_correct']} in English ({h['hindi_diff']}); on the public MMLongBench-Doc
   benchmark, image reading beats the text layer {h['mmlb_img_correct']} vs {h['mmlb_txt_correct']} ({h['mmlb_diff']}).
 - Free to run: {h['card_s_per_page']} s per page on Kaggle's 2× T4, {h['cost_per_1000']} per 1,000 pages at cloud rates.
 - **Browse every answer with its boxed page:** [results explorer](https://huggingface.co/spaces/beingwebs/kahaan-likha-hai-results)

@@ -8,9 +8,9 @@ Track 2 (Read, then retrieve) of the Patram Innovision Hackathon by BharatGen. P
 <!-- GLANCE -->
 **At a glance** (281 pages of 7 real policies, 77 questions in Hindi and English, phone photos simulated):
 - On phone photos, classic OCR keeps 70% of a page's numbers; **Patram 1.5 keeps 96%**.
-- Patram reading the photo answers **76%** correctly vs 65% when it reads OCR text
-  (each with its own search: +10.6 points [-3.0, +24.2]), with fewer silent errors (10% vs 18%).
-- Hindi questions (translated) are answered as well as English (76%); on the public MMLongBench-Doc
+- Patram reading the photo answers **82%** correctly vs 68% when it reads OCR text
+  (same 3 pages: +13.6 points [+3.0, +25.8]), with fewer silent errors (8% vs 18%).
+- Hindi questions (translated with IndicTrans2) are answered correctly 76% of the time vs 82% in English (-6.1 points [-15.2, +3.0]); on the public MMLongBench-Doc
   benchmark, image reading beats the text layer 39% vs 23% (+15.9 points [+6.8, +27.3]).
 - Free to run: 19 s per page on Kaggle's 2× T4, $3.78 per 1,000 pages at cloud rates.
 - **Browse every answer with its boxed page:** [results explorer](https://huggingface.co/spaces/beingwebs/kahaan-likha-hai-results)
@@ -79,24 +79,24 @@ output). 66 answerable + 11 unanswerable questions; 281 pages; phone photos simu
 |---|---|---|
 | BM25 on PDF text layer / RapidOCR text | 92% | 71% |
 | BM25 on Patram card alone | – | 71% |
-| **Fused: BM25 on card + page text, Param2 on page text (ours)**, English question | n/a | n/a |
-| Fused, Hindi question as typed (Param2 does the cross-language match) | – | n/a |
-| Fused, Hindi question translated with IndicTrans2 | – | n/a |
+| **Fused: BM25 on card + page text, Param2 on page text (ours)**, English question | 92% | 86% |
+| Fused, Hindi question as typed (Param2 does the cross-language match) | – | 70% |
+| Fused, Hindi question translated with IndicTrans2 | – | 80% |
 
 Finding: the card alone is a weak index (it keeps the facts but drops the page's wording); card **plus** page text is the best
 index we tested, and on photos it beats OCR text alone.
 
-**RQ3: Patram reading the page image vs Patram reading text** (photos: each with its own search).
+**RQ3: Patram reading the page image vs Patram reading text** (photos: same 3 pages).
 
 | | Clean PDF | Phone photo |
 |---|---|---|
-| Correct, Patram reads the page images | 80% | 76% |
-| Correct, Patram reads the text (text layer / RapidOCR) | 82% | 65% |
-| Correct "not written here" on unanswerable (image) | 91% | 73% |
-| Silent errors, image vs OCR text | – | 10% vs 18% |
+| Correct, Patram reads the page images | 80% | 82% |
+| Correct, Patram reads the text (text layer / RapidOCR) | 82% | 68% |
+| Correct "not written here" on unanswerable (image) | 91% | 91% |
+| Silent errors, image vs OCR text | – | 8% vs 18% |
 | Correct with Hindi questions (translated), image | – | 76% |
 
-Intervals: photo image 75.8% [65.2, 86.4], photo OCR text 65.2% [54.5, 75.8],
+Intervals: photo image 81.8% [71.2, 90.9], photo OCR text 68.2% [57.6, 78.8],
 clean image 80.3% [71.2, 89.4], clean text layer 81.8% [72.7, 90.9].
 
 **Public benchmark, MMLongBench-Doc** (6 administration/industry documents, 96 pages, 59 questions; search on the text layer):
@@ -107,7 +107,7 @@ Patram on page images 39% correct vs Patram on the text layer 23%; correct "not 
 44 s for full Markdown (668 tokens); $3.78 per 1,000 pages at a $0.70/h rate for
 two T4s; a 50-page policy is indexed once in about 16 minutes.
 
-**Failures (main pipeline, photos):** see results/failures.json.
+**Failures (main pipeline, photos):** 45 ok: correct, 9 ok: correct (cited another page), 5 search miss, 4 false not found, 10 ok: said not found, 3 wrong reading, 1 answered an unanswerable question.
 Examples with pages: `python scripts/failures.py`.
 
 <!-- /RESULTS -->
