@@ -72,8 +72,8 @@ def load_inputs(data: Path, card_dirs: list[Path]):
 
 
 # ----------------------------------------------------------------------------- stage 1
-def translate(qs, out: Path, model_dir: str) -> dict:
-    dst = out / "translations.json"
+def translate(qs, out: Path, model_dir: str, field: str = "question_hi", name: str = "translations.json") -> dict:
+    dst = out / name
     if dst.exists():
         return json.loads(dst.read_text(encoding="utf-8"))
     import torch
@@ -84,7 +84,8 @@ def translate(qs, out: Path, model_dir: str) -> dict:
     model = AutoModelForSeq2SeqLM.from_pretrained(model_dir, trust_remote_code=True,
                                                   dtype=torch.float16).to("cuda:0").eval()
     ip = IndicProcessor(inference=True)
-    src = [q["question_hi"] for q in qs]
+    qs = [q for q in qs if q.get(field)]
+    src = [q[field] for q in qs]
     res = []
     for i in range(0, len(src), 16):
         batch = ip.preprocess_batch(src[i:i + 16], src_lang="hin_Deva", tgt_lang="eng_Latn")

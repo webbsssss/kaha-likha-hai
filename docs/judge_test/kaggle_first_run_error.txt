@@ -1,0 +1,38 @@
+Kaggle Run All | GPU T4 x2 | Internet on | 29 policy pages read
+Original answer cell failure (line breaks restored from Kaggle's displayed traceback)
+
+---------------------------------------------------------------------------
+ModuleNotFoundError                       Traceback (most recent call last)
+/tmp/ipykernel_50/4034989309.py in <cell line: 0>()
+     12     print(f" ({r['seconds']} s)")
+     13
+---> 14 ask("मोतियाबिंद (cataract) के ऑपरेशन के लिए कितना कवर मिलता है?")
+     15 ask("What is the waiting period for pre-existing diseases?")
+     16 ask("What is the yearly premium for a 40-year-old with Rs 5 lakh cover?") # not in the policy: expect "not written"
+
+/tmp/ipykernel_50/4034989309.py in ask(q)
+      1 from IPython.display import display
+      2 def ask(q):
+----> 3     r = pipe.ask(q)
+      4     print("Q:", q)
+      5     print("A:", r["answer"])
+
+/kaggle/working/kaha/kaha/pipeline.py in ask(self, question, answer_language, k)
+    234 trust = {"verified": False}
+    235 if found and cited:
+--> 236     from kaha.trust import verify
+    237
+    238     trust = verify(ans, str(parsed.get("quote", "") or ""), f"{cited.text}\n{cited.card}",
+
+/kaggle/working/kaha/kaha/trust.py in <module>
+      9 import re
+     10
+---> 11 from rapidfuzz import fuzz
+     12
+     13 QUOTE_MIN = 90
+
+ModuleNotFoundError: No module named 'rapidfuzz'
+
+Local recovery
+%pip install -q rapidfuzz
+Rerun the answer cell. Add rapidfuzz to the setup dependencies in the distributed notebook.

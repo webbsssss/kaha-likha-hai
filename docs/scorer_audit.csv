@@ -9,26 +9,26 @@ NR11|F1|photo|en,Can I lower my co-payment later after choosing it?,"No. Once ch
 CS06|F1|photo|en,What is the road ambulance limit?,Up to the sum insured.,Sum Insured,True,True,
 NR14|F1|photo|en,What is the co-payment for treatment in a Zone A city like Mumbai?,,NOT_FOUND,True,True,"unanswerable, NOT_FOUND"
 SF04|F1|photo|en,For how many days before hospitalisation are expenses covered?,Up to 60 days before the date of hospitalisation.,60 days,True,True,
-AS01|F1|photo|en,What is the room rent limit per day?,"2% of the sum insured, up to Rs 5,000 per day.",Rs.5000/- per day,True,True,"answer gives the Rs 5,000 cap; the 2% part is in the quote shown with it"
+AS01|F1|photo|en,What is the room rent limit per day?,"Room, boarding and nursing together: 2% of the sum insured, up to Rs 5,000 per day.",Rs.5000/- per day,True,True,"answer gives the Rs 5,000 cap; the 2% part is in the quote shown with it"
 AS11|F1|photo|en,Are childbirth and delivery expenses covered?,"No. Maternity expenses are excluded, except ectopic pregnancy.",NOT_FOUND,False,False,maternity exclusion is on the page but said NOT_FOUND
 AS15|F1|photo|en,What is the yearly premium for a 40-year-old with Rs 5 lakh cover?,,NOT_FOUND,True,True,"unanswerable, NOT_FOUND"
-SF10|F1|photo|en,How many times can the sum insured be restored in a policy period?,"Up to 3 times, at 100% each time.",once,False,False,said once; policy says 3 times
+SF10|F1|photo|en,How many times can the sum insured be restored in a policy period?,"Up to 3 times in the policy period, at 100% each time, each after the cover before it is used up.",once,False,False,said once; policy says 3 times
 NR10|F1|photo|en,Is treatment at home covered?,"Yes, Home Care / Domiciliary Treatment is covered when a doctor advises treatment at home, under conditions.","{""answer"": ""Yes, Home Care / Domiciliary Treatment is covered. The medical practitioner advises the insured person to undergo treatment at home. There is continuous active line of treatment with monitoring of health status by a medical practitioner for each day through the duration of the home care ",True,True,"reply is malformed JSON but says yes, covered"
 AS07|F1|photo|en,What is the limit for road ambulance charges?,"Up to Rs 2,000 per hospitalisation.",Rs.2000/- per hospitalisation,True,True,
 TM05|F1|photo|en,What is the waiting period for pre-existing diseases?,36 months of continuous coverage.,36 months,True,True,
 CS10|F1|photo|en,How much does the policy pay for a gym membership?,,NOT_FOUND,True,True,"unanswerable, NOT_FOUND"
-TM03|F1|photo|en,What is the ambulance limit?,"Rs 3,000 per hospitalisation.",Rs. 3000 per Hospitalization,True,True,
+TM03|F1|photo|en,What is the ambulance limit?,"Up to Rs 3,000 per hospitalisation for eligible ambulance transport, if the hospital claim is admissible.",Rs. 3000 per Hospitalization,True,True,
 CS01|F1|photo|en,Is there a room rent limit?,No. The eligible room rent or room category is 'No limit'.,No limit,True,True,
 CS06|P1|clean|en,What is the road ambulance limit?,Up to the sum insured.,up to the Sum Insured,True,True,
 SF14|P1|clean|en,How many days is the free look period?,30 days.,30 days,True,True,
 OS11|P1|clean|en,"What discount do I get for walking 10,000 steps a day?",,NOT_FOUND,True,True,"unanswerable, NOT_FOUND"
 NR08|P1|clean|en,Up to how many times can the Booster+ sum insured grow?,"Up to 3, 5 or 10 times the base sum insured, depending on the plan.",2,False,False,said 2; policy says 3/5/10 times
-SF06|P1|clean|en,What is the limit for road ambulance charges?,"Rs 750 per hospitalisation, with an overall limit of Rs 1,500 per policy period.","Rs.750/- per hospitalization and overall limit of Rs.1,500/- per policy period",True,True,
-NR02|P1|clean|en,How many days before and after hospitalisation are covered?,60 days before admission and 180 days after discharge.,60 days before and 180 days after,True,True,
-NR03|P1|clean|en,What is the maximum air ambulance cover?,"Rs 2,50,000 per hospitalisation, only in an emergency.","Maximum INR 2,50,000 per hospitalization",True,True,
+SF06|P1|clean|en,What is the limit for road ambulance charges?,"Emergency road ambulance: up to Rs 750 per hospitalisation, and up to Rs 1,500 in a policy period.","Rs.750/- per hospitalization and overall limit of Rs.1,500/- per policy period",True,True,
+NR02|P1|clean|en,How many days before and after hospitalisation are covered?,"60 days before admission and 180 days after discharge, for the condition of the paid hospital claim.",60 days before and 180 days after,True,True,
+NR03|P1|clean|en,What is the maximum air ambulance cover?,"Up to Rs 2,50,000 per hospitalisation, only in an emergency, if the hospital claim is paid.","Maximum INR 2,50,000 per hospitalization",True,True,
 NR06|P1|clean|en,Is there a waiting period for cataract or glaucoma treatment?,Yes. They are listed conditions with a 24-month waiting period.,24 months,True,True,
 CS09|P1|clean|en,What is Care Health's claim settlement ratio?,,NOT_FOUND,True,True,"unanswerable, NOT_FOUND"
-AS10|P1|clean|en,Do I have to pay part of every claim myself?,Yes. Every claim has a 5% co-payment.,5% co pay on all claims,True,True,
+AS10|P1|clean|en,Do I have to pay part of every claim myself?,Yes. A 5% co-payment applies to the admissible amount of every claim.,5% co pay on all claims,True,True,
 MM047|P1|mmlb|en,Write the filling id and case number in this document?,"['48897809', '5152012']",2012 WL 3860732,False,False,"gave a citation number, not the filing id and case number"
 MM022|P1|mmlb|en,What is the address of Florida Department of Science?,Not answerable,NOT_FOUND,True,True,"unanswerable, NOT_FOUND"
 MM006|P1|mmlb|en,"Among all the pictures, how many of them contain only one person?",6,1,False,False,said 1; answer is 6

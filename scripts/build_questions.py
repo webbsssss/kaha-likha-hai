@@ -37,7 +37,7 @@ Q = [
     # ---------------- HDFC ERGO Arogya Sanjeevani
     ("AS01", ["hdfc_arogya_sanjeevani_pw"], "What is the room rent limit per day?",
      "रूम रेंट की प्रतिदिन सीमा कितनी है?",
-     "2% of the sum insured, up to Rs 5,000 per day.",
+     "Room, boarding and nursing together: 2% of the sum insured, up to Rs 5,000 per day.",
      [r"Room Rent, Boarding, Nursing Expenses.{0,90}2% of the sum insured"], "limit"),
     ("AS02", ["hdfc_arogya_sanjeevani_pw"], "How much is paid per day for ICU charges?",
      "ICU के लिए प्रतिदिन कितना पैसा मिलेगा?",
@@ -66,7 +66,7 @@ Q = [
      [r"Ambulance subject to a maximum of Rs\.?\s?2,?000"], "limit"),
     ("AS08", ["hdfc_arogya_sanjeevani_pw"], "Are robotic surgeries covered, and up to what limit?",
      "क्या रोबोटिक सर्जरी कवर होती है? कितनी सीमा तक?",
-     "Yes. Robotic surgery is one of the listed modern treatments, covered up to 50% of the sum insured.",
+     "Yes. Robotic surgery is one of the listed modern treatments, covered up to 50% of the sum insured during the policy period.",
      [r"up to 50% of Sum Insured.{0,700}Robotic surgeries"], "limit"),
     ("AS09", ["hdfc_arogya_sanjeevani_pw"], "What is the waiting period for pre-existing diseases?",
      "पहले से मौजूद बीमारियों (PED) के लिए waiting period कितना है?",
@@ -74,7 +74,7 @@ Q = [
      [r"Pre-Existing Diseases \(Code- Excl01\).{0,300}36\s?months"], "waiting"),
     ("AS10", ["hdfc_arogya_sanjeevani_pw"], "Do I have to pay part of every claim myself?",
      "क्या हर क्लेम में कुछ हिस्सा मुझे खुद देना पड़ेगा?",
-     "Yes. Every claim has a 5% co-payment.",
+     "Yes. A 5% co-payment applies to the admissible amount of every claim.",
      [r"Co-payment of 5%"], "copay"),
     ("AS11", ["hdfc_arogya_sanjeevani_pw"], "Are childbirth and delivery expenses covered?",
      "क्या डिलीवरी (प्रसव) का खर्च कवर होता है?",
@@ -121,12 +121,13 @@ Q = [
      "Yes, for emergencies, up to the limit specified in the policy schedule.",
      [r"2\.1\. Emergency Air Ambulance"], "coverage"),
     ("OS07", OPTIMA, "What does the Secure Benefit give?", "Secure Benefit में क्या मिलता है?",
-     "An additional amount (as in the schedule) usable as sum insured for admissible claims, once each policy year.",
+     "An additional amount (as in the schedule) is added once each policy year and can be used for any number of admissible claims that year; what is unused is not carried forward.",
      [r"2\.5\. Secure Benefit An additional amount"], "coverage"),
     ("OS08", OPTIMA, "Are non-medical items like gloves and consumables covered?",
      "क्या दस्ताने और दूसरी non-medical चीज़ों का खर्च कवर है?",
-     "Yes, under the Protect Benefit, which pays the listed non-medical expenses.",
-     [r"2\.3\. Protect Benefit The Company shall indemnify the Insured Person for the Non-Medical"], "coverage"),
+     "Yes, where the plan includes the Protect Benefit: it pays the non-medical items listed in Annexure B, and gloves are on that list (item 56), for claims admissible under the base cover.",
+     [r"2\.3\. Protect Benefit The Company shall indemnify the Insured Person for the Non-Medical",
+      r"Annexure B to this Policy incurred in relation to a claim admissible", r"\b56 GLOVES"], "coverage"),
     ("OS09", OPTIMA, "What is the ICU limit?", "ICU की सीमा कितनी है?",
      "ICU and ICCU bed charges are paid at actuals unless the schedule says otherwise.",
      [r"ICU limit \(including\s+ICCU\) for bed charges shall be .At Actuals"], "limit"),
@@ -158,7 +159,7 @@ Q = [
      [r"Post Hospitali[sz]ation medical expenses\s+incurred for a period of 90 days"], "period"),
     ("SF06", ["star_family_health_optima_pw"], "What is the limit for road ambulance charges?",
      "एम्बुलेंस के खर्च की सीमा क्या है?",
-     "Rs 750 per hospitalisation, with an overall limit of Rs 1,500 per policy period.",
+     "Emergency road ambulance: up to Rs 750 per hospitalisation, and up to Rs 1,500 in a policy period.",
      [r"ambulance charges\s+up-?to a sum of Rs\.?\s?750"], "limit"),
     ("SF07", ["star_family_health_optima_pw"], "Is air ambulance available with a Rs 3 lakh sum insured?",
      "क्या 3 लाख की बीमा राशि पर एयर एम्बुलेंस मिलती है?",
@@ -174,7 +175,7 @@ Q = [
      [r"Specified disease / procedure waiting\s+period - Code Excl 02.{0,300}24 months"], "waiting"),
     ("SF10", ["star_family_health_optima_pw"], "How many times can the sum insured be restored in a policy period?",
      "एक पॉलिसी अवधि में बीमा राशि कितनी बार दोबारा भरती है?",
-     "Up to 3 times, at 100% each time.",
+     "Up to 3 times in the policy period, at 100% each time, each after the cover before it is used up.",
      [r"Automatic Restoration is available 3\s+times at 100%"], "coverage"),
     ("SF11", ["star_family_health_optima_pw"], "Within how many hours must I inform the insurer about an emergency admission?",
      "इमरजेंसी में भर्ती होने पर कितने घंटे के अंदर बीमा कंपनी को बताना होता है?",
@@ -182,7 +183,7 @@ Q = [
      [r"emergency hospitali[sz]ation\s+information to be given within 24 hours"], "claim"),
     ("SF12", ["star_family_health_optima_pw"], "By when must a reimbursement claim be filed after discharge?",
      "डिस्चार्ज के बाद reimbursement क्लेम कितने दिनों में जमा करना होता है?",
-     "Within 15 days from the date of discharge.",
+     "Within 15 days of discharge for the hospital stay, day care and pre-hospitalisation; post-hospitalisation bills within 15 days after the 90 days end.",
      [r"Claim must be filed within 15 days from\s+the date of dis"], "claim"),
     ("SF13", ["star_family_health_optima_pw"], "What premium discount do I get if I choose a 20% co-payment?",
      "20% co-payment चुनने पर प्रीमियम में कितनी छूट मिलती है?",
@@ -204,14 +205,14 @@ Q = [
      [r"We don.t limit your choice\. Choose the room you like"], "limit"),
     ("NR02", ["niva_reassure2_pw"], "How many days before and after hospitalisation are covered?",
      "भर्ती से पहले और बाद के कितने दिनों का खर्च मिलता है?",
-     "60 days before admission and 180 days after discharge.",
+     "60 days before admission and 180 days after discharge, for the condition of the paid hospital claim.",
      [r"60 days before the date of admission and 180 days after"], "period"),
     ("NR03", ["niva_reassure2_pw"], "What is the maximum air ambulance cover?",
      "एयर एम्बुलेंस का अधिकतम कवर कितना है?",
-     "Rs 2,50,000 per hospitalisation, only in an emergency.",
+     "Up to Rs 2,50,000 per hospitalisation, only in an emergency, if the hospital claim is paid.",
      [r"Air Ambulance: Only in case of Emergency\. Maximum INR 2,50,000"], "limit"),
     ("NR04", ["niva_reassure2_pw"], "What is the road ambulance limit?", "रोड एम्बुलेंस की सीमा कितनी है?",
-     "Up to the base sum insured.",
+     "Up to the base sum insured, if the hospital claim is paid.",
      [r"Road Ambulance: We will pay you up to Base Sum Insured"], "limit"),
     ("NR05", ["niva_reassure2_pw"], "What is the waiting period for pre-existing diseases?",
      "पहले से मौजूद बीमारियों के लिए waiting period कितना है?",
@@ -223,7 +224,7 @@ Q = [
      [r"Cataract, glaucoma and retinal detachment"], "waiting"),
     ("NR07", ["niva_reassure2_pw"], "How much renewal discount can I earn by walking?",
      "पैदल चलकर renewal पर कितनी छूट मिल सकती है?",
-     "Up to 30% at renewal through the Live Healthy benefit (1,000 steps earn one health point).",
+     "Up to 30% at renewal through the Live Healthy benefit, tracked in the recommended app (1,000 steps earn one health point).",
      [r"earn up to 30% discount at renewal"], "coverage"),
     ("NR08", ["niva_reassure2_pw"], "Up to how many times can the Booster+ sum insured grow?",
      "Booster+ बीमा राशि कितनी गुना तक बढ़ सकती है?",
@@ -257,7 +258,7 @@ Q = [
      "Unlimited times in a policy year, each time up to the base sum insured.",
      [r"Unlimited Automatic Recharge.{0,300}unlimited times in a policy year"], "coverage"),
     ("CS03", ["care_supreme_pw"], "What is the maximum cumulative bonus?", "cumulative bonus अधिकतम कितना हो सकता है?",
-     "It cannot exceed 100% of the sum insured.",
+     "Up to 100% of the sum insured (of the expiring or the renewed policy, whichever is lower).",
      [r"accrued Cumulative Bonus, shall not exceed\s+100% of the Sum Insured"], "coverage"),
     ("CS04", ["care_supreme_pw"], "What is the waiting period for pre-existing diseases?",
      "पहले से मौजूद बीमारियों के लिए waiting period कितना है?",
@@ -272,8 +273,9 @@ Q = [
      [r"Benefit : Road Ambulance Cover The Company will indemnify the Insured Person, through Cashless or\s+Reimbursement Facility, up to the Sum Insured"], "limit"),
     ("CS07", ["care_supreme_pw"], "Is cataract one of the named ailments with a waiting period?",
      "क्या मोतियाबिंद उन बीमारियों में है जिन पर waiting period लगता है?",
-     "Yes. Cataract is a named ailment (24-month waiting period).",
-     [r"Benign Prostatic Hypertrophy 4\. Cataract"], "waiting"),
+     "Yes. Cataract is a named ailment, with a 24-month waiting period.",
+     [r"Benign Prostatic Hypertrophy 4\. Cataract",
+      r"Named Ailment Waiting Period: Code- Excl02.{0,250}24 months"], "waiting"),
     ("CS08", ["care_supreme_pw"], "How many days is the free look period?", "फ्री लुक पीरियड कितने दिन का है?",
      "30 days from receiving the policy.",
      [r"free look period of thirty days"], "period"),
@@ -292,7 +294,7 @@ Q = [
      "Up to 90 days after discharge.",
      [r"incurred\s+upto 90 days after discharge"], "period"),
     ("TM03", ["tata_medicare_pw"], "What is the ambulance limit?", "एम्बुलेंस की सीमा कितनी है?",
-     "Rs 3,000 per hospitalisation.",
+     "Up to Rs 3,000 per hospitalisation for eligible ambulance transport, if the hospital claim is admissible.",
      [r"subject to Rs\. 3000 per Hospitali[sz]ation"], "limit"),
     ("TM04", ["tata_medicare_pw"], "How many times can the sum insured be restored?",
      "बीमा राशि कितनी बार restore हो सकती है?",
@@ -349,6 +351,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--show", action="store_true")
     a = ap.parse_args()
+    # Anumit Bajpai (native Hindi speaker) reviewed every question: docs/question_review_reviewed.csv.
+    review = {}
+    rv = ROOT / "docs" / "question_review_reviewed.csv"
+    if rv.exists():
+        import csv
+
+        review = {r["qid"]: r for r in csv.DictReader(open(rv, encoding="utf-8-sig"))}
     pages = [json.loads(line) for line in open(ROOT / "data" / "pages.jsonl", encoding="utf-8")]
     out, problems = [], 0
     seen = set()
@@ -373,10 +382,15 @@ def main() -> int:
         if answerable and qid not in KEYS:
             print(f"NO ANSWER KEYS for {qid}")
             problems += 1
+        rv_row = review.get(qid, {})
+        hi_native = (rv_row.get("fix_hindi") or "").strip() or q_hi
         out.append({"qid": qid, "docs": docs, "product": PRODUCTS[docs[0]], "question_en": q_en,
-                    "question_hi": q_hi, "answerable": answerable, "answer": answer, "gold_pages": gold,
-                    "evidence": evidence, "answer_keys": KEYS.get(qid, []), "kind": kind,
-                    "source": "policy text layer", "checked_by": None})
+                    "question_hi": q_hi, "question_hi_native": hi_native, "answerable": answerable, "answer": answer,
+                    "gold_pages": gold, "evidence": evidence, "answer_keys": KEYS.get(qid, []), "kind": kind,
+                    "source": "policy text layer",
+                    "checked_by": "Anumit Bajpai" if rv_row else None,
+                    "review": {"ok": rv_row.get("ok", "").strip().lower(), "note": rv_row.get("note", "").strip()}
+                    if rv_row else None})
     dst = ROOT / "data" / "questions" / "questions.jsonl"
     with open(dst, "w", encoding="utf-8") as f:
         for r in out:

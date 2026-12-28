@@ -55,7 +55,7 @@ Three questions, each answered with numbers and 95% bootstrap intervals over que
 | RQ3 | Does reading the page image beat reading OCR text, and does it say "not found" when it should? | Patram on page images (P1) · Patram on RapidOCR text (P2) · Patram on the PDF text layer (P3) |
 
 **Data**
-- *Our set (insurance):* 7 public documents from 5 insurers (HDFC ERGO Arogya Sanjeevani and my:Optima Secure with its Customer Information Sheet, Star Family Health Optima, Niva Bupa ReAssure 2.0, Care Supreme, Tata AIG MediCare): **281 pages**. Each page also gets a simulated phone photo (tilt, uneven light, soft focus, noise, WhatsApp-style JPEG; `kaha/degrade.py`, seeded). **77 questions in English and Hindi**, 66 answerable and 11 not answerable from the document. Gold pages are defined by evidence patterns matched against the PDF text layer (`scripts/build_questions.py`), so every label can be audited. Questions, Hindi wording and answers come from the policy text; the review sheet `docs/question_review.csv` shows, for every question, the words on the gold page that match.
+- *Our set (insurance):* 7 public documents from 5 insurers (HDFC ERGO Arogya Sanjeevani and my:Optima Secure with its Customer Information Sheet, Star Family Health Optima, Niva Bupa ReAssure 2.0, Care Supreme, Tata AIG MediCare): **281 pages**. Each page also gets a simulated phone photo (tilt, uneven light, soft focus, noise, WhatsApp-style JPEG; `kaha/degrade.py`, seeded). **77 questions in English and Hindi**, 66 answerable and 11 not answerable from the document. Gold pages are defined by evidence patterns matched against the PDF text layer (`scripts/build_questions.py`), so every label can be audited. Questions, Hindi wording and answers come from the policy text and were **reviewed question by question by Anumit Bajpai, a native Hindi speaker** (`docs/question_review_reviewed.csv`): 62 of 77 were correct as written; for the other 15 the expected answer was made more precise or a missing evidence page was added (scoring keys unchanged). He also rewrote 39 Hindi questions the way people actually ask (`question_hi_native`).
 - *Public benchmark:* [MMLongBench-Doc](https://github.com/mayubo2333/MMLongBench-Doc) (CC BY-NC 4.0, research use), the 6 "Administration/Industry file" documents: 96 pages, 59 questions, 15 unanswerable, 17 needing more than one page. Search runs on the PDF text layer here; Patram reads the retrieved page images.
 
 **Answer scoring** is rule-based so anyone can re-run it (`scripts/score_answers.py`): an answer is correct when every expected number or polarity in the question's `answer_keys` appears; for MMLongBench-Doc, integer match, list containment or token F1 ≥ 0.6. We also report page-citation accuracy, false "not found", correct "not found" on unanswerable questions, and **silent errors** (a wrong answer with no flag).
@@ -77,11 +77,11 @@ output). 66 answerable + 11 unanswerable questions; 281 pages; phone photos simu
 
 | Index | Clean PDF | Phone photo |
 |---|---|---|
-| BM25 on PDF text layer / RapidOCR text | 92% | 71% |
-| BM25 on Patram card alone | – | 71% |
-| **Fused: BM25 on card + page text, Param2 on page text (ours)**, English question | 92% | 86% |
-| Fused, Hindi question as typed (Param2 does the cross-language match) | – | 70% |
-| Fused, Hindi question translated with IndicTrans2 | – | 80% |
+| BM25 on PDF text layer / RapidOCR text | 95% | 73% |
+| BM25 on Patram card alone | – | 73% |
+| **Fused: BM25 on card + page text, Param2 on page text (ours)**, English question | 94% | 88% |
+| Fused, Hindi question as typed (Param2 does the cross-language match) | – | 71% |
+| Fused, Hindi question translated with IndicTrans2 | – | 82% |
 
 Finding: the card alone is a weak index (it keeps the facts but drops the page's wording); card **plus** page text is the best
 index we tested, and on photos it beats OCR text alone.
@@ -118,10 +118,13 @@ shown next to it, photo answers are 74% (image) vs 61% (OCR text): the gap holds
 44 s for full Markdown (668 tokens); $3.78 per 1,000 pages at a $0.70/h rate for
 two T4s; a 50-page policy is indexed once in about 16 minutes.
 
-**Failures (main pipeline, photos):** 45 ok: correct, 9 ok: correct (cited another page), 5 search miss, 4 false not found, 10 ok: said not found, 3 wrong reading, 1 answered an unanswerable question.
+**Failures (main pipeline, photos):** 45 ok: correct, 9 ok: correct (cited another page), 4 search miss, 5 false not found, 10 ok: said not found, 3 wrong reading, 1 answered an unanswerable question.
 Examples with pages: `python scripts/failures.py`.
 
 <!-- /RESULTS -->
+
+
+**Tested as a judge would:** Anumit ran `notebooks/try_your_policy.ipynb` on a fresh Kaggle account (GPU T4 x2). It read all 29 pages of the public Arogya Sanjeevani PDF, answered the Hindi cataract question in Hindi with page 8 and the clause boxed, answered the waiting-period question (page 10), said "not written" for the premium, and answered a new question of his own (road ambulance: Rs 2,000, page 7). Screenshots: `docs/judge_test/`. His first run stopped on a missing package (`rapidfuzz`); that was fixed in the notebook the same day.
 
 ## Reproduce
 
@@ -162,4 +165,4 @@ The notebooks are private. Your Hugging Face token never leaves your machine: th
 - Patram's model card lists English and code-mixed pages; Hindi support here is on the question side (policies in English).
 - The phone photos are simulated. Real photos (folds, glare, fingers, shadows) are harder; a real-photo test set is next.
 - 77 questions over 7 documents is small; intervals are wide and reported.
-- Gold labels come from the PDF text layer (auditable evidence patterns; human review in progress).
+- Gold labels come from the PDF text layer: reviewed by a native Hindi speaker on the team, and auditable through evidence patterns.

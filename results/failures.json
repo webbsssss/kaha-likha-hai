@@ -3,8 +3,8 @@
   "counts": {
    "ok: correct": 45,
    "ok: correct (cited another page)": 9,
-   "search miss": 5,
-   "false not found": 4,
+   "search miss": 4,
+   "false not found": 5,
    "ok: said not found": 10,
    "wrong reading": 3,
    "answered an unanswerable question": 1
@@ -14,7 +14,7 @@
     {
      "qid": "AS01",
      "question": "What is the room rent limit per day?",
-     "expected": "2% of the sum insured, up to Rs 5,000 per day.",
+     "expected": "Room, boarding and nursing together: 2% of the sum insured, up to Rs 5,000 per day.",
      "got": "Rs.5000/- per day",
      "gold": [
       "hdfc_arogya_sanjeevani_pw#p21",
@@ -87,7 +87,7 @@
     {
      "qid": "AS08",
      "question": "Are robotic surgeries covered, and up to what limit?",
-     "expected": "Yes. Robotic surgery is one of the listed modern treatments, covered up to 50% of the sum insured.",
+     "expected": "Yes. Robotic surgery is one of the listed modern treatments, covered up to 50% of the sum insured during the policy period.",
      "got": "50% of Sum Insured",
      "gold": [
       "hdfc_arogya_sanjeevani_pw#p8"
@@ -160,7 +160,7 @@
     {
      "qid": "OS07",
      "question": "What does the Secure Benefit give?",
-     "expected": "An additional amount (as in the schedule) usable as sum insured for admissible claims, once each policy year.",
+     "expected": "An additional amount (as in the schedule) is added once each policy year and can be used for any number of admissible claims that year; what is unused is not carried forward.",
      "got": "An additional amount as specified in the Policy Schedule will be available to the Insured Person as Sum Insured for all claims admissible under Section B (Base Coverage) and Section B-2.3 (Protect Benefit) during the Policy Year",
      "gold": [
       "hdfc_optima_secure_pw#p17"
@@ -230,7 +230,7 @@
     {
      "qid": "SF06",
      "question": "What is the limit for road ambulance charges?",
-     "expected": "Rs 750 per hospitalisation, with an overall limit of Rs 1,500 per policy period.",
+     "expected": "Emergency road ambulance: up to Rs 750 per hospitalisation, and up to Rs 1,500 in a policy period.",
      "got": "Rs.750/- per hospitalization and overall limit of Rs.1,500/- per policy period",
      "gold": [
       "star_family_health_optima_pw#p8"
@@ -272,7 +272,7 @@
     {
      "qid": "SF12",
      "question": "By when must a reimbursement claim be filed after discharge?",
-     "expected": "Within 15 days from the date of discharge.",
+     "expected": "Within 15 days of discharge for the hospital stay, day care and pre-hospitalisation; post-hospitalisation bills within 15 days after the 90 days end.",
      "got": "within 15 days after completion of 90 days from the date of discharge from hospital",
      "gold": [
       "star_family_health_optima_pw#p27"
@@ -328,7 +328,7 @@
     {
      "qid": "NR02",
      "question": "How many days before and after hospitalisation are covered?",
-     "expected": "60 days before admission and 180 days after discharge.",
+     "expected": "60 days before admission and 180 days after discharge, for the condition of the paid hospital claim.",
      "got": "60 days before and 180 days after",
      "gold": [
       "niva_reassure2_pw#p4"
@@ -342,7 +342,7 @@
     {
      "qid": "NR03",
      "question": "What is the maximum air ambulance cover?",
-     "expected": "Rs 2,50,000 per hospitalisation, only in an emergency.",
+     "expected": "Up to Rs 2,50,000 per hospitalisation, only in an emergency, if the hospital claim is paid.",
      "got": "Maximum INR 2,50,000 per hospitalization",
      "gold": [
       "niva_reassure2_pw#p4"
@@ -356,7 +356,7 @@
     {
      "qid": "NR04",
      "question": "What is the road ambulance limit?",
-     "expected": "Up to the base sum insured.",
+     "expected": "Up to the base sum insured, if the hospital claim is paid.",
      "got": "up to Base Sum Insured",
      "gold": [
       "niva_reassure2_pw#p4"
@@ -398,7 +398,7 @@
     {
      "qid": "NR07",
      "question": "How much renewal discount can I earn by walking?",
-     "expected": "Up to 30% at renewal through the Live Healthy benefit (1,000 steps earn one health point).",
+     "expected": "Up to 30% at renewal through the Live Healthy benefit, tracked in the recommended app (1,000 steps earn one health point).",
      "got": "up to 30%",
      "gold": [
       "niva_reassure2_pw#p7"
@@ -482,7 +482,7 @@
     {
      "qid": "CS03",
      "question": "What is the maximum cumulative bonus?",
-     "expected": "It cannot exceed 100% of the sum insured.",
+     "expected": "Up to 100% of the sum insured (of the expiring or the renewed policy, whichever is lower).",
      "got": "100% of the Sum Insured available in the expiring Policy or renewed Policy, wherever Sum Insured is lower",
      "gold": [
       "care_supreme_pw#p21"
@@ -580,7 +580,7 @@
     {
      "qid": "TM03",
      "question": "What is the ambulance limit?",
-     "expected": "Rs 3,000 per hospitalisation.",
+     "expected": "Up to Rs 3,000 per hospitalisation for eligible ambulance transport, if the hospital claim is admissible.",
      "got": "Rs. 3000 per Hospitalization",
      "gold": [
       "tata_medicare_pw#p14"
@@ -667,7 +667,7 @@
     {
      "qid": "AS10",
      "question": "Do I have to pay part of every claim myself?",
-     "expected": "Yes. Every claim has a 5% co-payment.",
+     "expected": "Yes. A 5% co-payment applies to the admissible amount of every claim.",
      "got": "5%",
      "gold": [
       "hdfc_arogya_sanjeevani_pw#p20"
@@ -822,23 +822,9 @@
      ]
     },
     {
-     "qid": "OS08",
-     "question": "Are non-medical items like gloves and consumables covered?",
-     "expected": "Yes, under the Protect Benefit, which pays the listed non-medical expenses.",
-     "got": "NOT_FOUND",
-     "gold": [
-      "hdfc_optima_secure_pw#p15"
-     ],
-     "shown": [
-      "hdfc_optima_secure_pw#p49",
-      "hdfc_optima_secure_cis#p5",
-      "hdfc_optima_secure_pw#p32"
-     ]
-    },
-    {
      "qid": "SF10",
      "question": "How many times can the sum insured be restored in a policy period?",
-     "expected": "Up to 3 times, at 100% each time.",
+     "expected": "Up to 3 times in the policy period, at 100% each time, each after the cover before it is used up.",
      "got": "once",
      "gold": [
       "star_family_health_optima_pw#p12"
@@ -880,11 +866,28 @@
      ]
     },
     {
-     "qid": "CS07",
-     "question": "Is cataract one of the named ailments with a waiting period?",
-     "expected": "Yes. Cataract is a named ailment (24-month waiting period).",
+     "qid": "OS08",
+     "question": "Are non-medical items like gloves and consumables covered?",
+     "expected": "Yes, where the plan includes the Protect Benefit: it pays the non-medical items listed in Annexure B, and gloves are on that list (item 56), for claims admissible under the base cover.",
      "got": "NOT_FOUND",
      "gold": [
+      "hdfc_optima_secure_pw#p15",
+      "hdfc_optima_secure_pw#p16",
+      "hdfc_optima_secure_pw#p49"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p49",
+      "hdfc_optima_secure_cis#p5",
+      "hdfc_optima_secure_pw#p32"
+     ]
+    },
+    {
+     "qid": "CS07",
+     "question": "Is cataract one of the named ailments with a waiting period?",
+     "expected": "Yes. Cataract is a named ailment, with a 24-month waiting period.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "care_supreme_pw#p34",
       "care_supreme_pw#p35"
      ],
      "shown": [
@@ -1092,8 +1095,8 @@
  },
  "insurance|P1|clean|en": {
   "counts": {
-   "ok: correct": 42,
-   "ok: correct (cited another page)": 11,
+   "ok: correct": 44,
+   "ok: correct (cited another page)": 9,
    "search miss": 8,
    "false not found": 2,
    "ok: said not found": 10,
@@ -1105,7 +1108,7 @@
     {
      "qid": "AS01",
      "question": "What is the room rent limit per day?",
-     "expected": "2% of the sum insured, up to Rs 5,000 per day.",
+     "expected": "Room, boarding and nursing together: 2% of the sum insured, up to Rs 5,000 per day.",
      "got": "Rs.5000/-",
      "gold": [
       "hdfc_arogya_sanjeevani_pw#p21",
@@ -1193,7 +1196,7 @@
     {
      "qid": "AS08",
      "question": "Are robotic surgeries covered, and up to what limit?",
-     "expected": "Yes. Robotic surgery is one of the listed modern treatments, covered up to 50% of the sum insured.",
+     "expected": "Yes. Robotic surgery is one of the listed modern treatments, covered up to 50% of the sum insured during the policy period.",
      "got": "50% of Sum Insured",
      "gold": [
       "hdfc_arogya_sanjeevani_pw#p8"
@@ -1263,6 +1266,22 @@
      ]
     },
     {
+     "qid": "OS08",
+     "question": "Are non-medical items like gloves and consumables covered?",
+     "expected": "Yes, where the plan includes the Protect Benefit: it pays the non-medical items listed in Annexure B, and gloves are on that list (item 56), for claims admissible under the base cover.",
+     "got": "No, gloves and consumables are not covered. The policy explicitly lists 'GLOVES' (S.No. 56) and 'CREAMS POWDERS LOTIONS (TOILETRIES ARE NOT PAYABLE, ONLY PRESCRIBED MEDICAL PHARMACEUTICALS PAYABLE)' (S.No. 54) in Annexure B as items for which coverage is not available.",
+     "gold": [
+      "hdfc_optima_secure_pw#p15",
+      "hdfc_optima_secure_pw#p16",
+      "hdfc_optima_secure_pw#p49"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p49",
+      "hdfc_optima_secure_pw#p4",
+      "hdfc_optima_secure_pw#p7"
+     ]
+    },
+    {
      "qid": "SF01",
      "question": "Which room can I take with a Rs 5 lakh sum insured?",
      "expected": "A single standard A/C room (for sum insured of Rs 5 lakh and above).",
@@ -1293,7 +1312,7 @@
     {
      "qid": "SF06",
      "question": "What is the limit for road ambulance charges?",
-     "expected": "Rs 750 per hospitalisation, with an overall limit of Rs 1,500 per policy period.",
+     "expected": "Emergency road ambulance: up to Rs 750 per hospitalisation, and up to Rs 1,500 in a policy period.",
      "got": "Rs.750/- per hospitalization and overall limit of Rs.1,500/- per policy period",
      "gold": [
       "star_family_health_optima_pw#p8"
@@ -1335,7 +1354,7 @@
     {
      "qid": "SF10",
      "question": "How many times can the sum insured be restored in a policy period?",
-     "expected": "Up to 3 times, at 100% each time.",
+     "expected": "Up to 3 times in the policy period, at 100% each time, each after the cover before it is used up.",
      "got": "3 times",
      "gold": [
       "star_family_health_optima_pw#p12"
@@ -1349,7 +1368,7 @@
     {
      "qid": "SF12",
      "question": "By when must a reimbursement claim be filed after discharge?",
-     "expected": "Within 15 days from the date of discharge.",
+     "expected": "Within 15 days of discharge for the hospital stay, day care and pre-hospitalisation; post-hospitalisation bills within 15 days after the 90 days end.",
      "got": "within 15 days from the date of discharge from the Hospital",
      "gold": [
       "star_family_health_optima_pw#p27"
@@ -1391,7 +1410,7 @@
     {
      "qid": "NR02",
      "question": "How many days before and after hospitalisation are covered?",
-     "expected": "60 days before admission and 180 days after discharge.",
+     "expected": "60 days before admission and 180 days after discharge, for the condition of the paid hospital claim.",
      "got": "60 days before and 180 days after",
      "gold": [
       "niva_reassure2_pw#p4"
@@ -1405,7 +1424,7 @@
     {
      "qid": "NR03",
      "question": "What is the maximum air ambulance cover?",
-     "expected": "Rs 2,50,000 per hospitalisation, only in an emergency.",
+     "expected": "Up to Rs 2,50,000 per hospitalisation, only in an emergency, if the hospital claim is paid.",
      "got": "Maximum INR 2,50,000 per hospitalization",
      "gold": [
       "niva_reassure2_pw#p4"
@@ -1419,7 +1438,7 @@
     {
      "qid": "NR04",
      "question": "What is the road ambulance limit?",
-     "expected": "Up to the base sum insured.",
+     "expected": "Up to the base sum insured, if the hospital claim is paid.",
      "got": "up to Base Sum Insured",
      "gold": [
       "niva_reassure2_pw#p4"
@@ -1461,7 +1480,7 @@
     {
      "qid": "NR07",
      "question": "How much renewal discount can I earn by walking?",
-     "expected": "Up to 30% at renewal through the Live Healthy benefit (1,000 steps earn one health point).",
+     "expected": "Up to 30% at renewal through the Live Healthy benefit, tracked in the recommended app (1,000 steps earn one health point).",
      "got": "up to 30%",
      "gold": [
       "niva_reassure2_pw#p7"
@@ -1545,7 +1564,7 @@
     {
      "qid": "CS03",
      "question": "What is the maximum cumulative bonus?",
-     "expected": "It cannot exceed 100% of the sum insured.",
+     "expected": "Up to 100% of the sum insured (of the expiring or the renewed policy, whichever is lower).",
      "got": "100% of the Sum Insured available in the expiring Policy or renewed Policy, wherever Sum Insured is lower",
      "gold": [
       "care_supreme_pw#p21"
@@ -1599,6 +1618,21 @@
      ]
     },
     {
+     "qid": "CS07",
+     "question": "Is cataract one of the named ailments with a waiting period?",
+     "expected": "Yes. Cataract is a named ailment, with a 24-month waiting period.",
+     "got": "24 months",
+     "gold": [
+      "care_supreme_pw#p34",
+      "care_supreme_pw#p35"
+     ],
+     "shown": [
+      "care_supreme_pw#p34",
+      "care_supreme_pw#p35",
+      "care_supreme_pw#p36"
+     ]
+    },
+    {
      "qid": "CS08",
      "question": "How many days is the free look period?",
      "expected": "30 days from receiving the policy.",
@@ -1643,7 +1677,7 @@
     {
      "qid": "TM03",
      "question": "What is the ambulance limit?",
-     "expected": "Rs 3,000 per hospitalisation.",
+     "expected": "Up to Rs 3,000 per hospitalisation for eligible ambulance transport, if the hospital claim is admissible.",
      "got": "Rs. 3000 per Hospitalization",
      "gold": [
       "tata_medicare_pw#p14"
@@ -1730,7 +1764,7 @@
     {
      "qid": "AS10",
      "question": "Do I have to pay part of every claim myself?",
-     "expected": "Yes. Every claim has a 5% co-payment.",
+     "expected": "Yes. A 5% co-payment applies to the admissible amount of every claim.",
      "got": "5% co pay on all claims",
      "gold": [
       "hdfc_arogya_sanjeevani_pw#p20"
@@ -1768,20 +1802,6 @@
       "hdfc_optima_secure_cis#p5",
       "hdfc_optima_secure_pw#p34",
       "hdfc_optima_secure_pw#p37"
-     ]
-    },
-    {
-     "qid": "OS08",
-     "question": "Are non-medical items like gloves and consumables covered?",
-     "expected": "Yes, under the Protect Benefit, which pays the listed non-medical expenses.",
-     "got": "No, gloves and consumables are not covered. The policy explicitly lists 'GLOVES' (S.No. 56) and 'CREAMS POWDERS LOTIONS (TOILETRIES ARE NOT PAYABLE, ONLY PRESCRIBED MEDICAL PHARMACEUTICALS PAYABLE)' (S.No. 54) in Annexure B as items for which coverage is not available.",
-     "gold": [
-      "hdfc_optima_secure_pw#p15"
-     ],
-     "shown": [
-      "hdfc_optima_secure_pw#p49",
-      "hdfc_optima_secure_pw#p4",
-      "hdfc_optima_secure_pw#p7"
      ]
     },
     {
@@ -1824,20 +1844,6 @@
       "star_family_health_optima_pw#p27",
       "star_family_health_optima_pw#p11",
       "star_family_health_optima_pw#p8"
-     ]
-    },
-    {
-     "qid": "CS07",
-     "question": "Is cataract one of the named ailments with a waiting period?",
-     "expected": "Yes. Cataract is a named ailment (24-month waiting period).",
-     "got": "24 months",
-     "gold": [
-      "care_supreme_pw#p35"
-     ],
-     "shown": [
-      "care_supreme_pw#p34",
-      "care_supreme_pw#p35",
-      "care_supreme_pw#p36"
      ]
     },
     {
@@ -2139,7 +2145,7 @@
     {
      "qid": "OS07",
      "question": "What does the Secure Benefit give?",
-     "expected": "An additional amount (as in the schedule) usable as sum insured for admissible claims, once each policy year.",
+     "expected": "An additional amount (as in the schedule) is added once each policy year and can be used for any number of admissible claims that year; what is unused is not carried forward.",
      "got": "Equal to 100% of Base sum insured",
      "gold": [
       "hdfc_optima_secure_pw#p17"
@@ -2183,11 +2189,11 @@
  },
  "insurance|F2|photo|en": {
   "counts": {
-   "ok: correct": 30,
-   "ok: correct (cited another page)": 15,
+   "ok: correct": 31,
+   "ok: correct (cited another page)": 14,
    "wrong reading": 11,
-   "search miss": 6,
-   "false not found": 4,
+   "search miss": 5,
+   "false not found": 5,
    "ok: said not found": 11
   },
   "examples": {
@@ -2195,7 +2201,7 @@
     {
      "qid": "AS01",
      "question": "What is the room rent limit per day?",
-     "expected": "2% of the sum insured, up to Rs 5,000 per day.",
+     "expected": "Room, boarding and nursing together: 2% of the sum insured, up to Rs 5,000 per day.",
      "got": "Rs.5000/-",
      "gold": [
       "hdfc_arogya_sanjeevani_pw#p21",
@@ -2239,7 +2245,7 @@
     {
      "qid": "AS08",
      "question": "Are robotic surgeries covered, and up to what limit?",
-     "expected": "Yes. Robotic surgery is one of the listed modern treatments, covered up to 50% of the sum insured.",
+     "expected": "Yes. Robotic surgery is one of the listed modern treatments, covered up to 50% of the sum insured during the policy period.",
      "got": "50% of Sum Insured",
      "gold": [
       "hdfc_arogya_sanjeevani_pw#p8"
@@ -2339,7 +2345,7 @@
     {
      "qid": "SF06",
      "question": "What is the limit for road ambulance charges?",
-     "expected": "Rs 750 per hospitalisation, with an overall limit of Rs 1,500 per policy period.",
+     "expected": "Emergency road ambulance: up to Rs 750 per hospitalisation, and up to Rs 1,500 in a policy period.",
      "got": "Rs.750/-",
      "gold": [
       "star_family_health_optima_pw#p8"
@@ -2353,7 +2359,7 @@
     {
      "qid": "SF12",
      "question": "By when must a reimbursement claim be filed after discharge?",
-     "expected": "Within 15 days from the date of discharge.",
+     "expected": "Within 15 days of discharge for the hospital stay, day care and pre-hospitalisation; post-hospitalisation bills within 15 days after the 90 days end.",
      "got": "within 15 days after discharge",
      "gold": [
       "star_family_health_optima_pw#p27"
@@ -2381,7 +2387,7 @@
     {
      "qid": "NR04",
      "question": "What is the road ambulance limit?",
-     "expected": "Up to the base sum insured.",
+     "expected": "Up to the base sum insured, if the hospital claim is paid.",
      "got": "Base Sum insured",
      "gold": [
       "niva_reassure2_pw#p4"
@@ -2451,7 +2457,7 @@
     {
      "qid": "CS03",
      "question": "What is the maximum cumulative bonus?",
-     "expected": "It cannot exceed 100% of the sum insured.",
+     "expected": "Up to 100% of the sum insured (of the expiring or the renewed policy, whichever is lower).",
      "got": "100% of the Sum Insured available in the expiring Policy or renewed Policy, where ever Sum Insured is lower",
      "gold": [
       "care_supreme_pw#p21"
@@ -2505,6 +2511,21 @@
      ]
     },
     {
+     "qid": "CS07",
+     "question": "Is cataract one of the named ailments with a waiting period?",
+     "expected": "Yes. Cataract is a named ailment, with a 24-month waiting period.",
+     "got": "24 months",
+     "gold": [
+      "care_supreme_pw#p34",
+      "care_supreme_pw#p35"
+     ],
+     "shown": [
+      "care_supreme_pw#p35",
+      "care_supreme_pw#p34",
+      "care_supreme_pw#p24"
+     ]
+    },
+    {
      "qid": "CS08",
      "question": "How many days is the free look period?",
      "expected": "30 days from receiving the policy.",
@@ -2549,7 +2570,7 @@
     {
      "qid": "TM03",
      "question": "What is the ambulance limit?",
-     "expected": "Rs 3,000 per hospitalisation.",
+     "expected": "Up to Rs 3,000 per hospitalisation for eligible ambulance transport, if the hospital claim is admissible.",
      "got": "Rs.3000 per Hospitalization",
      "gold": [
       "tata_medicare_pw#p14"
@@ -2651,7 +2672,7 @@
     {
      "qid": "AS10",
      "question": "Do I have to pay part of every claim myself?",
-     "expected": "Yes. Every claim has a 5% co-payment.",
+     "expected": "Yes. A 5% co-payment applies to the admissible amount of every claim.",
      "got": "5%",
      "gold": [
       "hdfc_arogya_sanjeevani_pw#p20"
@@ -2708,7 +2729,7 @@
     {
      "qid": "OS07",
      "question": "What does the Secure Benefit give?",
-     "expected": "An additional amount (as in the schedule) usable as sum insured for admissible claims, once each policy year.",
+     "expected": "An additional amount (as in the schedule) is added once each policy year and can be used for any number of admissible claims that year; what is unused is not carried forward.",
      "got": "{\"answer\": \"An additional amount as specified in the Policy Schedule will be available to the Insured Person as Sum Insured for all claims admissible under Section B (Base Coverage) and Section B-2.3 (Protect Benefit) during the Policy Year, subject to the following conditions: a. This Secure Benefit shall be applied only once during each Policy Year and any unutilized amount, in whole or in part, will not be carried forward to the subsequent Policy Year; b. The Secure Benefit can be utilized for any number of claims admissible under the Policy during the Policy Year; c. The Secure Benefit will be applicable only after exhaustion of Base Sum Insured; d. In case of family floater policy, the Secure Benefit will be available on floater basis for all Insured Persons covered under the Policy and will operate in accordance with the above conditions.\", \"page\": 1, \"quote\": \"An additional amount as specified in the Policy Schedule will be available to the",
      "gold": [
       "hdfc_optima_secure_pw#p17"
@@ -2778,7 +2799,7 @@
     {
      "qid": "NR07",
      "question": "How much renewal discount can I earn by walking?",
-     "expected": "Up to 30% at renewal through the Live Healthy benefit (1,000 steps earn one health point).",
+     "expected": "Up to 30% at renewal through the Live Healthy benefit, tracked in the recommended app (1,000 steps earn one health point).",
      "got": "30%",
      "gold": [
       "niva_reassure2_pw#p7"
@@ -2814,20 +2835,6 @@
      "shown": [
       "care_supreme_pw#p58",
       "care_supreme_pw#p20",
-      "care_supreme_pw#p24"
-     ]
-    },
-    {
-     "qid": "CS07",
-     "question": "Is cataract one of the named ailments with a waiting period?",
-     "expected": "Yes. Cataract is a named ailment (24-month waiting period).",
-     "got": "24 months",
-     "gold": [
-      "care_supreme_pw#p35"
-     ],
-     "shown": [
-      "care_supreme_pw#p35",
-      "care_supreme_pw#p34",
       "care_supreme_pw#p24"
      ]
     }
@@ -2934,7 +2941,7 @@
     {
      "qid": "NR02",
      "question": "How many days before and after hospitalisation are covered?",
-     "expected": "60 days before admission and 180 days after discharge.",
+     "expected": "60 days before admission and 180 days after discharge, for the condition of the paid hospital claim.",
      "got": "6 days before and 6 days after hospitalisation",
      "gold": [
       "niva_reassure2_pw#p4"
@@ -2948,7 +2955,7 @@
     {
      "qid": "NR03",
      "question": "What is the maximum air ambulance cover?",
-     "expected": "Rs 2,50,000 per hospitalisation, only in an emergency.",
+     "expected": "Up to Rs 2,50,000 per hospitalisation, only in an emergency, if the hospital claim is paid.",
      "got": "R2.50,000",
      "gold": [
       "niva_reassure2_pw#p4"
@@ -3033,20 +3040,6 @@
      ]
     },
     {
-     "qid": "OS08",
-     "question": "Are non-medical items like gloves and consumables covered?",
-     "expected": "Yes, under the Protect Benefit, which pays the listed non-medical expenses.",
-     "got": "NOT_FOUND",
-     "gold": [
-      "hdfc_optima_secure_pw#p15"
-     ],
-     "shown": [
-      "hdfc_optima_secure_pw#p49",
-      "hdfc_optima_secure_cis#p5",
-      "hdfc_optima_secure_pw#p32"
-     ]
-    },
-    {
      "qid": "SF05",
      "question": "For how many days after discharge are expenses covered?",
      "expected": "90 days from the date of discharge.",
@@ -3063,7 +3056,7 @@
     {
      "qid": "SF10",
      "question": "How many times can the sum insured be restored in a policy period?",
-     "expected": "Up to 3 times, at 100% each time.",
+     "expected": "Up to 3 times in the policy period, at 100% each time, each after the cover before it is used up.",
      "got": "once",
      "gold": [
       "star_family_health_optima_pw#p12"
@@ -3088,6 +3081,22 @@
       "hdfc_arogya_sanjeevani_pw#p11",
       "hdfc_arogya_sanjeevani_pw#p8",
       "hdfc_arogya_sanjeevani_pw#p12"
+     ]
+    },
+    {
+     "qid": "OS08",
+     "question": "Are non-medical items like gloves and consumables covered?",
+     "expected": "Yes, where the plan includes the Protect Benefit: it pays the non-medical items listed in Annexure B, and gloves are on that list (item 56), for claims admissible under the base cover.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "hdfc_optima_secure_pw#p15",
+      "hdfc_optima_secure_pw#p16",
+      "hdfc_optima_secure_pw#p49"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p49",
+      "hdfc_optima_secure_cis#p5",
+      "hdfc_optima_secure_pw#p32"
      ]
     },
     {
