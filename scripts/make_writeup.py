@@ -58,8 +58,7 @@ The quote is boxed on the PDF page; the answer goes back to Hindi with every num
 <h2>3. Evaluation design</h2>
 <p><b>Our set:</b> 7 public policy documents from 5 insurers, <b>281 pages</b>, each also as a simulated phone photo (tilt, uneven light,
 blur, noise, WhatsApp JPEG; seeded). <b>77 questions in English and Hindi</b>, 11 not answerable from the document. Gold pages are
-defined by evidence patterns over the text layer (auditable); questions written from the policy text and
-checked by us. <b>Public benchmark:</b> MMLongBench-Doc, the 6 administration/industry documents (96 pages, 59 questions, 15 unanswerable).
+defined by evidence patterns over the text layer (auditable); questions written from the policy text. <b>Public benchmark:</b> MMLongBench-Doc, the 6 administration/industry documents (96 pages, 59 questions, 15 unanswerable).
 <b>Baselines:</b> PDF text layer; RapidOCR (PP-OCR) on the same images; Patram used as a text reader of that OCR/text.
 <b>Scoring:</b> rule-based answer keys (every expected number or polarity must appear; no LLM judge), page recall@3, citation
 accuracy, correct “not found”, silent errors (wrong and unflagged); 95% bootstrap intervals. <code>python evaluate.py</code> reprints

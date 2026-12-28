@@ -55,7 +55,7 @@ Three questions, each answered with numbers and 95% bootstrap intervals over que
 | RQ3 | Does reading the page image beat reading OCR text, and does it say "not found" when it should? | Patram on page images (P1) · Patram on RapidOCR text (P2) · Patram on the PDF text layer (P3) |
 
 **Data**
-- *Our set (insurance):* 7 public documents from 5 insurers (HDFC ERGO Arogya Sanjeevani and my:Optima Secure with its Customer Information Sheet, Star Family Health Optima, Niva Bupa ReAssure 2.0, Care Supreme, Tata AIG MediCare): **281 pages**. Each page also gets a simulated phone photo (tilt, uneven light, soft focus, noise, WhatsApp-style JPEG; `kahaan/degrade.py`, seeded). **77 questions in English and Hindi**, 66 answerable and 11 not answerable from the document. Gold pages are defined by evidence patterns matched against the PDF text layer (`scripts/build_questions.py`), so every label can be audited. Questions come from the policy text and are checked by the team (`docs/question_review.csv`).
+- *Our set (insurance):* 7 public documents from 5 insurers (HDFC ERGO Arogya Sanjeevani and my:Optima Secure with its Customer Information Sheet, Star Family Health Optima, Niva Bupa ReAssure 2.0, Care Supreme, Tata AIG MediCare): **281 pages**. Each page also gets a simulated phone photo (tilt, uneven light, soft focus, noise, WhatsApp-style JPEG; `kahaan/degrade.py`, seeded). **77 questions in English and Hindi**, 66 answerable and 11 not answerable from the document. Gold pages are defined by evidence patterns matched against the PDF text layer (`scripts/build_questions.py`), so every label can be audited. Questions, Hindi wording and answers come from the policy text; the review sheet `docs/question_review.csv` shows, for every question, the words on the gold page that match.
 - *Public benchmark:* [MMLongBench-Doc](https://github.com/mayubo2333/MMLongBench-Doc) (CC BY-NC 4.0, research use), the 6 "Administration/Industry file" documents: 96 pages, 59 questions, 15 unanswerable, 17 needing more than one page. Search runs on the PDF text layer here; Patram reads the retrieved page images.
 
 **Answer scoring** is rule-based so anyone can re-run it (`scripts/score_answers.py`): an answer is correct when every expected number or polarity in the question's `answer_keys` appears; for MMLongBench-Doc, integer match, list containment or token F1 ≥ 0.6. We also report page-citation accuracy, false "not found", correct "not found" on unanswerable questions, and **silent errors** (a wrong answer with no flag).
@@ -86,7 +86,7 @@ output). 66 answerable + 11 unanswerable questions; 281 pages; phone photos simu
 Finding: the card alone is a weak index (it keeps the facts but drops the page's wording); card **plus** page text is the best
 index we tested, and on photos it beats OCR text alone.
 
-**RQ3: answers from the same 3 pages, read two ways.**
+**RQ3: Patram reading the page image vs Patram reading text** (photos: each with its own search).
 
 | | Clean PDF | Phone photo |
 |---|---|---|
@@ -137,7 +137,7 @@ python scripts/kaggle_fetch.py <name>    # downloads each run's output into resu
 ```
 The notebooks are private. Your Hugging Face token never leaves your machine: the launcher sends 1-hour download links, and the notebook checks every weight file's sha256. Model revisions are pinned (`MODEL_REVISION` in `scripts/gpu_read.py`). On a single GPU with 20 GB or more, `scripts/gpu_read.py` and `scripts/gpu_answer.py` run directly (bf16).
 
-**Try it on your own policy:** `python app.py --live --share` on a GPU machine. Without a GPU, `python app.py` searches the sample policies using Patram's saved page readings.
+**Try it on your own policy:** open `notebooks/try_your_policy.ipynb` on Kaggle (free GPU T4 x2), or `python ask.py --pdf your.pdf -q "..."` / `python app.py --live --share` on a GPU machine. Without a GPU, `python app.py` searches the sample policies using Patram's saved page readings.
 
 ## Data, licences and safety
 - Policy wordings are public documents published by the insurers. They are not stored in this repository; `data/corpus.json` lists their URLs and checksums.
@@ -150,4 +150,4 @@ The notebooks are private. Your Hugging Face token never leaves your machine: th
 - Patram's model card lists English and code-mixed pages; Hindi support here is on the question side (policies in English).
 - The phone photos are simulated. Real photos (folds, glare, fingers, shadows) are harder; a real-photo test set is next.
 - 77 questions over 7 documents is small; intervals are wide and reported.
-- Gold labels come from the PDF text layer and were checked by the team.
+- Gold labels come from the PDF text layer (auditable evidence patterns; human review in progress).

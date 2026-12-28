@@ -16,7 +16,7 @@ def main() -> None:
     ci = h.get("ci", {})
     fail = json.loads((ROOT / "results" / "failures.json").read_text(encoding="utf-8")) \
         if (ROOT / "results" / "failures.json").exists() else {}
-    counts = fail.get("insurance|F1|photo|en", {}).get("counts", {})
+    counts = (fail.get("insurance|F1|photo|en") or fail.get("insurance|P1|photo|en") or {}).get("counts", {})
     block = f"""<!-- RESULTS -->
 All numbers below are printed by `python evaluate.py` from the files in `results/` (95% bootstrap intervals in the
 output). 66 answerable + 11 unanswerable questions; 281 pages; phone photos simulated.
@@ -41,7 +41,7 @@ output). 66 answerable + 11 unanswerable questions; 281 pages; phone photos simu
 Finding: the card alone is a weak index (it keeps the facts but drops the page's wording); card **plus** page text is the best
 index we tested, and on photos it beats OCR text alone.
 
-**RQ3: answers from the same 3 pages, read two ways.**
+**RQ3: Patram reading the page image vs Patram reading text** (photos: {h['photo_comparison']}).
 
 | | Clean PDF | Phone photo |
 |---|---|---|
