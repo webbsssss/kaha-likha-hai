@@ -12,7 +12,7 @@
 - Code (public repository): https://github.com/webbsssss/kahaan-likha-hai
 - Evaluation, one command, no GPU: `python evaluate.py` (prints every number in the write-up from `results/`)
 - Try it on your own PDF on a free GPU: `notebooks/try_your_policy.ipynb` (Kaggle, GPU T4 x2)
-- Results explorer (every question, Patram's answer, the boxed page): build/explorer/index.html in the repo (static page)
+- Results explorer (every question, Patram's answer, the boxed page): https://huggingface.co/spaces/beingwebs/kahaan-likha-hai-results
 - Video (≤ 3 min): docs/video.mp4 · Write-up (2 pages): docs/writeup.pdf
 
 **Short description (for the form)**

@@ -5,6 +5,19 @@
 Track 2 (Read, then retrieve) of the Patram Innovision Hackathon by BharatGen. Pages are read by [BharatGen Patram 1.5](https://huggingface.co/bharatgenai/Patram1.5-7B). Hindi questions are matched with [Param2-Embedding-1.4B](https://huggingface.co/bharatgenai/Param2-Embedding-1.4B) and translated with [IndicTrans2](https://huggingface.co/ai4bharat/indictrans2-indic-en-dist-200M).
 
 
+<!-- GLANCE -->
+**At a glance** (281 pages of 7 real policies, 77 questions in Hindi and English, phone photos simulated):
+- On phone photos, classic OCR keeps 70% of a page's numbers; **Patram 1.5 keeps 96%**.
+- Patram reading the photo answers **76%** correctly vs 65% when it reads OCR text
+  (each with its own search: +10.6 points [-3.0, +24.2]), with fewer silent errors (10% vs 18%).
+- Hindi questions (translated) are answered as well as English (76%); on the public MMLongBench-Doc
+  benchmark, image reading beats the text layer 39% vs 23% (+15.9 points [+6.8, +27.3]).
+- Free to run: 19 s per page on Kaggle's 2× T4, $3.78 per 1,000 pages at cloud rates.
+- **Browse every answer with its boxed page:** [results explorer](https://huggingface.co/spaces/beingwebs/kahaan-likha-hai-results)
+- Video: [docs/video.mp4](docs/video.mp4) · Write-up: [docs/writeup.pdf](docs/writeup.pdf) · Try your own policy:
+  [notebooks/try_your_policy.ipynb](notebooks/try_your_policy.ipynb)
+<!-- /GLANCE -->
+
 ## The problem
 
 - In FY25, **29.5 lakh health insurance claims were rejected** (8.39% of 3.51 crore claims, about 8,500 a day). Waiting periods and non-disclosure top the reasons ([Moneycontrol, citing IRDAI data](https://www.moneycontrol.com/news/business/personal-finance/around-8-500-health-insurance-claims-rejected-every-day-waiting-periods-non-disclosure-top-the-reasons-14108500.html)).
@@ -77,13 +90,13 @@ index we tested, and on photos it beats OCR text alone.
 
 | | Clean PDF | Phone photo |
 |---|---|---|
-| Correct, Patram reads the page images | 80% | n/a |
-| Correct, Patram reads the text (text layer / RapidOCR) | 82% | n/a |
-| Correct "not written here" on unanswerable (image) | 91% | n/a |
-| Silent errors, image vs OCR text | – | n/a vs n/a |
-| Correct with Hindi questions (translated), image | – | n/a |
+| Correct, Patram reads the page images | 80% | 76% |
+| Correct, Patram reads the text (text layer / RapidOCR) | 82% | 65% |
+| Correct "not written here" on unanswerable (image) | 91% | 73% |
+| Silent errors, image vs OCR text | – | 10% vs 18% |
+| Correct with Hindi questions (translated), image | – | 76% |
 
-Intervals: photo image n/a, photo OCR text n/a,
+Intervals: photo image 75.8% [65.2, 86.4], photo OCR text 65.2% [54.5, 75.8],
 clean image 80.3% [71.2, 89.4], clean text layer 81.8% [72.7, 90.9].
 
 **Public benchmark, MMLongBench-Doc** (6 administration/industry documents, 96 pages, 59 questions; search on the text layer):
