@@ -147,7 +147,7 @@ def main() -> None:
                                    encoding="utf-8")
     meta = {"id": f"{user}/{name}", "title": name, "code_file": "run.py", "language": "python", "kernel_type": "script",
             "is_private": True, "enable_gpu": True, "enable_internet": True,
-            "dataset_sources": [f"{user}/{DATASET}", f"{user}/kahaan-inputs"]  # Kaggle dataset made before the rename, "competition_sources": [],
+            "dataset_sources": [f"{user}/{DATASET}", f"{user}/kahaan-inputs"], "competition_sources": [],
             "kernel_sources": []}
     (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(kaggle("kernels", "push", "-p", str(folder), "--accelerator", "NvidiaTeslaT4", "-t", "3600", check=False)
