@@ -35,9 +35,10 @@ def main() -> None:
                      f"`scripts/real_photos_prepare.py`). RapidOCR on these photos: word error {h['real_ocr_wer']} (our simulated "
                      f"photos of the same pages: {h['sim_ocr_wer_same']}; clean renders: {h['clean_ocr_wer_same']}). Numbers in "
                      f"the body text kept: {h['real_ocr_nums_body']} (simulated {h['sim_ocr_nums_body']}; clean "
-                     f"{h['clean_ocr_nums_body']}). Real photos lose the tiny footer print and a sideways table page (all "
-                     f"numbers: {h['real_ocr_nums']} vs {h['sim_ocr_nums_same']} vs {h['clean_ocr_nums_same']}). So our "
-                     f"simulated photos are harsher than a careful real photo, which makes the simulated results conservative.")
+                     f"{h['clean_ocr_nums_body']}); counting all numbers, {h['real_ocr_nums']} vs {h['sim_ocr_nums_same']} vs "
+                     f"{h['clean_ocr_nums_same']}, because the real photos lose the tiny footer print and one table page "
+                     f"photographed sideways. So our simulated photos are much harsher on words but slightly kinder on "
+                     f"numbers than real ones.")
         if h.get("img_real_correct"):
             real_line += (f" Answers ({h['real_n']} questions whose evidence pages were photographed, "
                           f"{h['real_answerable']} answerable): Patram reading the photo is correct on {h['img_real_correct']} vs "

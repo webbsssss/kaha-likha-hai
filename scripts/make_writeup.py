@@ -36,9 +36,9 @@ def main() -> None:
     real_li = "The phone photos are simulated; real photos (folds, glare, fingers) are harder. Labels come from the text layer."
     if h.get("real_ocr_wer"):
         real_li = (f"<b>Real photos</b> ({h['real_ocr_pages']} printed pages photographed by a teammate): RapidOCR word error "
-                   f"{h['real_ocr_wer']} vs {h['sim_ocr_wer_same']} on our simulated photos of the same pages; body-text "
-                   f"numbers kept {h['real_ocr_nums_body']} vs {h['sim_ocr_nums_body']}, so the simulation is the harsher "
-                   f"test (real photos lose footer small print and sideways tables)")
+                   f"{h['real_ocr_wer']} vs {h['sim_ocr_wer_same']} on our simulated photos of the same pages, but body-text "
+                   f"numbers kept {h['real_ocr_nums_body']} vs {h['sim_ocr_nums_body']}: the simulation is harsher on words, "
+                   f"not on numbers (a sideways table page lost almost all)")
         if h.get("img_real_correct"):
             real_li += (f"; answers ({h['real_n']} questions): Patram on the photo {h['img_real_correct']} vs OCR text "
                         f"{h['ocr_real_correct']}")
