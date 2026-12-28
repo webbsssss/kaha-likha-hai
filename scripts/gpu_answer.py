@@ -143,8 +143,8 @@ def rankings(texts, qs, mq, translations, emb, search_mod, out: Path) -> dict:
             continue
         key = f"{reader}|{cond}"
         bm = search_mod.BM25(d)
-        ids = page_ids[key]
-        P = page_vecs[key].astype(np.float32)
+        ids = page_ids.get(key) or sorted(d)
+        P = page_vecs[key].astype(np.float32) if key in page_vecs else None
         items = mq if cond == "mmlb" else qs
         for q in items:
             docs = [q["doc_id"]] if cond == "mmlb" else q["docs"]
@@ -161,7 +161,7 @@ def rankings(texts, qs, mq, translations, emb, search_mod, out: Path) -> dict:
                     has_terms = bool(search_mod.tokenize(text))
                     bm_rank = bm.rank(qtext, allow)[:50] if has_terms else []
                     qkey = f"{q['qid']}|{lang}|{mode}"
-                    if qkey in qindex:
+                    if qkey in qindex and P is not None:
                         s = P @ qvecs[qindex[qkey]].astype(np.float32)
                         order = [ids[j] for j in np.argsort(-s) if allow is None or ids[j] in allow][:50]
                     else:
