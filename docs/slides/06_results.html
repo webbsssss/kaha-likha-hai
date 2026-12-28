@@ -12,6 +12,8 @@ p, li { font-size: 40px; line-height: 1.35; }
 .tag { display: inline-block; background: #e8b500; color: #10231b; padding: 8px 22px; border-radius: 40px;
        font-size: 30px; font-weight: 700; margin-right: 14px; }
 .row { display: flex; gap: 60px; align-items: stretch; flex: 1; }
+.row > div { min-width: 0; }
+.mono { font-family: Consolas, monospace; font-size: 27px; margin: 14px 0 0; overflow-wrap: anywhere; word-break: break-all; }
 .card { background: #fff; border-radius: 22px; padding: 40px 44px; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
 .flow { display: flex; gap: 26px; align-items: stretch; margin-top: 30px; }
 .step { background: #fff; border-radius: 20px; padding: 30px; width: 380px; min-height: 300px;
@@ -37,8 +39,8 @@ td.num { font-weight: 800; font-size: 40px; text-align: right; white-space: nowr
 <tr><td>Right page in top 3, phone photo, English question (fused search)</td><td></td><td class='num good'>n/a</td></tr>
 <tr><td>Same, Hindi question (translated → found)</td><td></td><td class='num'>n/a</td></tr>
 <tr><td>Correct answers on photos, same pages: Patram reads image vs Patram reads OCR text</td><td></td>
-    <td class='num'><span class='good'>n/a</span> vs <span class='bad'>n/a</span></td></tr>
-<tr><td>Says “not written here” when the policy doesn't say it</td><td></td><td class='num good'>n/a</td></tr>
+    <td class='num'><span class='good'>76%</span> vs <span class='bad'>65%</span></td></tr>
+<tr><td>Says “not written here” when the policy doesn't say it</td><td></td><td class='num good'>73%</td></tr>
 <tr><td>Public benchmark MMLongBench-Doc (6 docs, 59 Q): correct · correct “not found”</td><td></td>
     <td class='num'>39% · 60%</td></tr>
 <tr><td>Speed and cost to read a page (2x T4, fp16)</td><td></td><td class='num'>19 s · $3.78/1,000 pages</td></tr>

@@ -31,9 +31,12 @@ def scenes(h: dict) -> list[tuple[str, list[tuple[str, str]]]]:
         ("01_title", [(N, "Kahaan Likha Hai. Where is it written? Ask your health insurance policy a question, in Hindi "
                           "or English, and get the answer with the page it is written on.")]),
         ("02_problem", [(N, "Last year, Indian insurers rejected twenty nine and a half lakh health claims, about eight "
-                            "thousand five hundred a day. Waiting periods and exclusions are among the top reasons. They "
-                            "are all written down, somewhere in sixty pages of English. And many families have only the "
-                            "printed copy, so the real input is a phone photo.")]),
+                            "thousand five hundred a day. Waiting periods and exclusions are among the top reasons, "
+                            "written somewhere in sixty pages of English. Many families have only the printed copy, so "
+                            "the real input is a phone photo.")]),
+        ("02b_ocr_vs_patram", [(N, f"On a phone photo, classic OCR runs the words together and keeps only "
+                                   f"{h['ocr_nums_photo_sample']} of the numbers. Patram 1.5 reads the same photo cleanly, "
+                                   f"keeping {h['md_nums_photo']}.")]),
         ("03_demo_cataract", [(H, "मोतियाबिंद के ऑपरेशन के लिए कितना कवर मिलता है?"),
                               (N, "Patram 1.5 read every page as an image. The Hindi question found the right page, and "
                                   "Patram answered from it: twenty five percent of the sum insured, or forty thousand "

@@ -1,0 +1,2192 @@
+{
+ "insurance|F1|photo|en": {
+  "counts": {},
+  "examples": {}
+ },
+ "insurance|P1|clean|en": {
+  "counts": {
+   "ok: correct": 42,
+   "ok: correct (cited another page)": 11,
+   "search miss": 8,
+   "false not found": 2,
+   "ok: said not found": 10,
+   "answered an unanswerable question": 1,
+   "wrong reading": 3
+  },
+  "examples": {
+   "ok: correct": [
+    {
+     "qid": "AS01",
+     "question": "What is the room rent limit per day?",
+     "expected": "2% of the sum insured, up to Rs 5,000 per day.",
+     "got": "Rs.5000/-",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p7"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p7",
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p24"
+     ]
+    },
+    {
+     "qid": "AS02",
+     "question": "How much is paid per day for ICU charges?",
+     "expected": "5% of the sum insured, up to Rs 10,000 per day.",
+     "got": "Rs.10,000/- per day",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p7"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p23",
+      "hdfc_arogya_sanjeevani_pw#p7",
+      "hdfc_arogya_sanjeevani_pw#p25"
+     ]
+    },
+    {
+     "qid": "AS03",
+     "question": "How much is covered for cataract surgery?",
+     "expected": "25% of the sum insured or Rs 40,000, whichever is lower, per eye in a policy year.",
+     "got": "25% of Sum Insured or Rs.40,000/-, whichever is lower, per eye, under one policy year",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p8",
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p7"
+     ]
+    },
+    {
+     "qid": "AS04",
+     "question": "Is there a waiting period before I can claim for cataract treatment?",
+     "expected": "Yes. Cataract is in the list of conditions with a 24-month waiting period.",
+     "got": "24 Months waiting period",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p10"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p10",
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ]
+    },
+    {
+     "qid": "AS06",
+     "question": "For how many days after discharge are expenses covered?",
+     "expected": "60 days from the date of discharge.",
+     "got": "60 days",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p19",
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p5"
+     ]
+    },
+    {
+     "qid": "AS07",
+     "question": "What is the limit for road ambulance charges?",
+     "expected": "Up to Rs 2,000 per hospitalisation.",
+     "got": "Rs.2000/- per hospitalisation",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p7"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p7",
+      "hdfc_arogya_sanjeevani_pw#p23",
+      "hdfc_arogya_sanjeevani_pw#p4"
+     ]
+    },
+    {
+     "qid": "AS08",
+     "question": "Are robotic surgeries covered, and up to what limit?",
+     "expected": "Yes. Robotic surgery is one of the listed modern treatments, covered up to 50% of the sum insured.",
+     "got": "50% of Sum Insured",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p7",
+      "hdfc_arogya_sanjeevani_pw#p8",
+      "hdfc_arogya_sanjeevani_pw#p21"
+     ]
+    },
+    {
+     "qid": "AS12",
+     "question": "How many days do I get to return a new policy if I do not like it?",
+     "expected": "30 days from receiving the policy document (free look period).",
+     "got": "30 days",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p15"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p15",
+      "hdfc_arogya_sanjeevani_pw#p14",
+      "hdfc_arogya_sanjeevani_pw#p19"
+     ]
+    },
+    {
+     "qid": "OS03",
+     "question": "What is the waiting period for pre-existing diseases?",
+     "expected": "36 months of continuous coverage, unless the schedule says otherwise.",
+     "got": "36 / 24 / 12 months",
+     "gold": [
+      "hdfc_optima_secure_cis#p5",
+      "hdfc_optima_secure_pw#p28"
+     ],
+     "shown": [
+      "hdfc_optima_secure_cis#p5",
+      "hdfc_optima_secure_pw#p28",
+      "hdfc_optima_secure_pw#p25"
+     ]
+    },
+    {
+     "qid": "OS05",
+     "question": "How many days is the free look period?",
+     "expected": "30 days from receiving the policy document.",
+     "got": "thirty days",
+     "gold": [
+      "hdfc_optima_secure_cis#p7",
+      "hdfc_optima_secure_pw#p35"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p35",
+      "hdfc_optima_secure_cis#p7",
+      "hdfc_optima_secure_pw#p37"
+     ]
+    },
+    {
+     "qid": "OS06",
+     "question": "Is an air ambulance covered?",
+     "expected": "Yes, for emergencies, up to the limit specified in the policy schedule.",
+     "got": "Emergency Air Ambulance",
+     "gold": [
+      "hdfc_optima_secure_pw#p15"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p15",
+      "hdfc_optima_secure_cis#p2",
+      "hdfc_optima_secure_pw#p21"
+     ]
+    },
+    {
+     "qid": "SF01",
+     "question": "Which room can I take with a Rs 5 lakh sum insured?",
+     "expected": "A single standard A/C room (for sum insured of Rs 5 lakh and above).",
+     "got": "Single Standard A/C Room",
+     "gold": [
+      "star_family_health_optima_pw#p7"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p14",
+      "star_family_health_optima_pw#p7",
+      "star_family_health_optima_pw#p11"
+     ]
+    },
+    {
+     "qid": "SF02",
+     "question": "What is the daily room limit for a Rs 3 lakh sum insured?",
+     "expected": "Up to Rs 5,000 per day.",
+     "got": "Upto 5,000/- per day",
+     "gold": [
+      "star_family_health_optima_pw#p7"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p14",
+      "star_family_health_optima_pw#p7",
+      "star_family_health_optima_pw#p11"
+     ]
+    },
+    {
+     "qid": "SF06",
+     "question": "What is the limit for road ambulance charges?",
+     "expected": "Rs 750 per hospitalisation, with an overall limit of Rs 1,500 per policy period.",
+     "got": "Rs.750/- per hospitalization and overall limit of Rs.1,500/- per policy period",
+     "gold": [
+      "star_family_health_optima_pw#p8"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p8",
+      "star_family_health_optima_pw#p14",
+      "star_family_health_optima_pw#p10"
+     ]
+    },
+    {
+     "qid": "SF08",
+     "question": "What is the waiting period for pre-existing diseases?",
+     "expected": "36 months of continuous coverage.",
+     "got": "36 months",
+     "gold": [
+      "star_family_health_optima_pw#p22"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p22",
+      "star_family_health_optima_pw#p5",
+      "star_family_health_optima_pw#p23"
+     ]
+    },
+    {
+     "qid": "SF09",
+     "question": "How long is the waiting period for listed diseases and surgeries?",
+     "expected": "24 months of continuous coverage.",
+     "got": "24 months",
+     "gold": [
+      "star_family_health_optima_pw#p22"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p22",
+      "star_family_health_optima_pw#p23",
+      "star_family_health_optima_pw#p5"
+     ]
+    },
+    {
+     "qid": "SF10",
+     "question": "How many times can the sum insured be restored in a policy period?",
+     "expected": "Up to 3 times, at 100% each time.",
+     "got": "3 times",
+     "gold": [
+      "star_family_health_optima_pw#p12"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p12",
+      "star_family_health_optima_pw#p14",
+      "star_family_health_optima_pw#p27"
+     ]
+    },
+    {
+     "qid": "SF12",
+     "question": "By when must a reimbursement claim be filed after discharge?",
+     "expected": "Within 15 days from the date of discharge.",
+     "got": "within 15 days from the date of discharge from the Hospital",
+     "gold": [
+      "star_family_health_optima_pw#p27"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p27",
+      "star_family_health_optima_pw#p13",
+      "star_family_health_optima_pw#p14"
+     ]
+    },
+    {
+     "qid": "SF13",
+     "question": "What premium discount do I get if I choose a 20% co-payment?",
+     "expected": "A 20% discount on premium.",
+     "got": "20%",
+     "gold": [
+      "star_family_health_optima_pw#p22"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p22",
+      "star_family_health_optima_pw#p15",
+      "star_family_health_optima_pw#p21"
+     ]
+    },
+    {
+     "qid": "SF14",
+     "question": "How many days is the free look period?",
+     "expected": "30 days.",
+     "got": "30 days",
+     "gold": [
+      "star_family_health_optima_pw#p30"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p30",
+      "star_family_health_optima_pw#p29",
+      "star_family_health_optima_pw#p8"
+     ]
+    },
+    {
+     "qid": "NR02",
+     "question": "How many days before and after hospitalisation are covered?",
+     "expected": "60 days before admission and 180 days after discharge.",
+     "got": "60 days before and 180 days after",
+     "gold": [
+      "niva_reassure2_pw#p4"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p4",
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p18"
+     ]
+    },
+    {
+     "qid": "NR03",
+     "question": "What is the maximum air ambulance cover?",
+     "expected": "Rs 2,50,000 per hospitalisation, only in an emergency.",
+     "got": "Maximum INR 2,50,000 per hospitalization",
+     "gold": [
+      "niva_reassure2_pw#p4"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p4",
+      "niva_reassure2_pw#p9",
+      "niva_reassure2_pw#p2"
+     ]
+    },
+    {
+     "qid": "NR04",
+     "question": "What is the road ambulance limit?",
+     "expected": "Up to the base sum insured.",
+     "got": "up to Base Sum Insured",
+     "gold": [
+      "niva_reassure2_pw#p4"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p4",
+      "niva_reassure2_pw#p18",
+      "niva_reassure2_pw#p2"
+     ]
+    },
+    {
+     "qid": "NR05",
+     "question": "What is the waiting period for pre-existing diseases?",
+     "expected": "36 months of continuous coverage.",
+     "got": "36 months",
+     "gold": [
+      "niva_reassure2_pw#p10"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p12",
+      "niva_reassure2_pw#p17"
+     ]
+    },
+    {
+     "qid": "NR06",
+     "question": "Is there a waiting period for cataract or glaucoma treatment?",
+     "expected": "Yes. They are listed conditions with a 24-month waiting period.",
+     "got": "24 months",
+     "gold": [
+      "niva_reassure2_pw#p10"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p12",
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p2"
+     ]
+    },
+    {
+     "qid": "NR07",
+     "question": "How much renewal discount can I earn by walking?",
+     "expected": "Up to 30% at renewal through the Live Healthy benefit (1,000 steps earn one health point).",
+     "got": "up to 30%",
+     "gold": [
+      "niva_reassure2_pw#p7"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p7",
+      "niva_reassure2_pw#p8",
+      "niva_reassure2_pw#p18"
+     ]
+    },
+    {
+     "qid": "NR09",
+     "question": "How many days is the free look period?",
+     "expected": "15 days (30 days for 3-year policies sold through distance marketing).",
+     "got": "15 days",
+     "gold": [
+      "niva_reassure2_pw#p13"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p13",
+      "niva_reassure2_pw#p16",
+      "niva_reassure2_pw#p14"
+     ]
+    },
+    {
+     "qid": "NR10",
+     "question": "Is treatment at home covered?",
+     "expected": "Yes, Home Care / Domiciliary Treatment is covered when a doctor advises treatment at home, under conditions.",
+     "got": "Yes, provided the medical practitioner advises treatment at home, there is a continuous active line of treatment with monitoring by a medical practitioner for each day, and a daily monitoring chart including records of treatment administered is maintained.",
+     "gold": [
+      "niva_reassure2_pw#p4"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p4",
+      "niva_reassure2_pw#p11",
+      "niva_reassure2_pw#p18"
+     ]
+    },
+    {
+     "qid": "NR11",
+     "question": "Can I lower my co-payment later after choosing it?",
+     "expected": "No. Once chosen, the co-payment cannot be reduced.",
+     "got": "No, it cannot be reduced",
+     "gold": [
+      "niva_reassure2_pw#p10"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p9",
+      "niva_reassure2_pw#p16"
+     ]
+    },
+    {
+     "qid": "NR12",
+     "question": "Is there a waiting period in the first 30 days?",
+     "expected": "Yes. Illness claims in the first 30 days are excluded, except accidents.",
+     "got": "Yes, there is a 30-day waiting period for treatment of any illness within 30 days from the first Policy commencement date, except for claims arising due to an Accident.",
+     "gold": [
+      "niva_reassure2_pw#p10"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p16",
+      "niva_reassure2_pw#p13"
+     ]
+    },
+    {
+     "qid": "CS02",
+     "question": "How many times can the sum insured be recharged in a year?",
+     "expected": "Unlimited times in a policy year, each time up to the base sum insured.",
+     "got": "unlimited",
+     "gold": [
+      "care_supreme_pw#p22"
+     ],
+     "shown": [
+      "care_supreme_pw#p22",
+      "care_supreme_pw#p21",
+      "care_supreme_pw#p27"
+     ]
+    },
+    {
+     "qid": "CS03",
+     "question": "What is the maximum cumulative bonus?",
+     "expected": "It cannot exceed 100% of the sum insured.",
+     "got": "100% of the Sum Insured available in the expiring Policy or renewed Policy, wherever Sum Insured is lower",
+     "gold": [
+      "care_supreme_pw#p21"
+     ],
+     "shown": [
+      "care_supreme_pw#p21",
+      "care_supreme_pw#p27",
+      "care_supreme_pw#p22"
+     ]
+    },
+    {
+     "qid": "CS04",
+     "question": "What is the waiting period for pre-existing diseases?",
+     "expected": "36 months of continuous coverage.",
+     "got": "36 months",
+     "gold": [
+      "care_supreme_pw#p34"
+     ],
+     "shown": [
+      "care_supreme_pw#p34",
+      "care_supreme_pw#p35",
+      "care_supreme_pw#p36"
+     ]
+    },
+    {
+     "qid": "CS05",
+     "question": "For how many days before admission are expenses covered?",
+     "expected": "60 days immediately before admission.",
+     "got": "60 days",
+     "gold": [
+      "care_supreme_pw#p17"
+     ],
+     "shown": [
+      "care_supreme_pw#p17",
+      "care_supreme_pw#p18",
+      "care_supreme_pw#p9"
+     ]
+    },
+    {
+     "qid": "CS06",
+     "question": "What is the road ambulance limit?",
+     "expected": "Up to the sum insured.",
+     "got": "up to the Sum Insured",
+     "gold": [
+      "care_supreme_pw#p20"
+     ],
+     "shown": [
+      "care_supreme_pw#p20",
+      "care_supreme_pw#p22",
+      "care_supreme_pw#p31"
+     ]
+    },
+    {
+     "qid": "CS08",
+     "question": "How many days is the free look period?",
+     "expected": "30 days from receiving the policy.",
+     "got": "thirty days",
+     "gold": [
+      "care_supreme_pw#p48"
+     ],
+     "shown": [
+      "care_supreme_pw#p48",
+      "care_supreme_pw#p46",
+      "care_supreme_pw#p18"
+     ]
+    },
+    {
+     "qid": "TM01",
+     "question": "For how many days before admission are expenses covered?",
+     "expected": "Up to 60 days before admission.",
+     "got": "60 days",
+     "gold": [
+      "tata_medicare_pw#p12"
+     ],
+     "shown": [
+      "tata_medicare_pw#p12",
+      "tata_medicare_pw#p29",
+      "tata_medicare_pw#p14"
+     ]
+    },
+    {
+     "qid": "TM02",
+     "question": "For how many days after discharge are expenses covered?",
+     "expected": "Up to 90 days after discharge.",
+     "got": "90 days",
+     "gold": [
+      "tata_medicare_pw#p12"
+     ],
+     "shown": [
+      "tata_medicare_pw#p12",
+      "tata_medicare_pw#p14",
+      "tata_medicare_pw#p22"
+     ]
+    },
+    {
+     "qid": "TM03",
+     "question": "What is the ambulance limit?",
+     "expected": "Rs 3,000 per hospitalisation.",
+     "got": "Rs. 3000 per Hospitalization",
+     "gold": [
+      "tata_medicare_pw#p14"
+     ],
+     "shown": [
+      "tata_medicare_pw#p20",
+      "tata_medicare_pw#p19",
+      "tata_medicare_pw#p14"
+     ]
+    },
+    {
+     "qid": "TM05",
+     "question": "What is the waiting period for pre-existing diseases?",
+     "expected": "36 months of continuous coverage.",
+     "got": "36 months",
+     "gold": [
+      "tata_medicare_pw#p22"
+     ],
+     "shown": [
+      "tata_medicare_pw#p22",
+      "tata_medicare_pw#p8",
+      "tata_medicare_pw#p12"
+     ]
+    },
+    {
+     "qid": "TM06",
+     "question": "How many days is the free look period?",
+     "expected": "30 days from receiving the policy document.",
+     "got": "thirty days",
+     "gold": [
+      "tata_medicare_pw#p33"
+     ],
+     "shown": [
+      "tata_medicare_pw#p33",
+      "tata_medicare_pw#p32",
+      "tata_medicare_pw#p14"
+     ]
+    },
+    {
+     "qid": "TM07",
+     "question": "How much cumulative bonus is added after a claim-free year?",
+     "expected": "50% of the expiring sum insured per claim-free year, up to 100% of the sum insured.",
+     "got": "50%",
+     "gold": [
+      "tata_medicare_pw#p18"
+     ],
+     "shown": [
+      "tata_medicare_pw#p18",
+      "tata_medicare_pw#p19",
+      "tata_medicare_pw#p14"
+     ]
+    }
+   ],
+   "ok: correct (cited another page)": [
+    {
+     "qid": "AS05",
+     "question": "For how many days before admission are medical expenses covered?",
+     "expected": "30 days before the date of admission.",
+     "got": "30 days",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p20",
+      "hdfc_arogya_sanjeevani_pw#p5",
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ]
+    },
+    {
+     "qid": "AS09",
+     "question": "What is the waiting period for pre-existing diseases?",
+     "expected": "36 months of continuous coverage after the first policy starts.",
+     "got": "36 months",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p9"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p10",
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p5"
+     ]
+    },
+    {
+     "qid": "AS10",
+     "question": "Do I have to pay part of every claim myself?",
+     "expected": "Yes. Every claim has a 5% co-payment.",
+     "got": "5% co pay on all claims",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p20"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p22",
+      "hdfc_arogya_sanjeevani_pw#p19",
+      "hdfc_arogya_sanjeevani_pw#p1"
+     ]
+    },
+    {
+     "qid": "OS02",
+     "question": "For how many days after discharge are expenses covered?",
+     "expected": "Up to 180 days after discharge, unless the schedule says otherwise.",
+     "got": "180 days",
+     "gold": [
+      "hdfc_optima_secure_pw#p13",
+      "hdfc_optima_secure_pw#p50"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p33",
+      "hdfc_optima_secure_pw#p26",
+      "hdfc_optima_secure_cis#p2"
+     ]
+    },
+    {
+     "qid": "OS04",
+     "question": "Is there a waiting period in the first month of the policy?",
+     "expected": "Yes. Illness claims in the first 30 days are excluded, except accidents.",
+     "got": "30 days",
+     "gold": [
+      "hdfc_optima_secure_pw#p30"
+     ],
+     "shown": [
+      "hdfc_optima_secure_cis#p5",
+      "hdfc_optima_secure_pw#p34",
+      "hdfc_optima_secure_pw#p37"
+     ]
+    },
+    {
+     "qid": "OS08",
+     "question": "Are non-medical items like gloves and consumables covered?",
+     "expected": "Yes, under the Protect Benefit, which pays the listed non-medical expenses.",
+     "got": "No, gloves and consumables are not covered. The policy explicitly lists 'GLOVES' (S.No. 56) and 'CREAMS POWDERS LOTIONS (TOILETRIES ARE NOT PAYABLE, ONLY PRESCRIBED MEDICAL PHARMACEUTICALS PAYABLE)' (S.No. 54) in Annexure B as items for which coverage is not available.",
+     "gold": [
+      "hdfc_optima_secure_pw#p15"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p49",
+      "hdfc_optima_secure_pw#p4",
+      "hdfc_optima_secure_pw#p7"
+     ]
+    },
+    {
+     "qid": "OS09",
+     "question": "What is the ICU limit?",
+     "expected": "ICU and ICCU bed charges are paid at actuals unless the schedule says otherwise.",
+     "got": "Upto 2% of Base Sum Insured per day",
+     "gold": [
+      "hdfc_optima_secure_pw#p11"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p6",
+      "hdfc_optima_secure_cis#p6",
+      "hdfc_optima_secure_pw#p11"
+     ]
+    },
+    {
+     "qid": "SF05",
+     "question": "For how many days after discharge are expenses covered?",
+     "expected": "90 days from the date of discharge.",
+     "got": "15 days",
+     "gold": [
+      "star_family_health_optima_pw#p8"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p27",
+      "star_family_health_optima_pw#p6",
+      "star_family_health_optima_pw#p9"
+     ]
+    },
+    {
+     "qid": "SF11",
+     "question": "Within how many hours must I inform the insurer about an emergency admission?",
+     "expected": "Within 24 hours after hospitalisation.",
+     "got": "24 hours",
+     "gold": [
+      "star_family_health_optima_pw#p26"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p27",
+      "star_family_health_optima_pw#p11",
+      "star_family_health_optima_pw#p8"
+     ]
+    },
+    {
+     "qid": "CS07",
+     "question": "Is cataract one of the named ailments with a waiting period?",
+     "expected": "Yes. Cataract is a named ailment (24-month waiting period).",
+     "got": "24 months",
+     "gold": [
+      "care_supreme_pw#p35"
+     ],
+     "shown": [
+      "care_supreme_pw#p34",
+      "care_supreme_pw#p35",
+      "care_supreme_pw#p36"
+     ]
+    },
+    {
+     "qid": "TM04",
+     "question": "How many times can the sum insured be restored?",
+     "expected": "Once during the policy period.",
+     "got": "once",
+     "gold": [
+      "tata_medicare_pw#p13"
+     ],
+     "shown": [
+      "tata_medicare_pw#p18",
+      "tata_medicare_pw#p36",
+      "tata_medicare_pw#p17"
+     ]
+    }
+   ],
+   "search miss": [
+    {
+     "qid": "AS11",
+     "question": "Are childbirth and delivery expenses covered?",
+     "expected": "No. Maternity expenses are excluded, except ectopic pregnancy.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p12"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p23",
+      "hdfc_arogya_sanjeevani_pw#p7",
+      "hdfc_arogya_sanjeevani_pw#p19"
+     ]
+    },
+    {
+     "qid": "OS01",
+     "question": "Is there a room rent limit?",
+     "expected": "No fixed limit: room rent is paid at actuals unless the policy schedule says otherwise.",
+     "got": "Upto 1% of Base Sum Insured per day",
+     "gold": [
+      "hdfc_optima_secure_pw#p11"
+     ],
+     "shown": [
+      "hdfc_optima_secure_cis#p6",
+      "hdfc_optima_secure_pw#p25",
+      "hdfc_optima_secure_pw#p12"
+     ]
+    },
+    {
+     "qid": "SF04",
+     "question": "For how many days before hospitalisation are expenses covered?",
+     "expected": "Up to 60 days before the date of hospitalisation.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "star_family_health_optima_pw#p8"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p27",
+      "star_family_health_optima_pw#p6",
+      "star_family_health_optima_pw#p5"
+     ]
+    },
+    {
+     "qid": "SF16",
+     "question": "Is there a room rent limit of Rs 8,000 per day for Rs 4 lakh cover?",
+     "expected": "No. For Rs 3-4 lakh sum insured the limit is up to Rs 5,000 per day.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "star_family_health_optima_pw#p7"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p10",
+      "star_family_health_optima_pw#p14",
+      "star_family_health_optima_pw#p8"
+     ]
+    },
+    {
+     "qid": "NR01",
+     "question": "Is there any limit on the room I can choose?",
+     "expected": "No. Any room can be chosen; there is no room rent limit.",
+     "got": "Yes, the room must be within the eligible room category as specified in your Policy Schedule.",
+     "gold": [
+      "niva_reassure2_pw#p4"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p18",
+      "niva_reassure2_pw#p20",
+      "niva_reassure2_pw#p21"
+     ]
+    },
+    {
+     "qid": "NR08",
+     "question": "Up to how many times can the Booster+ sum insured grow?",
+     "expected": "Up to 3, 5 or 10 times the base sum insured, depending on the plan.",
+     "got": "2",
+     "gold": [
+      "niva_reassure2_pw#p7"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p9",
+      "niva_reassure2_pw#p8",
+      "niva_reassure2_pw#p4"
+     ]
+    },
+    {
+     "qid": "CS01",
+     "question": "Is there a room rent limit?",
+     "expected": "No. The eligible room rent or room category is 'No limit'.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "care_supreme_pw#p20"
+     ],
+     "shown": [
+      "care_supreme_pw#p23",
+      "care_supreme_pw#p10",
+      "care_supreme_pw#p61"
+     ]
+    },
+    {
+     "qid": "TM08",
+     "question": "Are delivery and caesarean expenses covered?",
+     "expected": "No. Maternity expenses are excluded, except ectopic pregnancy.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "tata_medicare_pw#p26"
+     ],
+     "shown": [
+      "tata_medicare_pw#p12",
+      "tata_medicare_pw#p9",
+      "tata_medicare_pw#p7"
+     ]
+    }
+   ],
+   "false not found": [
+    {
+     "qid": "AS13",
+     "question": "Is treatment taken outside India covered?",
+     "expected": "No. Treatment outside India is excluded.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p13"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p13",
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p7"
+     ]
+    },
+    {
+     "qid": "AS14",
+     "question": "Is surgery to remove low spectacle power covered?",
+     "expected": "No. Correcting refractive error below 7.5 dioptres is excluded.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p12"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p8",
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p12"
+     ]
+    }
+   ],
+   "ok: said not found": [
+    {
+     "qid": "AS15",
+     "question": "What is the yearly premium for a 40-year-old with Rs 5 lakh cover?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p8",
+      "hdfc_arogya_sanjeevani_pw#p22"
+     ]
+    },
+    {
+     "qid": "OS10",
+     "question": "How many network hospitals does HDFC ERGO have in Indore?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "hdfc_optima_secure_cis#p6",
+      "hdfc_optima_secure_pw#p42",
+      "hdfc_optima_secure_pw#p52"
+     ]
+    },
+    {
+     "qid": "OS11",
+     "question": "What discount do I get for walking 10,000 steps a day?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "hdfc_optima_secure_pw#p52",
+      "hdfc_optima_secure_pw#p25",
+      "hdfc_optima_secure_pw#p51"
+     ]
+    },
+    {
+     "qid": "SF15",
+     "question": "What is Star Health's claim settlement ratio?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "star_family_health_optima_pw#p15",
+      "star_family_health_optima_pw#p13",
+      "star_family_health_optima_pw#p16"
+     ]
+    },
+    {
+     "qid": "NR13",
+     "question": "What is the premium for a 30-year-old with Rs 10 lakh cover?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "niva_reassure2_pw#p8",
+      "niva_reassure2_pw#p7",
+      "niva_reassure2_pw#p5"
+     ]
+    },
+    {
+     "qid": "NR14",
+     "question": "What is the co-payment for treatment in a Zone A city like Mumbai?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p4",
+      "niva_reassure2_pw#p3"
+     ]
+    },
+    {
+     "qid": "CS09",
+     "question": "What is Care Health's claim settlement ratio?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "care_supreme_pw#p54",
+      "care_supreme_pw#p32",
+      "care_supreme_pw#p33"
+     ]
+    },
+    {
+     "qid": "CS10",
+     "question": "How much does the policy pay for a gym membership?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "care_supreme_pw#p33",
+      "care_supreme_pw#p81",
+      "care_supreme_pw#p14"
+     ]
+    },
+    {
+     "qid": "TM09",
+     "question": "What is the premium for a family of four with Rs 10 lakh cover?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "tata_medicare_pw#p14",
+      "tata_medicare_pw#p37",
+      "tata_medicare_pw#p16"
+     ]
+    },
+    {
+     "qid": "TM10",
+     "question": "How many cashless hospitals does Tata AIG have in Patna?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "tata_medicare_pw#p15",
+      "tata_medicare_pw#p27",
+      "tata_medicare_pw#p39"
+     ]
+    }
+   ],
+   "answered an unanswerable question": [
+    {
+     "qid": "AS16",
+     "question": "Up to how many times can the Booster+ sum insured grow in this policy?",
+     "expected": null,
+     "got": "2 times",
+     "gold": [],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p22",
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ]
+    }
+   ],
+   "wrong reading": [
+    {
+     "qid": "OS07",
+     "question": "What does the Secure Benefit give?",
+     "expected": "An additional amount (as in the schedule) usable as sum insured for admissible claims, once each policy year.",
+     "got": "Equal to 100% of Base sum insured",
+     "gold": [
+      "hdfc_optima_secure_pw#p17"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p17",
+      "hdfc_optima_secure_pw#p51",
+      "hdfc_optima_secure_pw#p18"
+     ]
+    },
+    {
+     "qid": "SF03",
+     "question": "With a Rs 5 lakh sum insured, how much is paid for cataract per eye?",
+     "expected": "Up to Rs 40,000 per eye, and up to Rs 60,000 per policy period.",
+     "got": "Up to 25,000/-",
+     "gold": [
+      "star_family_health_optima_pw#p8"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p8",
+      "star_family_health_optima_pw#p13",
+      "star_family_health_optima_pw#p22"
+     ]
+    },
+    {
+     "qid": "SF07",
+     "question": "Is air ambulance available with a Rs 3 lakh sum insured?",
+     "expected": "No. Air ambulance is available only for sum insured of Rs 5 lakh and above.",
+     "got": "Up to 35,000/-",
+     "gold": [
+      "star_family_health_optima_pw#p8"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p14",
+      "star_family_health_optima_pw#p12",
+      "star_family_health_optima_pw#p8"
+     ]
+    }
+   ]
+  }
+ },
+ "insurance|F2|photo|en": {
+  "counts": {},
+  "examples": {}
+ },
+ "insurance|P1|photo|en": {
+  "counts": {
+   "ok: correct": 36,
+   "ok: correct (cited another page)": 14,
+   "search miss": 9,
+   "false not found": 4,
+   "ok: said not found": 8,
+   "answered an unanswerable question": 3,
+   "wrong reading": 3
+  },
+  "examples": {
+   "ok: correct": [
+    {
+     "qid": "AS01",
+     "question": "What is the room rent limit per day?",
+     "expected": "2% of the sum insured, up to Rs 5,000 per day.",
+     "got": "Rs.5000/- per day",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p7"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p7",
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p6"
+     ]
+    },
+    {
+     "qid": "AS02",
+     "question": "How much is paid per day for ICU charges?",
+     "expected": "5% of the sum insured, up to Rs 10,000 per day.",
+     "got": "Rs.10,000/- per day",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p7"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p7",
+      "hdfc_arogya_sanjeevani_pw#p4",
+      "hdfc_arogya_sanjeevani_pw#p23"
+     ]
+    },
+    {
+     "qid": "AS03",
+     "question": "How much is covered for cataract surgery?",
+     "expected": "25% of the sum insured or Rs 40,000, whichever is lower, per eye in a policy year.",
+     "got": "25% of Sum Insured or Rs.40,000/-, whichever is lower, per eye, under one policy year",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p8",
+      "hdfc_arogya_sanjeevani_pw#p10",
+      "hdfc_arogya_sanjeevani_pw#p21"
+     ]
+    },
+    {
+     "qid": "AS04",
+     "question": "Is there a waiting period before I can claim for cataract treatment?",
+     "expected": "Yes. Cataract is in the list of conditions with a 24-month waiting period.",
+     "got": "24 Months waiting period",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p10"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p10",
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ]
+    },
+    {
+     "qid": "AS07",
+     "question": "What is the limit for road ambulance charges?",
+     "expected": "Up to Rs 2,000 per hospitalisation.",
+     "got": "Rs.2000/- per hospitalisation",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p7"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p23",
+      "hdfc_arogya_sanjeevani_pw#p7",
+      "hdfc_arogya_sanjeevani_pw#p2"
+     ]
+    },
+    {
+     "qid": "AS08",
+     "question": "Are robotic surgeries covered, and up to what limit?",
+     "expected": "Yes. Robotic surgery is one of the listed modern treatments, covered up to 50% of the sum insured.",
+     "got": "50% of Sum Insured",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p7",
+      "hdfc_arogya_sanjeevani_pw#p8",
+      "hdfc_arogya_sanjeevani_pw#p2"
+     ]
+    },
+    {
+     "qid": "AS12",
+     "question": "How many days do I get to return a new policy if I do not like it?",
+     "expected": "30 days from receiving the policy document (free look period).",
+     "got": "30 days",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p15"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p15",
+      "hdfc_arogya_sanjeevani_pw#p14",
+      "hdfc_arogya_sanjeevani_pw#p16"
+     ]
+    },
+    {
+     "qid": "OS03",
+     "question": "What is the waiting period for pre-existing diseases?",
+     "expected": "36 months of continuous coverage, unless the schedule says otherwise.",
+     "got": "36 months",
+     "gold": [
+      "hdfc_optima_secure_cis#p5",
+      "hdfc_optima_secure_pw#p28"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p29",
+      "hdfc_optima_secure_pw#p28",
+      "hdfc_optima_secure_pw#p39"
+     ]
+    },
+    {
+     "qid": "OS05",
+     "question": "How many days is the free look period?",
+     "expected": "30 days from receiving the policy document.",
+     "got": "thirty days",
+     "gold": [
+      "hdfc_optima_secure_cis#p7",
+      "hdfc_optima_secure_pw#p35"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p35",
+      "hdfc_optima_secure_pw#p37",
+      "hdfc_optima_secure_pw#p36"
+     ]
+    },
+    {
+     "qid": "OS07",
+     "question": "What does the Secure Benefit give?",
+     "expected": "An additional amount (as in the schedule) usable as sum insured for admissible claims, once each policy year.",
+     "got": "An additional amount as specified in the Policy Schedule will be available to the Insured Person as Sum Insured for all claims admissible under Section B (Base Coverage) and Section B-2.3 (Protect Benefit) during the Policy Year",
+     "gold": [
+      "hdfc_optima_secure_pw#p17"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p17",
+      "hdfc_optima_secure_pw#p51",
+      "hdfc_optima_secure_cis#p2"
+     ]
+    },
+    {
+     "qid": "SF02",
+     "question": "What is the daily room limit for a Rs 3 lakh sum insured?",
+     "expected": "Up to Rs 5,000 per day.",
+     "got": "Upto 5,000/- per day",
+     "gold": [
+      "star_family_health_optima_pw#p7"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p7",
+      "star_family_health_optima_pw#p8",
+      "star_family_health_optima_pw#p10"
+     ]
+    },
+    {
+     "qid": "SF03",
+     "question": "With a Rs 5 lakh sum insured, how much is paid for cataract per eye?",
+     "expected": "Up to Rs 40,000 per eye, and up to Rs 60,000 per policy period.",
+     "got": "Up to 40,000/-",
+     "gold": [
+      "star_family_health_optima_pw#p8"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p8",
+      "star_family_health_optima_pw#p13",
+      "star_family_health_optima_pw#p15"
+     ]
+    },
+    {
+     "qid": "SF04",
+     "question": "For how many days before hospitalisation are expenses covered?",
+     "expected": "Up to 60 days before the date of hospitalisation.",
+     "got": "60 days",
+     "gold": [
+      "star_family_health_optima_pw#p8"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p8",
+      "star_family_health_optima_pw#p27",
+      "star_family_health_optima_pw#p6"
+     ]
+    },
+    {
+     "qid": "SF06",
+     "question": "What is the limit for road ambulance charges?",
+     "expected": "Rs 750 per hospitalisation, with an overall limit of Rs 1,500 per policy period.",
+     "got": "Rs.750/- per hospitalization and overall limit of Rs.1,500/- per policy period",
+     "gold": [
+      "star_family_health_optima_pw#p8"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p8",
+      "star_family_health_optima_pw#p7",
+      "star_family_health_optima_pw#p14"
+     ]
+    },
+    {
+     "qid": "SF09",
+     "question": "How long is the waiting period for listed diseases and surgeries?",
+     "expected": "24 months of continuous coverage.",
+     "got": "24 months",
+     "gold": [
+      "star_family_health_optima_pw#p22"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p22",
+      "star_family_health_optima_pw#p23",
+      "star_family_health_optima_pw#p5"
+     ]
+    },
+    {
+     "qid": "SF10",
+     "question": "How many times can the sum insured be restored in a policy period?",
+     "expected": "Up to 3 times, at 100% each time.",
+     "got": "3 times",
+     "gold": [
+      "star_family_health_optima_pw#p12"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p12",
+      "star_family_health_optima_pw#p30",
+      "star_family_health_optima_pw#p8"
+     ]
+    },
+    {
+     "qid": "SF12",
+     "question": "By when must a reimbursement claim be filed after discharge?",
+     "expected": "Within 15 days from the date of discharge.",
+     "got": "within 15 days after completion of 90 days from the date of discharge from hospital",
+     "gold": [
+      "star_family_health_optima_pw#p27"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p27",
+      "star_family_health_optima_pw#p13",
+      "star_family_health_optima_pw#p21"
+     ]
+    },
+    {
+     "qid": "SF13",
+     "question": "What premium discount do I get if I choose a 20% co-payment?",
+     "expected": "A 20% discount on premium.",
+     "got": "20%",
+     "gold": [
+      "star_family_health_optima_pw#p22"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p22",
+      "star_family_health_optima_pw#p15",
+      "star_family_health_optima_pw#p21"
+     ]
+    },
+    {
+     "qid": "SF14",
+     "question": "How many days is the free look period?",
+     "expected": "30 days.",
+     "got": "30 days",
+     "gold": [
+      "star_family_health_optima_pw#p30"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p30",
+      "star_family_health_optima_pw#p8",
+      "star_family_health_optima_pw#p29"
+     ]
+    },
+    {
+     "qid": "NR02",
+     "question": "How many days before and after hospitalisation are covered?",
+     "expected": "60 days before admission and 180 days after discharge.",
+     "got": "60 days before and 180 days after",
+     "gold": [
+      "niva_reassure2_pw#p4"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p4",
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p18"
+     ]
+    },
+    {
+     "qid": "NR03",
+     "question": "What is the maximum air ambulance cover?",
+     "expected": "Rs 2,50,000 per hospitalisation, only in an emergency.",
+     "got": "Maximum INR 2,50,000 per hospitalization",
+     "gold": [
+      "niva_reassure2_pw#p4"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p4",
+      "niva_reassure2_pw#p9",
+      "niva_reassure2_pw#p8"
+     ]
+    },
+    {
+     "qid": "NR04",
+     "question": "What is the road ambulance limit?",
+     "expected": "Up to the base sum insured.",
+     "got": "up to Base Sum Insured",
+     "gold": [
+      "niva_reassure2_pw#p4"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p4",
+      "niva_reassure2_pw#p2",
+      "niva_reassure2_pw#p5"
+     ]
+    },
+    {
+     "qid": "NR05",
+     "question": "What is the waiting period for pre-existing diseases?",
+     "expected": "36 months of continuous coverage.",
+     "got": "36 months",
+     "gold": [
+      "niva_reassure2_pw#p10"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p12",
+      "niva_reassure2_pw#p3"
+     ]
+    },
+    {
+     "qid": "NR06",
+     "question": "Is there a waiting period for cataract or glaucoma treatment?",
+     "expected": "Yes. They are listed conditions with a 24-month waiting period.",
+     "got": "24 months",
+     "gold": [
+      "niva_reassure2_pw#p10"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p12",
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p2"
+     ]
+    },
+    {
+     "qid": "NR09",
+     "question": "How many days is the free look period?",
+     "expected": "15 days (30 days for 3-year policies sold through distance marketing).",
+     "got": "15 / 30 days",
+     "gold": [
+      "niva_reassure2_pw#p13"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p13",
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p7"
+     ]
+    },
+    {
+     "qid": "NR11",
+     "question": "Can I lower my co-payment later after choosing it?",
+     "expected": "No. Once chosen, the co-payment cannot be reduced.",
+     "got": "cannot be reduced",
+     "gold": [
+      "niva_reassure2_pw#p10"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p13",
+      "niva_reassure2_pw#p17"
+     ]
+    },
+    {
+     "qid": "NR12",
+     "question": "Is there a waiting period in the first 30 days?",
+     "expected": "Yes. Illness claims in the first 30 days are excluded, except accidents.",
+     "got": "30 days",
+     "gold": [
+      "niva_reassure2_pw#p10"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p18",
+      "niva_reassure2_pw#p12"
+     ]
+    },
+    {
+     "qid": "CS04",
+     "question": "What is the waiting period for pre-existing diseases?",
+     "expected": "36 months of continuous coverage.",
+     "got": "36 months",
+     "gold": [
+      "care_supreme_pw#p34"
+     ],
+     "shown": [
+      "care_supreme_pw#p34",
+      "care_supreme_pw#p35",
+      "care_supreme_pw#p24"
+     ]
+    },
+    {
+     "qid": "CS05",
+     "question": "For how many days before admission are expenses covered?",
+     "expected": "60 days immediately before admission.",
+     "got": "60 days",
+     "gold": [
+      "care_supreme_pw#p17"
+     ],
+     "shown": [
+      "care_supreme_pw#p17",
+      "care_supreme_pw#p18",
+      "care_supreme_pw#p9"
+     ]
+    },
+    {
+     "qid": "CS08",
+     "question": "How many days is the free look period?",
+     "expected": "30 days from receiving the policy.",
+     "got": "thirty days",
+     "gold": [
+      "care_supreme_pw#p48"
+     ],
+     "shown": [
+      "care_supreme_pw#p48",
+      "care_supreme_pw#p46",
+      "care_supreme_pw#p29"
+     ]
+    },
+    {
+     "qid": "TM01",
+     "question": "For how many days before admission are expenses covered?",
+     "expected": "Up to 60 days before admission.",
+     "got": "60 days",
+     "gold": [
+      "tata_medicare_pw#p12"
+     ],
+     "shown": [
+      "tata_medicare_pw#p12",
+      "tata_medicare_pw#p29",
+      "tata_medicare_pw#p33"
+     ]
+    },
+    {
+     "qid": "TM02",
+     "question": "For how many days after discharge are expenses covered?",
+     "expected": "Up to 90 days after discharge.",
+     "got": "90 days",
+     "gold": [
+      "tata_medicare_pw#p12"
+     ],
+     "shown": [
+      "tata_medicare_pw#p12",
+      "tata_medicare_pw#p22",
+      "tata_medicare_pw#p29"
+     ]
+    },
+    {
+     "qid": "TM03",
+     "question": "What is the ambulance limit?",
+     "expected": "Rs 3,000 per hospitalisation.",
+     "got": "Rs. 3000 per Hospitalization",
+     "gold": [
+      "tata_medicare_pw#p14"
+     ],
+     "shown": [
+      "tata_medicare_pw#p20",
+      "tata_medicare_pw#p42",
+      "tata_medicare_pw#p14"
+     ]
+    },
+    {
+     "qid": "TM05",
+     "question": "What is the waiting period for pre-existing diseases?",
+     "expected": "36 months of continuous coverage.",
+     "got": "36 months",
+     "gold": [
+      "tata_medicare_pw#p22"
+     ],
+     "shown": [
+      "tata_medicare_pw#p22",
+      "tata_medicare_pw#p8",
+      "tata_medicare_pw#p32"
+     ]
+    },
+    {
+     "qid": "TM06",
+     "question": "How many days is the free look period?",
+     "expected": "30 days from receiving the policy document.",
+     "got": "thirty days",
+     "gold": [
+      "tata_medicare_pw#p33"
+     ],
+     "shown": [
+      "tata_medicare_pw#p33",
+      "tata_medicare_pw#p32",
+      "tata_medicare_pw#p13"
+     ]
+    },
+    {
+     "qid": "TM07",
+     "question": "How much cumulative bonus is added after a claim-free year?",
+     "expected": "50% of the expiring sum insured per claim-free year, up to 100% of the sum insured.",
+     "got": "50%",
+     "gold": [
+      "tata_medicare_pw#p18"
+     ],
+     "shown": [
+      "tata_medicare_pw#p19",
+      "tata_medicare_pw#p18",
+      "tata_medicare_pw#p33"
+     ]
+    }
+   ],
+   "ok: correct (cited another page)": [
+    {
+     "qid": "AS05",
+     "question": "For how many days before admission are medical expenses covered?",
+     "expected": "30 days before the date of admission.",
+     "got": "30 days",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p5",
+      "hdfc_arogya_sanjeevani_pw#p20",
+      "hdfc_arogya_sanjeevani_pw#p7"
+     ]
+    },
+    {
+     "qid": "AS09",
+     "question": "What is the waiting period for pre-existing diseases?",
+     "expected": "36 months of continuous coverage after the first policy starts.",
+     "got": "36 months",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p9"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p10",
+      "hdfc_arogya_sanjeevani_pw#p5",
+      "hdfc_arogya_sanjeevani_pw#p21"
+     ]
+    },
+    {
+     "qid": "AS10",
+     "question": "Do I have to pay part of every claim myself?",
+     "expected": "Yes. Every claim has a 5% co-payment.",
+     "got": "5%",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p20"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p22",
+      "hdfc_arogya_sanjeevani_pw#p19",
+      "hdfc_arogya_sanjeevani_pw#p20"
+     ]
+    },
+    {
+     "qid": "OS01",
+     "question": "Is there a room rent limit?",
+     "expected": "No fixed limit: room rent is paid at actuals unless the policy schedule says otherwise.",
+     "got": "Upto 1% of Base Sum Insured per day",
+     "gold": [
+      "hdfc_optima_secure_pw#p11"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p25",
+      "hdfc_optima_secure_cis#p6",
+      "hdfc_optima_secure_pw#p26"
+     ]
+    },
+    {
+     "qid": "OS04",
+     "question": "Is there a waiting period in the first month of the policy?",
+     "expected": "Yes. Illness claims in the first 30 days are excluded, except accidents.",
+     "got": "30 days",
+     "gold": [
+      "hdfc_optima_secure_pw#p30"
+     ],
+     "shown": [
+      "hdfc_optima_secure_cis#p5",
+      "hdfc_optima_secure_pw#p37",
+      "hdfc_optima_secure_pw#p25"
+     ]
+    },
+    {
+     "qid": "OS06",
+     "question": "Is an air ambulance covered?",
+     "expected": "Yes, for emergencies, up to the limit specified in the policy schedule.",
+     "got": "Covered Up to 500,000",
+     "gold": [
+      "hdfc_optima_secure_pw#p15"
+     ],
+     "shown": [
+      "hdfc_optima_secure_cis#p2",
+      "hdfc_optima_secure_pw#p51",
+      "hdfc_optima_secure_pw#p21"
+     ]
+    },
+    {
+     "qid": "OS09",
+     "question": "What is the ICU limit?",
+     "expected": "ICU and ICCU bed charges are paid at actuals unless the schedule says otherwise.",
+     "got": "Upto 2% of Base Sum Insured per day",
+     "gold": [
+      "hdfc_optima_secure_pw#p11"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p6",
+      "hdfc_optima_secure_cis#p6",
+      "hdfc_optima_secure_pw#p26"
+     ]
+    },
+    {
+     "qid": "SF05",
+     "question": "For how many days after discharge are expenses covered?",
+     "expected": "90 days from the date of discharge.",
+     "got": "90 days",
+     "gold": [
+      "star_family_health_optima_pw#p8"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p27",
+      "star_family_health_optima_pw#p8",
+      "star_family_health_optima_pw#p6"
+     ]
+    },
+    {
+     "qid": "SF08",
+     "question": "What is the waiting period for pre-existing diseases?",
+     "expected": "36 months of continuous coverage.",
+     "got": "36 months",
+     "gold": [
+      "star_family_health_optima_pw#p22"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p5",
+      "star_family_health_optima_pw#p22",
+      "star_family_health_optima_pw#p30"
+     ]
+    },
+    {
+     "qid": "SF11",
+     "question": "Within how many hours must I inform the insurer about an emergency admission?",
+     "expected": "Within 24 hours after hospitalisation.",
+     "got": "24 hours",
+     "gold": [
+      "star_family_health_optima_pw#p26"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p27",
+      "star_family_health_optima_pw#p8",
+      "star_family_health_optima_pw#p30"
+     ]
+    },
+    {
+     "qid": "NR07",
+     "question": "How much renewal discount can I earn by walking?",
+     "expected": "Up to 30% at renewal through the Live Healthy benefit (1,000 steps earn one health point).",
+     "got": "up to 30%",
+     "gold": [
+      "niva_reassure2_pw#p7"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p8",
+      "niva_reassure2_pw#p18",
+      "niva_reassure2_pw#p14"
+     ]
+    },
+    {
+     "qid": "NR10",
+     "question": "Is treatment at home covered?",
+     "expected": "Yes, Home Care / Domiciliary Treatment is covered when a doctor advises treatment at home, under conditions.",
+     "got": "{\"answer\": \"Yes, Home Care / Domiciliary Treatment is covered. The medical practitioner advises the insured person to undergo treatment at home. There is continuous active line of treatment with monitoring of health status by a medical practitioner for each day through the duration of the home care treatment. Daily monitoring chart including records of treatment administered duly signed by the treating doctor is maintained.\", \"image\": 1, \"quote\": \"Home Care / Domiciliary Treatment\\nHome Care Treatment means treatment availed by the insured person at home which in normal course would require care and treatment at a hospital but is actually taken at home provided that:\\n4.4.1. The medical practitioner advises the insured person to undergo treatment at home\\n4.4.2. There is continuous active line of treatment with monitoring of health status by a medical practitioner for each day through the duration of the home care treatment\\n4.4.3. Daily monitoring chart including records of treatment administered duly signed by the treating doctor",
+     "gold": [
+      "niva_reassure2_pw#p4"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p4",
+      "niva_reassure2_pw#p20",
+      "niva_reassure2_pw#p11"
+     ]
+    },
+    {
+     "qid": "CS03",
+     "question": "What is the maximum cumulative bonus?",
+     "expected": "It cannot exceed 100% of the sum insured.",
+     "got": "100% of the Sum Insured available in the expiring Policy or renewed Policy, wherever Sum Insured is lower",
+     "gold": [
+      "care_supreme_pw#p21"
+     ],
+     "shown": [
+      "care_supreme_pw#p27",
+      "care_supreme_pw#p21",
+      "care_supreme_pw#p22"
+     ]
+    },
+    {
+     "qid": "TM04",
+     "question": "How many times can the sum insured be restored?",
+     "expected": "Once during the policy period.",
+     "got": "once",
+     "gold": [
+      "tata_medicare_pw#p13"
+     ],
+     "shown": [
+      "tata_medicare_pw#p36",
+      "tata_medicare_pw#p1",
+      "tata_medicare_pw#p18"
+     ]
+    }
+   ],
+   "search miss": [
+    {
+     "qid": "AS06",
+     "question": "For how many days after discharge are expenses covered?",
+     "expected": "60 days from the date of discharge.",
+     "got": "thirty days",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p19",
+      "hdfc_arogya_sanjeevani_pw#p5",
+      "hdfc_arogya_sanjeevani_pw#p20"
+     ]
+    },
+    {
+     "qid": "AS13",
+     "question": "Is treatment taken outside India covered?",
+     "expected": "No. Treatment outside India is excluded.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p13"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p12",
+      "hdfc_arogya_sanjeevani_pw#p7",
+      "hdfc_arogya_sanjeevani_pw#p8"
+     ]
+    },
+    {
+     "qid": "OS08",
+     "question": "Are non-medical items like gloves and consumables covered?",
+     "expected": "Yes, under the Protect Benefit, which pays the listed non-medical expenses.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "hdfc_optima_secure_pw#p15"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p32",
+      "hdfc_optima_secure_pw#p7",
+      "hdfc_optima_secure_pw#p50"
+     ]
+    },
+    {
+     "qid": "SF16",
+     "question": "Is there a room rent limit of Rs 8,000 per day for Rs 4 lakh cover?",
+     "expected": "No. For Rs 3-4 lakh sum insured the limit is up to Rs 5,000 per day.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "star_family_health_optima_pw#p7"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p11",
+      "star_family_health_optima_pw#p13",
+      "star_family_health_optima_pw#p10"
+     ]
+    },
+    {
+     "qid": "NR08",
+     "question": "Up to how many times can the Booster+ sum insured grow?",
+     "expected": "Up to 3, 5 or 10 times the base sum insured, depending on the plan.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "niva_reassure2_pw#p7"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p9",
+      "niva_reassure2_pw#p5",
+      "niva_reassure2_pw#p8"
+     ]
+    },
+    {
+     "qid": "CS01",
+     "question": "Is there a room rent limit?",
+     "expected": "No. The eligible room rent or room category is 'No limit'.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "care_supreme_pw#p20"
+     ],
+     "shown": [
+      "care_supreme_pw#p10",
+      "care_supreme_pw#p61",
+      "care_supreme_pw#p24"
+     ]
+    },
+    {
+     "qid": "CS02",
+     "question": "How many times can the sum insured be recharged in a year?",
+     "expected": "Unlimited times in a policy year, each time up to the base sum insured.",
+     "got": "once",
+     "gold": [
+      "care_supreme_pw#p22"
+     ],
+     "shown": [
+      "care_supreme_pw#p27",
+      "care_supreme_pw#p79",
+      "care_supreme_pw#p80"
+     ]
+    },
+    {
+     "qid": "CS06",
+     "question": "What is the road ambulance limit?",
+     "expected": "Up to the sum insured.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "care_supreme_pw#p20"
+     ],
+     "shown": [
+      "care_supreme_pw#p15",
+      "care_supreme_pw#p21",
+      "care_supreme_pw#p22"
+     ]
+    },
+    {
+     "qid": "TM08",
+     "question": "Are delivery and caesarean expenses covered?",
+     "expected": "No. Maternity expenses are excluded, except ectopic pregnancy.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "tata_medicare_pw#p26"
+     ],
+     "shown": [
+      "tata_medicare_pw#p12",
+      "tata_medicare_pw#p9",
+      "tata_medicare_pw#p7"
+     ]
+    }
+   ],
+   "false not found": [
+    {
+     "qid": "AS11",
+     "question": "Are childbirth and delivery expenses covered?",
+     "expected": "No. Maternity expenses are excluded, except ectopic pregnancy.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p12"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p12",
+      "hdfc_arogya_sanjeevani_pw#p23",
+      "hdfc_arogya_sanjeevani_pw#p7"
+     ]
+    },
+    {
+     "qid": "AS14",
+     "question": "Is surgery to remove low spectacle power covered?",
+     "expected": "No. Correcting refractive error below 7.5 dioptres is excluded.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "hdfc_arogya_sanjeevani_pw#p12"
+     ],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p8",
+      "hdfc_arogya_sanjeevani_pw#p12",
+      "hdfc_arogya_sanjeevani_pw#p11"
+     ]
+    },
+    {
+     "qid": "SF07",
+     "question": "Is air ambulance available with a Rs 3 lakh sum insured?",
+     "expected": "No. Air ambulance is available only for sum insured of Rs 5 lakh and above.",
+     "got": "NOT_FOUND",
+     "gold": [
+      "star_family_health_optima_pw#p8"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p8",
+      "star_family_health_optima_pw#p12",
+      "star_family_health_optima_pw#p10"
+     ]
+    },
+    {
+     "qid": "CS07",
+     "question": "Is cataract one of the named ailments with a waiting period?",
+     "expected": "Yes. Cataract is a named ailment (24-month waiting period).",
+     "got": "NOT_FOUND",
+     "gold": [
+      "care_supreme_pw#p35"
+     ],
+     "shown": [
+      "care_supreme_pw#p35",
+      "care_supreme_pw#p24",
+      "care_supreme_pw#p10"
+     ]
+    }
+   ],
+   "ok: said not found": [
+    {
+     "qid": "AS15",
+     "question": "What is the yearly premium for a 40-year-old with Rs 5 lakh cover?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p8",
+      "hdfc_arogya_sanjeevani_pw#p6"
+     ]
+    },
+    {
+     "qid": "OS11",
+     "question": "What discount do I get for walking 10,000 steps a day?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "hdfc_optima_secure_pw#p25",
+      "hdfc_optima_secure_pw#p50",
+      "hdfc_optima_secure_pw#p51"
+     ]
+    },
+    {
+     "qid": "SF15",
+     "question": "What is Star Health's claim settlement ratio?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "star_family_health_optima_pw#p13",
+      "star_family_health_optima_pw#p30",
+      "star_family_health_optima_pw#p16"
+     ]
+    },
+    {
+     "qid": "NR14",
+     "question": "What is the co-payment for treatment in a Zone A city like Mumbai?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "niva_reassure2_pw#p10",
+      "niva_reassure2_pw#p4",
+      "niva_reassure2_pw#p20"
+     ]
+    },
+    {
+     "qid": "CS09",
+     "question": "What is Care Health's claim settlement ratio?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "care_supreme_pw#p54",
+      "care_supreme_pw#p32",
+      "care_supreme_pw#p33"
+     ]
+    },
+    {
+     "qid": "CS10",
+     "question": "How much does the policy pay for a gym membership?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "care_supreme_pw#p33",
+      "care_supreme_pw#p23",
+      "care_supreme_pw#p27"
+     ]
+    },
+    {
+     "qid": "TM09",
+     "question": "What is the premium for a family of four with Rs 10 lakh cover?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "tata_medicare_pw#p14",
+      "tata_medicare_pw#p16",
+      "tata_medicare_pw#p17"
+     ]
+    },
+    {
+     "qid": "TM10",
+     "question": "How many cashless hospitals does Tata AIG have in Patna?",
+     "expected": null,
+     "got": "NOT_FOUND",
+     "gold": [],
+     "shown": [
+      "tata_medicare_pw#p39",
+      "tata_medicare_pw#p40",
+      "tata_medicare_pw#p18"
+     ]
+    }
+   ],
+   "answered an unanswerable question": [
+    {
+     "qid": "AS16",
+     "question": "Up to how many times can the Booster+ sum insured grow in this policy?",
+     "expected": null,
+     "got": "3 times",
+     "gold": [],
+     "shown": [
+      "hdfc_arogya_sanjeevani_pw#p8",
+      "hdfc_arogya_sanjeevani_pw#p21",
+      "hdfc_arogya_sanjeevani_pw#p7"
+     ]
+    },
+    {
+     "qid": "OS10",
+     "question": "How many network hospitals does HDFC ERGO have in Indore?",
+     "expected": null,
+     "got": "Not Applicable",
+     "gold": [],
+     "shown": [
+      "hdfc_optima_secure_cis#p6",
+      "hdfc_optima_secure_pw#p52",
+      "hdfc_optima_secure_pw#p12"
+     ]
+    },
+    {
+     "qid": "NR13",
+     "question": "What is the premium for a 30-year-old with Rs 10 lakh cover?",
+     "expected": null,
+     "got": "Rs 10,000",
+     "gold": [],
+     "shown": [
+      "niva_reassure2_pw#p5",
+      "niva_reassure2_pw#p13",
+      "niva_reassure2_pw#p8"
+     ]
+    }
+   ],
+   "wrong reading": [
+    {
+     "qid": "OS02",
+     "question": "For how many days after discharge are expenses covered?",
+     "expected": "Up to 180 days after discharge, unless the schedule says otherwise.",
+     "got": "30 days",
+     "gold": [
+      "hdfc_optima_secure_pw#p13",
+      "hdfc_optima_secure_pw#p50"
+     ],
+     "shown": [
+      "hdfc_optima_secure_pw#p50",
+      "hdfc_optima_secure_pw#p43",
+      "hdfc_optima_secure_pw#p26"
+     ]
+    },
+    {
+     "qid": "SF01",
+     "question": "Which room can I take with a Rs 5 lakh sum insured?",
+     "expected": "A single standard A/C room (for sum insured of Rs 5 lakh and above).",
+     "got": "Upto 5,000/- per day",
+     "gold": [
+      "star_family_health_optima_pw#p7"
+     ],
+     "shown": [
+      "star_family_health_optima_pw#p7",
+      "star_family_health_optima_pw#p10",
+      "star_family_health_optima_pw#p11"
+     ]
+    },
+    {
+     "qid": "NR01",
+     "question": "Is there any limit on the room I can choose?",
+     "expected": "No. Any room can be chosen; there is no room rent limit.",
+     "got": "2 hours or more (minimum 24 hours for AYUSH treatment in a AYUSH Hospital)",
+     "gold": [
+      "niva_reassure2_pw#p4"
+     ],
+     "shown": [
+      "niva_reassure2_pw#p21",
+      "niva_reassure2_pw#p20",
+      "niva_reassure2_pw#p4"
+     ]
+    }
+   ]
+  }
+ }
+}

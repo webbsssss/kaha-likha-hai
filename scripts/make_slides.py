@@ -29,6 +29,8 @@ p, li { font-size: 40px; line-height: 1.35; }
 .tag { display: inline-block; background: #e8b500; color: #10231b; padding: 8px 22px; border-radius: 40px;
        font-size: 30px; font-weight: 700; margin-right: 14px; }
 .row { display: flex; gap: 60px; align-items: stretch; flex: 1; }
+.row > div { min-width: 0; }
+.mono { font-family: Consolas, monospace; font-size: 27px; margin: 14px 0 0; overflow-wrap: anywhere; word-break: break-all; }
 .card { background: #fff; border-radius: 22px; padding: 40px 44px; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
 .flow { display: flex; gap: 26px; align-items: stretch; margin-top: 30px; }
 .step { background: #fff; border-radius: 20px; padding: 30px; width: 380px; min-height: 300px;
@@ -157,7 +159,9 @@ def main() -> None:
         nf_img, False, "Abstention · phone photo")
     # Failures slide from the real misses of the main pipeline.
     fpath = ROOT / "results" / "failures.json"
-    fails = json.loads(fpath.read_text(encoding="utf-8")).get("insurance|F1|photo|en", {}) if fpath.exists() else {}
+    allf = json.loads(fpath.read_text(encoding="utf-8")) if fpath.exists() else {}
+    fails = next((allf[g] for g in ("insurance|F1|photo|en", "insurance|P1|photo|en")
+                  if allf.get(g, {}).get("counts")), {})
     counts = fails.get("counts", {})
     total = sum(counts.values()) or 1
     rows_html = "".join(f"<tr><td>{k}</td><td class='num'>{n}</td></tr>" for k, n in
@@ -165,7 +169,7 @@ def main() -> None:
     ex = []
     for cat in ("search miss", "wrong reading", "false not found", "answered an unanswerable question"):
         for e in fails.get("examples", {}).get(cat, [])[:1]:
-            ex.append(f"<li><b>{cat}:</b> “{e['question']}” expected <i>{e['expected'] or 'not found'}</i>, "
+            ex.append(f"<li><b>{cat}:</b> “{e['question']}” expected <i>{(e['expected'] or 'not found').rstrip('.')}</i>, "
                       f"got <i>{e['got']}</i></li>")
     slides["07_failures"] = page(f"""
 <h2>Where it still fails (phone photos, {total} questions)</h2>
@@ -174,6 +178,34 @@ def main() -> None:
   <div class='card' style='flex: 1.2'><ul style='font-size: 30px; line-height: 1.35'>{''.join(ex[:3])}</ul></div>
 </div>
 <p class='foot'>Most misses are search misses: if the right page is not among the 3 Patram sees, it cannot answer. Next: page-aware search.</p>""")
+    # Same phone photo, two readers: what classic OCR returns vs what Patram returns.
+    import re as _re
+
+    ocr_text = {r["page_id"]: r["text"] for r in map(json.loads, open(ROOT / "results" / "reads" / "rapidocr_photo.jsonl",
+                                                                     encoding="utf-8"))}["hdfc_arogya_sanjeevani_pw#p8"]
+    md_text = json.loads((ROOT / "results" / "kaggle" / "kahaan-read-markdown" / "reads" / "markdown" / "photo" /
+                          "hdfc_arogya_sanjeevani_pw" / "p008.json").read_text(encoding="utf-8"))["text"]
+
+    def clip(text: str) -> str:
+        i = text.lower().find("1.3")
+        seg = text[i: i + 260] if i >= 0 else text[:260]
+        return _re.sub(r"\s+", " ", seg).replace("<", "&lt;")
+
+    photo = Image.open(ROOT / "data" / "pages" / "photo" / "hdfc_arogya_sanjeevani_pw" / "p008.jpg").convert("RGB")
+    slides["02b_ocr_vs_patram"] = page(f"""
+<div class='row'>
+  <div style='flex: .8; display: flex; justify-content: center;'><img class='pageimg' style='height: 900px'
+       src='{img_data(photo)}'></div>
+  <div style='flex: 1.2; display: flex; flex-direction: column; gap: 26px;'>
+    <h2 style='margin-bottom: 0'>Same phone photo, two readers</h2>
+    <div class='card'><div class='tag' style='background:#f3c5bd'>Classic OCR (RapidOCR)</div>
+      <p class='mono'>{clip(ocr_text)}</p></div>
+    <div class='card'><div class='tag' style='background:#bfe3c8'>Patram 1.5</div>
+      <p class='mono'>{clip(md_text)}</p></div>
+    <p style='font-size: 34px'>On photos, OCR keeps <b class='bad'>{h['ocr_nums_photo_sample']}</b> of a page's numbers
+    and merges words; Patram keeps <b class='good'>{h['md_nums_photo']}</b>.</p>
+  </div>
+</div>""")
     for name, html in sorted(slides.items()):
         (out / f"{name}.html").write_text(html, encoding="utf-8")
     from render import render

@@ -77,18 +77,18 @@ index we tested, and on photos it beats OCR text alone.
 
 | | Clean PDF | Phone photo |
 |---|---|---|
-| Correct, Patram reads the page images | n/a | n/a |
-| Correct, Patram reads the text (text layer / RapidOCR) | n/a | n/a |
-| Correct "not written here" on unanswerable (image) | n/a | n/a |
+| Correct, Patram reads the page images | 80% | n/a |
+| Correct, Patram reads the text (text layer / RapidOCR) | 82% | n/a |
+| Correct "not written here" on unanswerable (image) | 91% | n/a |
 | Silent errors, image vs OCR text | – | n/a vs n/a |
 | Correct with Hindi questions (translated), image | – | n/a |
 
 Intervals: photo image n/a, photo OCR text n/a,
-clean image n/a, clean text layer n/a.
+clean image 80.3% [71.2, 89.4], clean text layer 81.8% [72.7, 90.9].
 
 **Public benchmark, MMLongBench-Doc** (6 administration/industry documents, 96 pages, 59 questions; search on the text layer):
-Patram on page images 39% correct vs Patram on the text layer n/a; correct "not found"
-60% vs n/a. Scored with our rule-based checker, not the official GPT-4o protocol.
+Patram on page images 39% correct vs Patram on the text layer 23%; correct "not found"
+60% vs 67%. Scored with our rule-based checker, not the official GPT-4o protocol.
 
 **Speed and cost (Kaggle 2× T4, fp16):** 19 s per page for a card (186 output tokens),
 44 s for full Markdown (668 tokens); $3.78 per 1,000 pages at a $0.70/h rate for

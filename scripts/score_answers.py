@@ -169,7 +169,45 @@ def main() -> None:
                          ("correct", "cited_ok", "false_abstain", "abstain_ok", "silent_error"))
         print(f"{key[0]:12} {key[1]:4} {key[2]:6} {key[3]:6} {row['n']:>3}  {cells} {row['seconds']:6.1f}")
     out = ROOT / "results" / "answers_scored.json"
-    out.write_text(json.dumps({"table": table, "detail": detail}, ensure_ascii=False, indent=1), encoding="utf-8")
+    # Paired differences on the same questions (a minus b), 95% bootstrap interval.
+    from kahaan.metrics import paired_diff_ci
+
+    per = defaultdict(dict)
+    for d in detail:
+        qid, pipe, cond, lang = d["job"].split("|")
+        per[f"{pipe}|{cond}|{lang}"][qid] = d
+    pairs = [("F1|photo|en", "F2|photo|en", "photo, same pages: image vs OCR text"),
+             ("P1|photo|en", "P2|photo|en", "photo, each with its own search: image vs OCR text"),
+             ("P1|clean|en", "P3|clean|en", "clean PDF: image vs PDF text layer"),
+             ("P1|clean|en", "P2|clean|en", "clean PDF: image vs OCR text"),
+             ("F1|photo|hi2en", "F1|photo|en", "photo: Hindi (translated) vs English question"),
+             ("P1|photo|hi2en", "P1|photo|en", "photo, card search: Hindi (translated) vs English"),
+             ("P1|mmlb|en", "P3|mmlb|en", "MMLongBench-Doc: image vs PDF text layer")]
+    allq = {**qs, **mq}
+    paired = {}
+    print("\nPaired differences, same questions (a - b), 95% bootstrap interval, in points:")
+    for a_key, b_key, name in pairs:
+        A, B = per.get(a_key, {}), per.get(b_key, {})
+        common = sorted(set(A) & set(B))
+        if not common:
+            continue
+        res = {}
+        for metric, sel in (("correct", lambda q: allq[q]["answerable"]), ("silent_error", lambda q: True)):
+            ids = [q for q in common if q in allq and sel(q)]
+            if metric == "correct":
+                va = [float(A[q]["correct"]) for q in ids]
+                vb = [float(B[q]["correct"]) for q in ids]
+            else:
+                va = [float((not A[q]["abstained"]) and not A[q]["correct"]) if allq[q]["answerable"]
+                      else float(not A[q]["abstained"]) for q in ids]
+                vb = [float((not B[q]["abstained"]) and not B[q]["correct"]) if allq[q]["answerable"]
+                      else float(not B[q]["abstained"]) for q in ids]
+            res[metric] = {"n": len(ids), "diff": paired_diff_ci(va, vb)}
+        paired[name] = res
+        print(f"  {name:55} correct {fmt(res['correct']['diff']):>22} (n={res['correct']['n']})   "
+              f"silent errors {fmt(res['silent_error']['diff']):>22}")
+    out.write_text(json.dumps({"table": table, "paired": paired, "detail": detail}, ensure_ascii=False, indent=1),
+                   encoding="utf-8")
     print(f"\nwrote {out.relative_to(ROOT)}")
 
 

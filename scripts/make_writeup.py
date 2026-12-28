@@ -16,7 +16,7 @@ CSS = """
 body { font-family: 'Segoe UI', 'Nirmala UI', sans-serif; font-size: 9.6pt; line-height: 1.32; color: #111; }
 h1 { font-size: 16pt; margin: 0 0 2px; } h2 { font-size: 11pt; margin: 9px 0 3px; color: #0b3d2e; }
 .sub { font-size: 9.6pt; color: #444; margin-bottom: 4px; }
-table { border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 3px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 3px 0; table-layout: fixed; }
 td, th { border-bottom: 1px solid #ccc; padding: 2.5px 4px; text-align: left; vertical-align: top; }
 th { background: #eef3ef; } td.n { text-align: right; white-space: nowrap; font-weight: 600; }
 ul { margin: 2px 0 2px 16px; padding: 0; } li { margin: 1px 0; } p { margin: 3px 0; }
@@ -31,7 +31,7 @@ def main() -> None:
     ci = h.get("ci", {})
     fail = json.loads((ROOT / "results" / "failures.json").read_text(encoding="utf-8")) \
         if (ROOT / "results" / "failures.json").exists() else {}
-    main_f = fail.get("insurance|F1|photo|en", {}).get("counts", {})
+    main_f = (fail.get("insurance|F1|photo|en") or fail.get("insurance|P1|photo|en") or {}).get("counts", {})
     fails_line = ", ".join(f"{n} {k}" for k, n in sorted(main_f.items(), key=lambda kv: -kv[1]) if not k.startswith("ok"))
     html = f"""<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>
 <h1>Kahaan Likha Hai? · कहाँ लिखा है? (Where is it written?)</h1>
@@ -66,7 +66,7 @@ accuracy, correct “not found”, silent errors (wrong and unflagged); 95% boot
 everything from committed results without a GPU.</p>
 
 <h2>4. Results</h2>
-<table>
+<table><colgroup><col style='width: 62%'><col style='width: 17%'><col style='width: 21%'></colgroup>
 <tr><th>Measure</th><th>Clean PDF</th><th>Phone photo</th></tr>
 <tr><td>Words lost by RapidOCR (WER vs text layer, 281 pages)</td><td class='n'>{h['ocr_wer_clean']}</td><td class='n'>{h['ocr_wer_photo']}</td></tr>
 <tr><td>Numbers on the page kept (62-page sample): RapidOCR → Patram Markdown</td><td class='n'>93% → {h['md_nums_clean']}</td>
@@ -75,7 +75,7 @@ everything from committed results without a GPU.</p>
     <td class='n'>{h['r3_ocr_photo']} → {h['r3_fused_photo_en']}</td></tr>
 <tr><td>Right page in top 3, Hindi question: as is (Param2) · translated</td><td class='n'>–</td>
     <td class='n'>{h['r3_fused_photo_hi']} · {h['r3_fused_photo_hi2en']}</td></tr>
-<tr><td>Correct answers, Patram reads page images (P1) vs Patram reads text (OCR / text layer), same retrieval</td>
+<tr><td>Correct answers: Patram reads page images vs Patram reads text (text layer on PDFs, OCR on photos)</td>
     <td class='n'>{h['img_clean_correct']} vs {h['txt_clean_correct']}</td><td class='n'>{h['img_photo_correct']} vs {h['ocr_photo_correct']}</td></tr>
 <tr><td>Correct answers with Hindi questions (translated), photos</td><td class='n'>–</td><td class='n'>{h['img_photo_hi_correct']}</td></tr>
 <tr><td>“Not written here” on the 11 unanswerable questions (image vs OCR text)</td><td class='n'>{h['img_clean_abstain']}</td>
@@ -83,15 +83,11 @@ everything from committed results without a GPU.</p>
 <tr><td>Silent errors (wrong and unflagged), image vs OCR text</td><td class='n'>–</td><td class='n'>{h['img_photo_silent']} vs {h['ocr_photo_silent']}</td></tr>
 <tr><td>MMLongBench-Doc: correct, page images vs text layer · correct “not found”</td>
     <td class='n' colspan='2'>{h['mmlb_img_correct']} vs {h['mmlb_txt_correct']} · {h['mmlb_img_abstain']} vs {h['mmlb_txt_abstain']}</td></tr>
-<tr><td>Speed, 2× T4 fp16 (free Kaggle): card · full Markdown, seconds per page</td><td class='n' colspan='2'>{h['card_s_per_page']} s · {h['md_s_per_page']} s
-    (cards use {h['card_tokens']} vs {h['md_tokens']} output tokens); {h['cost_per_1000']} per 1,000 pages at $0.70/h; a 50-page policy is indexed once in ~{h['minutes_50_pages']} min</td></tr>
 </table>
-<p class='small'>95% intervals: photo answers image {ci.get('img_photo_correct', 'n/a')}, OCR text {ci.get('ocr_photo_correct', 'n/a')};
+<p class='small'><b>Speed and cost</b> (2× T4 fp16, free Kaggle): {h['card_s_per_page']} s per page for a card, {h['md_s_per_page']} s for full Markdown ({h['card_tokens']} vs {h['md_tokens']} output tokens); {h['cost_per_1000']} per 1,000 pages at $0.70/h; a 50-page policy is indexed once in about {h['minutes_50_pages']} min, then each answer takes about {h['answer_s']} s. 95% intervals: photo answers image {ci.get('img_photo_correct', 'n/a')}, OCR text {ci.get('ocr_photo_correct', 'n/a')};
 clean image {ci.get('img_clean_correct', 'n/a')}, text layer {ci.get('txt_clean_correct', 'n/a')}. Small set (66 answerable): read
 differences with their intervals.</p>
-<p><b>Findings.</b> (1) Phone photos are the real gap: OCR loses words and numbers, Patram keeps them. (2) The card alone is a weak
-search index (it drops page wording); card + page text is the best index, and Param2 makes Hindi questions work without
-translation, with translation helping further. (3) Reading the page image matters most when the input is a photo.</p>
+<p><b>Findings.</b> (1) <b>Phone photos:</b> Patram reading the page image answers {h['img_photo_correct']} correctly vs {h['ocr_photo_correct']} when it reads OCR text ({h['photo_comparison']}; {h['photo_diff']}), with fewer silent errors ({h['img_photo_silent']} vs {h['ocr_photo_silent']}). OCR keeps {h['ocr_nums_photo_sample']} of a photographed page's numbers; Patram keeps {h['md_nums_photo']}. (2) <b>Clean digital PDFs:</b> the PDF's own text layer is as good as the image ({h['img_clean_correct']} vs {h['txt_clean_correct']}; {h['clean_diff']}), so the gain is specific to photos and scans. (3) <b>MMLongBench-Doc</b> (charts, figures, layout): image reading wins clearly, {h['mmlb_img_correct']} vs {h['mmlb_txt_correct']} ({h['mmlb_diff']}). (4) The card alone is a weak search index ({h['r3_card_clean']} R@3 on clean pages vs {h['r3_text_clean']} for the text layer); card + page text is the best index on photos ({h['r3_fused_photo_en']}). Translated Hindi questions are answered as well as English ({h['img_photo_hi_correct']}; {h['hindi_diff']}). (5) Trade-off: reading images answers more often, so it says &ldquo;not found&rdquo; on fewer unanswerable questions ({h['img_photo_abstain']} vs {h['ocr_photo_abstain']} on photos).</p>
 
 <h2>5. Failures (honest account)</h2>
 <ul>

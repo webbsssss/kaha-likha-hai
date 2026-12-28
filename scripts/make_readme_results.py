@@ -66,6 +66,21 @@ two T4s; a 50-page policy is indexed once in about {h['minutes_50_pages']} minut
 Examples with pages: `python scripts/failures.py`.
 <!-- /RESULTS -->"""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    glance = f"""<!-- GLANCE -->
+**At a glance** (281 pages of 7 real policies, 77 questions in Hindi and English, phone photos simulated):
+- On phone photos, classic OCR keeps {h['ocr_nums_photo_sample']} of a page's numbers; **Patram 1.5 keeps {h['md_nums_photo']}**.
+- Patram reading the photo answers **{h['img_photo_correct']}** correctly vs {h['ocr_photo_correct']} when it reads OCR text
+  ({h['photo_comparison']}: {h['photo_diff']}), with fewer silent errors ({h['img_photo_silent']} vs {h['ocr_photo_silent']}).
+- Hindi questions (translated) are answered as well as English ({h['img_photo_hi_correct']}); on the public MMLongBench-Doc
+  benchmark, image reading beats the text layer {h['mmlb_img_correct']} vs {h['mmlb_txt_correct']} ({h['mmlb_diff']}).
+- Free to run: {h['card_s_per_page']} s per page on Kaggle's 2× T4, {h['cost_per_1000']} per 1,000 pages at cloud rates.
+- Video: [docs/video.mp4](docs/video.mp4) · Write-up: [docs/writeup.pdf](docs/writeup.pdf) · Try your own policy:
+  [notebooks/try_your_policy.ipynb](notebooks/try_your_policy.ipynb)
+<!-- /GLANCE -->"""
+    if "<!-- GLANCE -->" in readme:
+        readme = re.sub(r"<!-- GLANCE -->.*?<!-- /GLANCE -->", glance, readme, flags=re.S)
+    else:
+        readme = readme.replace("## The problem", glance + "\n\n## The problem", 1)
     if "<!-- RESULTS -->" in readme:
         readme = re.sub(r"<!-- RESULTS -->.*?<!-- /RESULTS -->", block, readme, flags=re.S)
     else:

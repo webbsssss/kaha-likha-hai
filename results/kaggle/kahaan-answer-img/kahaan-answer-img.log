@@ -1,0 +1,51 @@
+[{"stream_name":"stdout","time":20.580615804,"data":"[boot     20s] cards: /kaggle/input/notebooks/weebss/kahaan-read-cards | pages: /kaggle/input/datasets/weebss/kahaan-inputs/pages\n"}
+,{"stream_name":"stdout","time":115.006496011,"data":"[boot    114s] patram/model-00001-of-00003.safetensors 5.35 GB ok\n"}
+,{"stream_name":"stdout","time":115.006687377,"data":"[boot    114s] patram/model-00002-of-00003.safetensors 5.36 GB ok\n"}
+,{"stream_name":"stdout","time":115.006704517,"data":"[boot    114s] patram/model-00003-of-00003.safetensors 4.81 GB ok\n"}
+,{"stream_name":"stdout","time":115.006708202,"data":"[boot    114s] param2/model.safetensors 3.21 GB ok\n"}
+,{"stream_name":"stdout","time":115.006712057,"data":"[boot    114s] indic_en/model.safetensors 0.91 GB ok\n"}
+,{"stream_name":"stdout","time":372.177512592,"data":"[boot    371s] pip exit 0 \n"}
+,{"stream_name":"stdout","time":373.979166307,"data":"[boot    373s] starting --data /tmp/root --out /kaggle/working --patram /tmp/models/patram --param2 /tmp/models/param2 --indic-en /tmp/models/indic_en --search-module /tmp/search.py --max-minutes 215.0 --pipelines P1 --conditions clean,photo --fill-cards clean,photo --reader /tmp/gpu_read.py --job-regex  --cards /kaggle/input/notebooks/weebss/kahaan-read-cards\n"}
+,{"stream_name":"stdout","time":422.250062846,"data":"[   48.2s] reader ('text_layer', 'clean'): 281 pages\n"}
+,{"stream_name":"stdout","time":422.250093493,"data":"[   48.2s] reader ('rapidocr', 'clean'): 281 pages\n"}
+,{"stream_name":"stdout","time":422.250098751,"data":"[   48.2s] reader ('patram_card', 'clean'): 281 pages\n"}
+,{"stream_name":"stdout","time":422.250103127,"data":"[   48.2s] reader ('rapidocr', 'photo'): 281 pages\n"}
+,{"stream_name":"stdout","time":422.250107822,"data":"[   48.2s] reader ('patram_card', 'photo'): 281 pages\n"}
+,{"stream_name":"stdout","time":422.250112563,"data":"[   48.2s] reader ('text_layer', 'mmlb'): 96 pages\n"}
+,{"stream_name":"stdout","time":456.936520794,"data":"[   82.9s] translated 77 questions; e.g. [('AS01', 'What is the daily limit on room rent?'), ('AS02', 'How much money will you get per day for the ICU?')]\n"}
+,{"stream_name":"stdout","time":520.547973475,"data":"[  146.5s] embedded 281 pages for text_layer|clean\n"}
+,{"stream_name":"stdout","time":577.576017959,"data":"[  203.5s] embedded 281 pages for rapidocr|clean\n"}
+,{"stream_name":"stdout","time":623.019254256,"data":"[  248.9s] embedded 281 pages for patram_card|clean\n"}
+,{"stream_name":"stdout","time":680.832576913,"data":"[  306.8s] embedded 281 pages for rapidocr|photo\n"}
+,{"stream_name":"stdout","time":731.727194128,"data":"[  357.6s] embedded 281 pages for patram_card|photo\n"}
+,{"stream_name":"stdout","time":751.812795248,"data":"[  377.7s] embedded 96 pages for text_layer|mmlb\n"}
+,{"stream_name":"stdout","time":757.566913215,"data":"[  383.5s] embedded 521 queries\n"}
+,{"stream_name":"stdout","time":759.251525238,"data":"[  385.2s] wrote 2369 rankings\n"}
+,{"stream_name":"stdout","time":759.252706012,"data":"[  385.2s] 231 answer jobs selected\n"}
+,{"stream_name":"stdout","time":759.330949685,"data":"[  385.3s] answers: 231 to do, 0 already done\n"}
+,{"stream_name":"stderr","time":759.374898208,"data":"Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.\n"}
+,{"stream_name":"stderr","time":822.834586431,"data":"\rLoading checkpoint shards:   0%|          | 0/3 [00:00\u003c?, ?it/s]\rLoading checkpoint shards:  33%|███▎      | 1/3 [00:21\u003c00:43, 21.56s/it]\rLoading checkpoint shards:  67%|██████▋   | 2/3 [00:42\u003c00:21, 21.43s/it]\rLoading checkpoint shards: 100%|██████████| 3/3 [01:02\u003c00:00, 20.44s/it]\rLoading checkpoint shards: 100%|██████████| 3/3 [01:02\u003c00:00, 20.72s/it]\n"}
+,{"stream_name":"stderr","time":823.984965074,"data":"The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stdout","time":846.776617893,"data":"[  472.7s] 1/231 AS01|P1|clean|en: 22.79s, 8606 in -\u003e '{\"answer\": \"Rs.5000/-\", \"image\": 1, \"quote\": \"Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subje'\n"}
+,{"stream_name":"stdout","time":866.786563947,"data":"[  492.7s] 2/231 AS01|P1|photo|en: 19.23s, 7445 in -\u003e '{\"answer\": \"Rs.5000/- per day\", \"image\": 1, \"quote\": \"Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insur'\n"}
+,{"stream_name":"stdout","time":886.165964628,"data":"[  512.1s] 3/231 AS01|P1|photo|hi2en: 18.94s, 7445 in -\u003e '{\"answer\": \"Rs.5000/- per day\", \"image\": 1, \"quote\": \"Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insur'\n"}
+,{"stream_name":"stdout","time":909.728466643,"data":"[  535.6s] 4/231 AS02|P1|clean|en: 22.81s, 8607 in -\u003e '{\"answer\": \"Rs.10,000/- per day\", \"image\": 2, \"quote\": \"ii. Intensive Care Unit (ICU) / Intensive Cardiac Care Unit (ICCU) expenses up to 5% of sum insured subj'\n"}
+,{"stream_name":"stdout","time":930.14134146,"data":"[  556.1s] 5/231 AS02|P1|photo|en: 19.88s, 7446 in -\u003e '{\"answer\": \"Rs.10,000/- per day\", \"image\": 1, \"quote\": \"Intensive Care Unit (ICU) / Intensive Cardiac Care Unit (ICCU) expenses up to 5% of sum insured subject '\n"}
+,{"stream_name":"stdout","time":1358.584996263,"data":"[  984.5s] 26/231 AS09|P1|photo|en: 18.68s, 7446 in -\u003e '{\"answer\": \"36 months\", \"image\": 3, \"quote\": \"Only PEDs declared in the Proposal Form and accepted for coverage by the company shall be covered after a waiting '\n"}
+,{"stream_name":"stdout","time":1851.918030148,"data":"[ 1477.8s] 51/231 OS01|P1|photo|hi2en: 20.5s, 7441 in -\u003e '{\"answer\": \"Upto 1% of Base Sum Insured per day\", \"image\": 1, \"quote\": \"Room Rent limits (basis plan and optional cover chosen) • At Actuals • Single Private Ro'\n"}
+,{"stream_name":"stdout","time":2382.128152154,"data":"[ 2008.0s] 76/231 OS10|P1|clean|en: 18.55s, 8608 in -\u003e '{\"answer\": \"NOT_FOUND\", \"image\": 1, \"quote\": null}'\n"}
+,{"stream_name":"stdout","time":2880.794302184,"data":"[ 2506.7s] 101/231 SF07|P1|photo|en: 15.51s, 7442 in -\u003e '{\"answer\": \"NOT_FOUND\", \"image\": 1, \"quote\": null}'\n"}
+,{"stream_name":"stdout","time":3389.484460603,"data":"[ 3015.4s] 126/231 SF15|P1|photo|hi2en: 15.78s, 7439 in -\u003e '{\"answer\": \"NOT_FOUND\", \"image\": 1, \"quote\": null}'\n"}
+,{"stream_name":"stdout","time":3910.111648951,"data":"[ 3536.0s] 151/231 NR08|P1|clean|en: 21.87s, 8608 in -\u003e '{\"answer\": \"2\", \"image\": 1, \"quote\": \"Booster+ Safeguard: Booster+ will not be impacted if the total claim in a policy year is up to INR 50,000\"}'\n"}
+,{"stream_name":"stdout","time":4442.35180853,"data":"[ 4068.3s] 176/231 CS02|P1|photo|en: 17.03s, 7439 in -\u003e '{\"answer\": \"once\", \"image\": 1, \"quote\": \"This Benefit shall be available only once during a Policy Year per Insured Person\"}'\n"}
+,{"stream_name":"stdout","time":4885.578577217,"data":"[ 4511.5s] 201/231 CS10|P1|photo|hi2en: 15.56s, 7436 in -\u003e '{\"answer\": \"NOT_FOUND\", \"image\": 1, \"quote\": null}'\n"}
+,{"stream_name":"stdout","time":5397.509415302,"data":"[ 5023.4s] 226/231 TM09|P1|clean|en: 22.14s, 8606 in -\u003e '{\"answer\": \"NOT_FOUND\", \"image\": 1, \"quote\": \"The premium payable under this Policy will be computed based on the residential location/address as provided by th'\n"}
+,{"stream_name":"stdout","time":5480.448295347,"data":"[ 5106.4s] done\n"}
+,{"stream_name":"stdout","time":5485.327130782,"data":"[boot   5484s] exit 0\n"}
+,{"stream_name":"stderr","time":5487.374687956,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5487.3747365,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5487.599097017,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5487.599135314,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5488.394429193,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5489.080632121,"data":"[NbConvertApp] Writing 369417 bytes to __results__.html\n"}
+]
