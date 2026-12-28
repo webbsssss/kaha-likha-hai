@@ -231,10 +231,16 @@ class Pipeline:
         shown = ans if found else "This is not written in the pages I found. Ask the insurer in writing."
         if lang == "hi" and self.to_hi:
             shown = self.to_hi.translate_keep_numbers(shown)
+        trust = {"verified": False}
+        if found and cited:
+            from kaha.trust import verify
+
+            trust = verify(ans, str(parsed.get("quote", "") or ""), f"{cited.text}\n{cited.card}",
+                           digital=bool(self.source_pdf and cited.text.strip()))
         return {"question": question, "question_en": q_en, "found": found, "answer": shown, "answer_en": ans,
                 "quote": parsed.get("quote", ""), "cited_page": cited.page_id if cited else None,
                 "cited_image": cited.image if cited else None, "searched_pages": [p.page_id for p in top],
-                "seconds": round(time.time() - t0, 1), "raw": reply}
+                "verified": trust["verified"], "seconds": round(time.time() - t0, 1), "raw": reply}
 
 
 def _parse(reply: str) -> dict:

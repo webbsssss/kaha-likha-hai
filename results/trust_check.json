@@ -1,0 +1,3305 @@
+{
+ "summary": {
+  "F1|photo|en": {
+   "answerable": 66,
+   "verified_share": [
+    0.8787878787878788,
+    0.7878787878787878,
+    0.9545454545454546
+   ],
+   "accuracy_verified": [
+    0.9137931034482759,
+    0.8448275862068966,
+    0.9827586206896551
+   ],
+   "flagged_wrong": 0,
+   "flagged_right": 1,
+   "silent_before": [
+    0.07792207792207792,
+    0.025974025974025976,
+    0.14285714285714285
+   ],
+   "silent_after": [
+    0.07792207792207792,
+    0.025974025974025976,
+    0.14285714285714285
+   ]
+  },
+  "F1|photo|hi2en": {
+   "answerable": 66,
+   "verified_share": [
+    0.803030303030303,
+    0.7121212121212122,
+    0.8939393939393939
+   ],
+   "accuracy_verified": [
+    0.9245283018867925,
+    0.8490566037735849,
+    0.9811320754716981
+   ],
+   "flagged_wrong": 0,
+   "flagged_right": 1,
+   "silent_before": [
+    0.06493506493506493,
+    0.012987012987012988,
+    0.11688311688311688
+   ],
+   "silent_after": [
+    0.06493506493506493,
+    0.012987012987012988,
+    0.11688311688311688
+   ]
+  },
+  "P1|clean|en": {
+   "answerable": 66,
+   "verified_share": [
+    0.8484848484848485,
+    0.7575757575757576,
+    0.9242424242424242
+   ],
+   "accuracy_verified": [
+    0.9285714285714286,
+    0.8571428571428571,
+    0.9821428571428571
+   ],
+   "flagged_wrong": 2,
+   "flagged_right": 1,
+   "silent_before": [
+    0.09090909090909091,
+    0.03896103896103896,
+    0.15584415584415584
+   ],
+   "silent_after": [
+    0.05194805194805195,
+    0.012987012987012988,
+    0.1038961038961039
+   ]
+  },
+  "P1|photo|en": {
+   "answerable": 66,
+   "verified_share": [
+    0.803030303030303,
+    0.7121212121212122,
+    0.8939393939393939
+   ],
+   "accuracy_verified": [
+    0.9056603773584906,
+    0.8113207547169812,
+    0.9811320754716981
+   ],
+   "flagged_wrong": 0,
+   "flagged_right": 2,
+   "silent_before": [
+    0.1038961038961039,
+    0.03896103896103896,
+    0.16883116883116883
+   ],
+   "silent_after": [
+    0.07792207792207792,
+    0.025974025974025976,
+    0.14285714285714285
+   ]
+  },
+  "P1|photo|hi2en": {
+   "answerable": 66,
+   "verified_share": [
+    0.803030303030303,
+    0.7121212121212122,
+    0.8939393939393939
+   ],
+   "accuracy_verified": [
+    0.9245283018867925,
+    0.8490566037735849,
+    0.9811320754716981
+   ],
+   "flagged_wrong": 0,
+   "flagged_right": 1,
+   "silent_before": [
+    0.06493506493506493,
+    0.012987012987012988,
+    0.12987012987012986
+   ],
+   "silent_after": [
+    0.06493506493506493,
+    0.012987012987012988,
+    0.12987012987012986
+   ]
+  }
+ },
+ "detail": [
+  {
+   "job": "AS01|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS02|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS03|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS04|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS05|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS06|F1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS07|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS08|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS09|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS10|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS11|F1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS12|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS13|F1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS14|F1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS15|F1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "AS16|F1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "OS01|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS02|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS03|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS04|F1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "OS05|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS06|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS07|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS08|F1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "OS09|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS10|F1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "OS11|F1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "SF01|F1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF02|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF03|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF04|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF05|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF06|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF07|F1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF08|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF09|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF10|F1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF11|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF12|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF13|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF14|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF15|F1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "SF16|F1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR01|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR02|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR03|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR04|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR05|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR06|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR07|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR08|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR09|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR10|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "check the page",
+   "verified": false,
+   "quote_on_page": false,
+   "numbers_on_page": false
+  },
+  {
+   "job": "NR11|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR12|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR13|F1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "NR14|F1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "CS01|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS02|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS03|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS04|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS05|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS06|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS07|F1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "CS08|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS09|F1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "CS10|F1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "TM01|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM02|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM03|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM04|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM05|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM06|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM07|F1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM08|F1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "TM09|F1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "TM10|F1|photo|en",
+   "answerable": false,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS01|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS02|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS03|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS04|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS05|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS06|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS07|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS08|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS09|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS10|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS11|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS12|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS13|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS14|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS15|F1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "AS16|F1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "OS01|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS02|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS03|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS04|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "OS05|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS06|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "OS07|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS08|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "OS09|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS10|F1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "OS11|F1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "SF01|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF02|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF03|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF04|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "SF05|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF06|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF07|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "SF08|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF09|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF10|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "SF11|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF12|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF13|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF14|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF15|F1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "SF16|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR01|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "NR02|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR03|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR04|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR05|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR06|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR07|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR08|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR09|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR10|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "check the page",
+   "verified": false,
+   "quote_on_page": false,
+   "numbers_on_page": false
+  },
+  {
+   "job": "NR11|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR12|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR13|F1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "NR14|F1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "CS01|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS02|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS03|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS04|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS05|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS06|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS07|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS08|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS09|F1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "CS10|F1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "TM01|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "TM02|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM03|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM04|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM05|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM06|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM07|F1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM08|F1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "TM09|F1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "TM10|F1|photo|hi2en",
+   "answerable": false,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS01|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS01|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS01|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS02|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS02|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS02|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS03|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS03|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS03|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS04|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS04|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS04|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS05|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS05|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS05|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS06|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS06|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS06|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS07|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS07|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS07|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS08|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS08|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS08|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS09|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS09|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS09|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS10|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS10|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS10|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS11|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS11|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS11|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS12|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "check the page",
+   "verified": false,
+   "quote_on_page": true,
+   "numbers_on_page": false
+  },
+  {
+   "job": "AS12|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "check the page",
+   "verified": false,
+   "quote_on_page": true,
+   "numbers_on_page": false
+  },
+  {
+   "job": "AS12|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "check the page",
+   "verified": false,
+   "quote_on_page": true,
+   "numbers_on_page": false
+  },
+  {
+   "job": "AS13|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS13|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS13|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS14|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS14|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS14|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "AS15|P1|clean|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "AS15|P1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "AS15|P1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "AS16|P1|clean|en",
+   "answerable": false,
+   "correct": false,
+   "status": "check the page",
+   "verified": false,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "AS16|P1|photo|en",
+   "answerable": false,
+   "correct": false,
+   "status": "check the page",
+   "verified": false,
+   "quote_on_page": false,
+   "numbers_on_page": false
+  },
+  {
+   "job": "AS16|P1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "OS01|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "check the page",
+   "verified": false,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS01|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS01|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS02|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS02|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS02|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS03|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS03|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS03|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS04|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS04|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS04|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS05|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS05|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS05|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS06|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS06|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS06|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS07|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "check the page",
+   "verified": false,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS07|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS07|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS08|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS08|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "OS08|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "OS09|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS09|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS09|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS10|P1|clean|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "OS10|P1|photo|en",
+   "answerable": false,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS10|P1|photo|hi2en",
+   "answerable": false,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "OS11|P1|clean|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "OS11|P1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "OS11|P1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "SF01|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF01|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF01|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF02|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF02|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF02|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF03|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF03|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF03|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF04|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "SF04|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF04|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF05|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF05|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF05|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF06|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF06|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF06|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF07|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF07|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "SF07|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "SF08|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF08|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF08|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF09|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF09|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF09|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF10|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF10|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF10|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF11|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF11|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF11|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF12|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF12|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF12|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF13|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF13|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF13|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF14|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF14|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF14|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "SF15|P1|clean|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "SF15|P1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "SF15|P1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "SF16|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "SF16|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "SF16|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "NR01|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR01|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR01|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "NR02|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR02|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR02|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR03|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR03|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR03|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR04|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR04|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR04|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR05|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR05|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR05|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR06|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR06|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR06|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR07|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR07|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR07|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR08|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR08|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "NR08|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR09|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR09|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR09|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR10|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR10|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "check the page",
+   "verified": false,
+   "quote_on_page": false,
+   "numbers_on_page": false
+  },
+  {
+   "job": "NR10|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR11|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR11|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR11|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": false,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR12|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR12|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR12|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "NR13|P1|clean|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "NR13|P1|photo|en",
+   "answerable": false,
+   "correct": false,
+   "status": "check the page",
+   "verified": false,
+   "quote_on_page": false,
+   "numbers_on_page": false
+  },
+  {
+   "job": "NR13|P1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "NR14|P1|clean|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "NR14|P1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "NR14|P1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "CS01|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "CS01|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "CS01|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "CS02|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS02|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS02|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS03|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS03|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS03|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS04|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS04|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS04|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS05|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS05|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS05|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "CS06|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS06|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "CS06|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS07|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS07|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "CS07|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS08|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS08|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS08|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "CS09|P1|clean|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "CS09|P1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "CS09|P1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "CS10|P1|clean|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "CS10|P1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "CS10|P1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "TM01|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM01|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM01|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "TM02|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM02|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM02|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM03|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM03|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM03|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "TM04|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM04|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM04|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM05|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM05|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM05|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM06|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM06|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM06|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM07|P1|clean|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM07|P1|photo|en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM07|P1|photo|hi2en",
+   "answerable": true,
+   "correct": true,
+   "status": "verified",
+   "verified": true,
+   "quote_on_page": true,
+   "numbers_on_page": true
+  },
+  {
+   "job": "TM08|P1|clean|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "TM08|P1|photo|en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "TM08|P1|photo|hi2en",
+   "answerable": true,
+   "correct": false,
+   "status": "not found"
+  },
+  {
+   "job": "TM09|P1|clean|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "TM09|P1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "TM09|P1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "TM10|P1|clean|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "TM10|P1|photo|en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  },
+  {
+   "job": "TM10|P1|photo|hi2en",
+   "answerable": false,
+   "correct": true,
+   "status": "not found"
+  }
+ ]
+}

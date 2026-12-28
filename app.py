@@ -165,8 +165,10 @@ def live_ask(question):
         return "Load a policy first.", None, ""
     r = PIPE.ask(question)
     if r["found"]:
+        badge = ("<span style='color:#1a7f37'>✓ quote and numbers found on the page</span>" if r.get("verified")
+                 else "<span style='color:#9a6700'>⚠ check the page: the quote or a number could not be matched</span>")
         html = (f"<div class='found answer'><b>{r['answer']}</b><br>Written on page "
-                f"{r['cited_page'].split('#p')[1]}: <i>\u201c{r['quote']}\u201d</i></div>")
+                f"{r['cited_page'].split('#p')[1]}: <i>\u201c{r['quote']}\u201d</i><br>{badge}</div>")
     else:
         html = f"<div class='notfound answer'><b>{r['answer']}</b></div>"
     image = r["cited_image"]
