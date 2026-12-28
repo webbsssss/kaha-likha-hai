@@ -1,0 +1,123 @@
+"""Build the 2-page write-up from the results: docs/writeup.html -> docs/writeup.pdf
+
+    python scripts/make_writeup.py
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+CSS = """
+@page { size: A4; margin: 11mm 12mm; }
+body { font-family: 'Segoe UI', 'Nirmala UI', sans-serif; font-size: 9.6pt; line-height: 1.32; color: #111; }
+h1 { font-size: 16pt; margin: 0 0 2px; } h2 { font-size: 11pt; margin: 9px 0 3px; color: #0b3d2e; }
+.sub { font-size: 9.6pt; color: #444; margin-bottom: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 3px 0; }
+td, th { border-bottom: 1px solid #ccc; padding: 2.5px 4px; text-align: left; vertical-align: top; }
+th { background: #eef3ef; } td.n { text-align: right; white-space: nowrap; font-weight: 600; }
+ul { margin: 2px 0 2px 16px; padding: 0; } li { margin: 1px 0; } p { margin: 3px 0; }
+.small { font-size: 8.2pt; color: #333; }
+"""
+
+
+def main() -> None:
+    from render import render
+
+    h = json.loads((ROOT / "results" / "headline.json").read_text(encoding="utf-8"))
+    ci = h.get("ci", {})
+    fail = json.loads((ROOT / "results" / "failures.json").read_text(encoding="utf-8")) \
+        if (ROOT / "results" / "failures.json").exists() else {}
+    main_f = fail.get("insurance|F1|photo|en", {}).get("counts", {})
+    fails_line = ", ".join(f"{n} {k}" for k, n in sorted(main_f.items(), key=lambda kv: -kv[1]) if not k.startswith("ok"))
+    html = f"""<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>
+<h1>Kahaan Likha Hai? · कहाँ लिखा है? (Where is it written?)</h1>
+<div class='sub'>Ask your health insurance policy a question in Hindi or English; get the answer with the page it is written on,
+or “not written here”. Track 2 (Read, then retrieve) · Vaibhav Gupta, Anumit Bajpai · github.com/webbsssss/kahaan-likha-hai</div>
+
+<h2>1. Problem and user</h2>
+<p>India rejected <b>29.5 lakh health insurance claims in FY25</b> (about 8,500 a day); waiting periods and exclusions are top
+reasons (IRDAI data, Moneycontrol). The clauses that decide a claim sit in 25–85 pages of English, often in tables, and about 1 in
+10 Indians speaks English. Many families hold only the printed policy kit, so the realistic input is a <b>phone photo</b>: it has no
+text layer, and classic OCR breaks on it. Users: policyholders and the relatives helping them, hospital TPA desks, CSC operators.</p>
+
+<h2>2. Approach (Patram does all the reading)</h2>
+<ul>
+<li><b>Read:</b> Patram 1.5 turns each page image into a <i>card</i> with an OCR 3.0 prompt (topics with clause numbers, every limit,
+amount and period copied with its label, and what was unclear). Same path for a digital PDF and a phone photo.</li>
+<li><b>Find:</b> fused search: BM25 over the card plus the page text (PDF text layer, or OCR of the photo), and BharatGen
+<b>Param2-Embedding-1.4B</b> by meaning; reciprocal rank fusion gives the top 3 pages. Hindi questions are also translated with
+IndicTrans2 for the keyword half.</li>
+<li><b>Answer:</b> Patram reads the 3 page images and returns JSON {{answer, image, exact quote}} or <b>NOT_FOUND</b> (abstention).
+The quote is boxed on the PDF page; the answer goes back to Hindi with every number restored exactly as printed.</li>
+</ul>
+
+<h2>3. Evaluation design</h2>
+<p><b>Our set:</b> 7 public policy documents from 5 insurers, <b>281 pages</b>, each also as a simulated phone photo (tilt, uneven light,
+blur, noise, WhatsApp JPEG; seeded). <b>77 questions in English and Hindi</b>, 11 not answerable from the document. Gold pages are
+defined by evidence patterns over the text layer (auditable); questions written from the policy text and
+checked by us. <b>Public benchmark:</b> MMLongBench-Doc, the 6 administration/industry documents (96 pages, 59 questions, 15 unanswerable).
+<b>Baselines:</b> PDF text layer; RapidOCR (PP-OCR) on the same images; Patram used as a text reader of that OCR/text.
+<b>Scoring:</b> rule-based answer keys (every expected number or polarity must appear; no LLM judge), page recall@3, citation
+accuracy, correct “not found”, silent errors (wrong and unflagged); 95% bootstrap intervals. <code>python evaluate.py</code> reprints
+everything from committed results without a GPU.</p>
+
+<h2>4. Results</h2>
+<table>
+<tr><th>Measure</th><th>Clean PDF</th><th>Phone photo</th></tr>
+<tr><td>Words lost by RapidOCR (WER vs text layer, 281 pages)</td><td class='n'>{h['ocr_wer_clean']}</td><td class='n'>{h['ocr_wer_photo']}</td></tr>
+<tr><td>Numbers on the page kept (62-page sample): RapidOCR → Patram Markdown</td><td class='n'>93% → {h['md_nums_clean']}</td>
+    <td class='n'>{h['ocr_nums_photo_sample']} → {h['md_nums_photo']}</td></tr>
+<tr><td>Right page in top 3, English (BM25 text layer / OCR → fused with Patram card)</td><td class='n'>{h['r3_text_clean']} → {h['r3_fused_clean_en']}</td>
+    <td class='n'>{h['r3_ocr_photo']} → {h['r3_fused_photo_en']}</td></tr>
+<tr><td>Right page in top 3, Hindi question: as is (Param2) · translated</td><td class='n'>–</td>
+    <td class='n'>{h['r3_fused_photo_hi']} · {h['r3_fused_photo_hi2en']}</td></tr>
+<tr><td>Correct answers, Patram reads page images (P1) vs Patram reads text (OCR / text layer), same retrieval</td>
+    <td class='n'>{h['img_clean_correct']} vs {h['txt_clean_correct']}</td><td class='n'>{h['img_photo_correct']} vs {h['ocr_photo_correct']}</td></tr>
+<tr><td>Correct answers with Hindi questions (translated), photos</td><td class='n'>–</td><td class='n'>{h['img_photo_hi_correct']}</td></tr>
+<tr><td>“Not written here” on the 11 unanswerable questions (image vs OCR text)</td><td class='n'>{h['img_clean_abstain']}</td>
+    <td class='n'>{h['img_photo_abstain']} vs {h['ocr_photo_abstain']}</td></tr>
+<tr><td>Silent errors (wrong and unflagged), image vs OCR text</td><td class='n'>–</td><td class='n'>{h['img_photo_silent']} vs {h['ocr_photo_silent']}</td></tr>
+<tr><td>MMLongBench-Doc: correct, page images vs text layer · correct “not found”</td>
+    <td class='n' colspan='2'>{h['mmlb_img_correct']} vs {h['mmlb_txt_correct']} · {h['mmlb_img_abstain']} vs {h['mmlb_txt_abstain']}</td></tr>
+<tr><td>Speed, 2× T4 fp16 (free Kaggle): card · full Markdown, seconds per page</td><td class='n' colspan='2'>{h['card_s_per_page']} s · {h['md_s_per_page']} s
+    (cards use {h['card_tokens']} vs {h['md_tokens']} output tokens); {h['cost_per_1000']} per 1,000 pages at $0.70/h; a 50-page policy is indexed once in ~{h['minutes_50_pages']} min</td></tr>
+</table>
+<p class='small'>95% intervals: photo answers image {ci.get('img_photo_correct', 'n/a')}, OCR text {ci.get('ocr_photo_correct', 'n/a')};
+clean image {ci.get('img_clean_correct', 'n/a')}, text layer {ci.get('txt_clean_correct', 'n/a')}. Small set (66 answerable): read
+differences with their intervals.</p>
+<p><b>Findings.</b> (1) Phone photos are the real gap: OCR loses words and numbers, Patram keeps them. (2) The card alone is a weak
+search index (it drops page wording); card + page text is the best index, and Param2 makes Hindi questions work without
+translation, with translation helping further. (3) Reading the page image matters most when the input is a photo.</p>
+
+<h2>5. Failures (honest account)</h2>
+<ul>
+<li>Main pipeline on photos: {fails_line or 'see results/failures.json'}. Search misses dominate: when the right page is not in the top 3,
+Patram cannot recover; multi-page answers (a clause plus a table elsewhere) are the hardest.</li>
+<li>MMLongBench-Doc: questions about page position (“on the last page”, “page two”) and near-miss dates (2020 vs 2012) get confident
+wrong answers, because search does not know page order and Patram matches the nearest event. Counting questions across many
+pictures also fail.</li>
+<li>Hindi as typed by users mixes scripts; pure-Devanagari queries give keyword search nothing to match, so they rely on Param2.</li>
+<li>The phone photos are simulated; real photos (folds, glare, fingers) are harder. Labels come from the text layer.</li>
+</ul>
+
+<h2>6. Impact and next steps</h2>
+<p>Free for families in their language; for insurers, TPAs and hospital desks it runs on their own servers on open weights (2× T4 or one
+24 GB GPU), so policyholder data stays in India. Next: a real-photo test set from volunteers; page-number-aware search and a
+check that every number in the question appears in the quote (catches the date errors above); answers in all 22 languages with
+IndicTrans2; a WhatsApp front end.</p>
+</body></html>"""
+    out = ROOT / "docs" / "writeup.html"
+    out.write_text(html, encoding="utf-8")
+    render("pdf", str(out), str(ROOT / "docs" / "writeup.pdf"))
+    from pypdf import PdfReader
+
+    n = len(PdfReader(str(ROOT / "docs" / "writeup.pdf")).pages)
+    print(f"wrote docs/writeup.pdf: {n} pages" + ("  ** OVER 2 PAGES **" if n > 2 else ""))
+
+
+if __name__ == "__main__":
+    main()
