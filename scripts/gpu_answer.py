@@ -120,7 +120,7 @@ def embed(texts, queries: dict[str, str], out: Path, model_dir: str):
     qvecs = enc([queries[q] for q in qids], query=True).astype(np.float16)
     np.savez(dst, page_ids=np.array(page_ids, dtype=object), page_vecs=np.array(page_vecs, dtype=object),
              query_ids=np.array(qids, dtype=object), query_vecs=qvecs)
-    del model
+    model = None  # noqa: F841  (free GPU memory before Patram loads)
     torch.cuda.empty_cache()
     log(f"embedded {len(qids)} queries")
     return page_ids, page_vecs, qids, qvecs
@@ -297,6 +297,7 @@ def main() -> int:
     ap.add_argument("--max-minutes", type=float, default=0)
     ap.add_argument("--skip", default="", help="comma list of stages to skip: translate,answers")
     ap.add_argument("--pipelines", default="", help="comma list of answer pipelines to run (P1,P2,P3); default all")
+    ap.add_argument("--conditions", default="", help="comma list of conditions to answer (clean,photo,mmlb)")
     a = ap.parse_args()
     data, out = Path(a.data), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -329,6 +330,9 @@ def main() -> int:
         if a.pipelines:
             keep = set(a.pipelines.split(","))
             jobs = [j for j in jobs if j[1] in keep]
+        if a.conditions:
+            keep_c = set(a.conditions.split(","))
+            jobs = [j for j in jobs if j[2] in keep_c]
         run_answers(jobs, ranks, texts, corpus, mmlb, data, out, a.patram, a.max_minutes)
     log("done")
     return 0

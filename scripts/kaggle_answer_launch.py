@@ -137,7 +137,7 @@ for name, src in FILES.items():
 args = [sys.executable, "/tmp/gpu_answer.py", "--data", str(root), "--out", "/kaggle/working",
         "--patram", str(dirs["patram"]), "--param2", str(dirs["param2"]), "--indic-en", str(dirs["indic_en"]),
         "--search-module", "/tmp/search.py", "--max-minutes", str(JOB["max_minutes"]),
-        "--pipelines", JOB["pipelines"]]
+        "--pipelines", JOB["pipelines"], "--conditions", JOB.get("conditions", "")]
 if cards_root:
     args += ["--cards", str(cards_root)]
 log("starting", " ".join(args[2:]))
@@ -149,6 +149,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
     ap.add_argument("--pipelines", default="P1")
+    ap.add_argument("--conditions", default="")
     ap.add_argument("--hours", type=float, default=3.0)
     ap.add_argument("--max-minutes", type=float, default=160)
     ap.add_argument("--skip-data", action="store_true")
@@ -164,6 +165,7 @@ def main() -> None:
     code = {"gpu_answer.py": (ROOT / "scripts" / "gpu_answer.py").read_text(encoding="utf-8"),
             "search.py": (ROOT / "kahaan" / "search.py").read_text(encoding="utf-8")}
     job = {"files": files, "pip": PIP, "max_minutes": a.max_minutes, "pipelines": a.pipelines,
+           "conditions": a.conditions,
            "code": {k: base64.b64encode(v.encode()).decode() for k, v in code.items()}}
     folder = BUILD / "kernels" / a.name
     shutil.rmtree(folder, ignore_errors=True)
