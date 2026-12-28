@@ -66,6 +66,21 @@ def main() -> None:
             out[key] = {"pages": len(ids), "wer": mean_ci(w) if w else None, "number_recall": mean_ci(nr)}
             print(f"{reader:12} {cond:6} {len(ids):5}  {fmt(mean_ci(w)) if w else '-':>20}  "
                   f"{fmt(mean_ci(nr)):>20}   [{subset_name}]")
+    # Real phone photos of printed pages: same pages, real photo vs our simulated photo vs clean render.
+    real_ids = set(load_texts("rapidocr", "real"))
+    if real_ids:
+        for reader in ("rapidocr", "patram_card"):
+            for cond in ("real", "photo", "clean"):
+                texts = readers.get((reader, cond)) or load_texts(reader, cond)
+                ids = sorted(i for i in real_ids if texts.get(i, "").strip())
+                if not ids:
+                    continue
+                w = [wer(words(ref[i]), words(texts[i])) for i in ids] if reader != "patram_card" else []
+                nr = [x for x in (number_recall(numbers(ref[i]), numbers(texts[i])) for i in ids) if x is not None]
+                out[f"real|{reader}|{cond}"] = {"pages": len(ids), "wer": mean_ci(w) if w else None,
+                                                "number_recall": mean_ci(nr)}
+                print(f"{reader:12} {cond:6} {len(ids):5}  {fmt(mean_ci(w)) if w else '-':>20}  "
+                      f"{fmt(mean_ci(nr)):>20}   [pages with a real photo]")
     dst = ROOT / "results" / "reading_quality.json"
     dst.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"\nwrote {dst.relative_to(ROOT)}")

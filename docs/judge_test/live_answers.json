@@ -1,0 +1,24 @@
+{
+  "what": "Live run of notebooks/try_your_policy.ipynb by Anumit Bajpai on a fresh Kaggle account (GPU T4 x2), 28 Dec 2026. Transcribed from the screenshots in this folder.",
+  "document": "HDFC ERGO Arogya Sanjeevani policy wording (public PDF, 29 pages; sha256 317a5d6e...4b8b0d25)",
+  "first_run": "stopped at the first answer: ModuleNotFoundError rapidfuzz (kaggle_first_run_error.txt); fixed in the notebook",
+  "answers": [
+    {"question": "मोतियाबिंद (cataract) के ऑपरेशन के लिए कितना कवर मिलता है?",
+     "answer": "बीमित राशि का 25% या Rs.40,000/-, जो भी कम हो, प्रति आंख, एक पॉलिसी वर्ष के तहत",
+     "page": 8,
+     "quote": "The Company shall indemnify medical expenses incurred for treatment of Cataract, subject to a limit of 25% of Sum Insured or Rs.40,000/-, whichever is lower, per eye in one policy year.",
+     "badge": "verified", "seconds": 27.4, "screenshot": "1_hindi_cataract.jpg"},
+    {"question": "What is the waiting period for pre-existing diseases?",
+     "answer": "36 months", "page": 10,
+     "quote": "Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36months of continuous coverage after the date of inception of the first policy with us.",
+     "badge": "check the page", "seconds": 23.8, "screenshot": "2_ped_waiting_period.jpg",
+     "note": "The answer is right but the quoted clause is on page 9, not the cited page 10: the trust check flagged it."},
+    {"question": "What is the yearly premium for a 40-year-old with Rs 5 lakh cover?",
+     "answer": "This is not written in the pages I found. Ask the insurer in writing.",
+     "searched_pages": [21, 7, 15], "seconds": 18.3, "screenshot": "3_premium_and_ambulance.jpg"},
+    {"question": "What is the maximum road ambulance reimbursement per hospitalisation?",
+     "asked_by": "Anumit (his own question)", "answer": "Rs.2000/-", "page": 7,
+     "quote": "Expenses incurred on road Ambulance subject to a maximum of Rs.2000/- per hospitalisation.",
+     "badge": "verified", "screenshot": "3_premium_and_ambulance.jpg"}
+  ]
+}

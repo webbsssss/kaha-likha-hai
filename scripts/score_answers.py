@@ -135,6 +135,13 @@ def main() -> None:
         for line in open(f, encoding="utf-8"):
             r = json.loads(line)
             recs.setdefault(r["job"], r)
+    # Real phone photos cover only some pages: score a question there only if all its evidence pages were photographed.
+    real_f = ROOT / "data" / "real_photos" / "pages.jsonl"
+    real_pages = {json.loads(line)["page_id"] for line in open(real_f, encoding="utf-8")} if real_f.exists() else set()
+    for job in [j for j in recs if j.split("|")[2] == "real"]:
+        q = qs.get(job.split("|")[0])
+        if q is None or (q["answerable"] and not set(q["gold_pages"]) <= real_pages):
+            del recs[job]
     groups = defaultdict(lambda: defaultdict(list))
     detail = []
     for job, r in recs.items():
@@ -191,7 +198,10 @@ def main() -> None:
              ("P1|clean|en", "P2|clean|en", "clean PDF: image vs OCR text"),
              ("F1|photo|hi2en", "F1|photo|en", "photo: Hindi (translated) vs English question"),
              ("P1|photo|hi2en", "P1|photo|en", "photo, card search: Hindi (translated) vs English"),
-             ("P1|mmlb|en", "P3|mmlb|en", "MMLongBench-Doc: image vs PDF text layer")]
+             ("P1|mmlb|en", "P3|mmlb|en", "MMLongBench-Doc: image vs PDF text layer"),
+             ("F1|real|en", "F2|real|en", "real photos, same pages: image vs OCR text"),
+             ("F1|real|hi2en", "F1|real|en", "real photos: Hindi (translated) vs English question"),
+             ("F1|real|en", "F1|photo|en", "same questions: real photo vs simulated photo")]
     allq = {**qs, **mq}
     paired = {}
     print("\nPaired differences, same questions (a - b), 95% bootstrap interval, in points:")

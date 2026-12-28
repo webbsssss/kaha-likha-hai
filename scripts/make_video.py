@@ -38,9 +38,10 @@ def scenes(h: dict) -> list[tuple[str, list[tuple[str, str]]]]:
                                    f"{h['ocr_nums_photo_sample']} of the numbers. Patram 1.5 reads the same photo cleanly, "
                                    f"keeping {h['md_nums_photo']}.")]),
         ("03_demo_cataract", [(H, "मोतियाबिंद के ऑपरेशन के लिए कितना कवर मिलता है?"),
-                              (N, "Patram 1.5 read every page as an image. The Hindi question found the right page, and "
-                                  "Patram answered from it: twenty five percent of the sum insured, or forty thousand "
-                                  "rupees, per eye. Page eight, with the exact words boxed.")]),
+                              (N, "This is a live run on a fresh Kaggle account. Patram read every page as an image, "
+                                  "the Hindi question found page eight, and the answer comes back in Hindi: twenty five "
+                                  "percent of the sum insured, or forty thousand rupees, per eye, with the quote checked "
+                                  "on the page.")]),
         ("04_demo_notfound", [(N, "And when the policy does not say something, like the premium for a forty year old, it "
                                   "says so, instead of guessing. That is Patram's abstention, and we measure it.")]),
         ("clip:app_demo", [(N, "Here is the app. The Hindi question shows the answer with the clause boxed on the page. "
@@ -110,6 +111,10 @@ def main() -> None:
         else:
             for i, (voice, text) in enumerate(lines):
                 p = V / "voice" / f"{slide}_{i}.mp3"
+                own_line = V / "voice" / f"{slide}_{i}_own.mp3"   # a person's recording of this one line
+                if own_line.exists():
+                    parts.append(own_line)
+                    continue
                 tts(voice, text, p)
                 parts.append(p)
         lst = V / "voice" / f"{slide}.txt"

@@ -110,6 +110,35 @@ def main() -> None:
     h["ci"] = {"img_photo_correct": ci(a(photo_img, "correct")), "ocr_photo_correct": ci(a(photo_ocr, "correct")),
                "img_clean_correct": ci(a("insurance|P1|clean|en", "correct")),
                "txt_clean_correct": ci(a("insurance|P3|clean|en", "correct"))}
+    # Real phone photos (a teammate photographed printed pages of one policy), when that run exists.
+    if "insurance|F1|real|en" in t:
+        real_f = ROOT / "data" / "real_photos" / "pages.jsonl"
+        h["real_pages"] = sum(1 for _ in open(real_f, encoding="utf-8")) if real_f.exists() else 0
+        h["real_n"] = t["insurance|F1|real|en"]["n"]
+        h["real_answerable"] = sum(1 for d in answers.get("detail", [])
+                                   if d["job"].endswith("|F1|real|en") and d["answerable"])
+        h["img_real_correct"] = pct(a("insurance|F1|real|en", "correct"))
+        h["ocr_real_correct"] = pct(a("insurance|F2|real|en", "correct"))
+        h["img_real_hi_correct"] = pct(a("insurance|F1|real|hi2en", "correct"))
+        h["img_real_silent"] = pct(a("insurance|F1|real|en", "silent_error"))
+        h["ocr_real_silent"] = pct(a("insurance|F2|real|en", "silent_error"))
+        h["real_diff"] = pts(pair("real photos, same pages: image vs OCR text"))
+        h["real_vs_sim"] = pts(pair("same questions: real photo vs simulated photo"))
+        sim_ids = {d["job"].split("|")[0] for d in answers.get("detail", []) if d["job"].endswith("|F1|real|en")
+                   and d["answerable"]}
+        sim = [float(d["correct"]) for d in answers.get("detail", []) if d["job"].endswith("|F1|photo|en")
+               and d["job"].split("|")[0] in sim_ids]
+        h["img_sim_same_q"] = f"{100 * sum(sim) / len(sim):.0f}%" if sim else "n/a"
+        tr = trust.get("F1|real|en", {})
+        h["trust_real_verified"] = pct(tr.get("verified_share"))
+        rq = load("reading_quality.json")
+        h["real_ocr_wer"] = pct(rq.get("real|rapidocr|real", {}).get("wer"))
+        h["sim_ocr_wer_same"] = pct(rq.get("real|rapidocr|photo", {}).get("wer"))
+        h["real_ocr_nums"] = pct(rq.get("real|rapidocr|real", {}).get("number_recall"))
+        h["sim_ocr_nums_same"] = pct(rq.get("real|rapidocr|photo", {}).get("number_recall"))
+        h["real_card_nums"] = pct(rq.get("real|patram_card|real", {}).get("number_recall"))
+        h["ci"]["img_real_correct"] = ci(a("insurance|F1|real|en", "correct"))
+        h["ci"]["ocr_real_correct"] = ci(a("insurance|F2|real|en", "correct"))
     (R / "headline.json").write_text(json.dumps(h, indent=1, ensure_ascii=False), encoding="utf-8")
     for k, v in h.items():
         if k != "ci":

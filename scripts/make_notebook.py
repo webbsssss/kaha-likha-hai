@@ -83,7 +83,14 @@ def ask(q):
     if r["found"]:
         print("   page", r["cited_page"].split("#p")[1], "|", r["quote"])
         print("   ✓ quote and numbers found on the page" if r.get("verified") else "   ⚠ check the page")
-        display(r["cited_image"].resize((r["cited_image"].width // 2, r["cited_image"].height // 2)))
+        img = r["cited_image"]
+        if r.get("verified") and getattr(pipe, "source_pdf", None):
+            try:   # box the quoted words on the PDF page
+                from kaha.highlight import highlight
+                img, _ = highlight(pipe.source_pdf, int(r["cited_page"].split("#p")[1]), r["quote"])
+            except Exception as e:
+                print("   (could not box the quote:", e, ")")
+        display(img.resize((img.width // 2, img.height // 2)))
     else:
         print("   searched pages", [p.split("#p")[1] for p in r["searched_pages"]])
     print(f"   ({r['seconds']} s)")

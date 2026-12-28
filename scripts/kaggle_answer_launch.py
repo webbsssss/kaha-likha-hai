@@ -121,6 +121,14 @@ for name, src in models.items():
 def fetch(f):
     import requests
     dst = Path("/tmp/models") / f["path"]
+    want = Path(f["path"])
+    for cand in sorted(inp.rglob(want.name)):       # stored by scripts/kaggle_weights.py: nothing to expire
+        if cand.is_file() and cand.parent.name == want.parent.name and cand.stat().st_size == f["size"]:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            if dst.exists() or dst.is_symlink():
+                dst.unlink()
+            os.symlink(cand, dst)
+            return f"{f['path']} from Kaggle input {cand.parent.parent}"
     h, n = hashlib.sha256(), 0
     with requests.get(f["url"], stream=True, timeout=120) as resp:
         if resp.status_code != 200:
@@ -170,6 +178,8 @@ def main() -> None:
     ap.add_argument("--max-minutes", type=float, default=160)
     ap.add_argument("--skip-data", action="store_true")
     ap.add_argument("--cards-kernel", default="kaha-read-cards")
+    ap.add_argument("--weights-kernels", default="",
+                    help="comma list of notebooks made by scripts/kaggle_weights.py (weights without expiring links)")
     a = ap.parse_args()
     user = username()
     if not a.skip_data:
@@ -193,7 +203,8 @@ def main() -> None:
     meta = {"id": f"{user}/{a.name}", "title": a.name, "code_file": "run.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
             "dataset_sources": [f"{user}/{a.inputs_dataset}", f"{user}/{EXTRA}"], "competition_sources": [],
-            "kernel_sources": [f"{user}/{a.cards_kernel}"] if a.cards_kernel else []}
+            "kernel_sources": ([f"{user}/{a.cards_kernel}"] if a.cards_kernel else [])
+            + [f"{user}/{k}" for k in a.weights_kernels.split(",") if k]}
     (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(kaggle("kernels", "push", "-p", str(folder), "--accelerator", "NvidiaTeslaT4", "-t",
                  str(int(a.hours * 3600))).strip())

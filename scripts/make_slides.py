@@ -147,6 +147,11 @@ def main() -> None:
     # The Hindi answer shown must be the system's own output (IndicTrans2 in the live pipeline test), not ours.
     pt = ROOT / "results" / "kaggle" / "kaha-pipeline-test" / "pipeline_test.json"
     hindi_answer, note_src = None, "Recorded Patram 1.5 answer"
+    live = ROOT / "docs" / "judge_test" / "live_answers.json"
+    if live.exists():   # the teammate's live run on a fresh Kaggle account (system output, transcribed)
+        first = json.loads(live.read_text(encoding="utf-8"))["answers"][0]
+        hindi_answer = first["answer"]
+        note_src = "Live run on a fresh Kaggle account (2x T4): Patram 1.5 + IndicTrans2, quote checked ✓"
     if pt.exists():
         res = json.loads(pt.read_text(encoding="utf-8"))
         hi = next((r for r in res.get("pdf_answers", []) if "मोतियाबिंद" in r.get("question", "")), None)

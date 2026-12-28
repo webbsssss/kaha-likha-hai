@@ -45,6 +45,9 @@ def load_texts(reader: str, condition: str) -> dict[str, str]:
             return {}
         return {p["page_id"]: p["text_layer"] for p in pages()}
     if reader == "rapidocr":
+        if condition == "real":      # real phone photos (scripts/real_photos_prepare.py)
+            f = ROOT / "data" / "real_photos" / "pages.jsonl"
+            return {r["page_id"]: r["ocr"] for r in map(json.loads, open(f, encoding="utf-8"))} if f.exists() else {}
         f = ROOT / "results" / "reads" / f"rapidocr_{condition}.jsonl"
         return {r["page_id"]: r["text"] for r in map(json.loads, open(f, encoding="utf-8"))} if f.exists() else {}
     if reader == "patram_card":

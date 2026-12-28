@@ -33,17 +33,23 @@ def main() -> None:
             recs.setdefault(r["job"], r)
     layer = load_texts("text_layer", "clean")
     ocr, card = load_texts("rapidocr", "photo"), load_texts("patram_card", "photo")
+    r_ocr, r_card = load_texts("rapidocr", "real"), load_texts("patram_card", "real")
     groups, detail = defaultdict(list), []
     for d in scored["detail"]:
         qid, pipe, cond, lang = d["job"].split("|")
-        if qid not in qs or pipe not in ("P1", "F1") or cond not in ("clean", "photo"):
+        if qid not in qs or pipe not in ("P1", "F1") or cond not in ("clean", "photo", "real"):
             continue
         q, p = qs[qid], parse_reply(recs[d["job"]]["reply"])
         if d["abstained"]:
             status, c = "not found", {}
         else:
             pid = d["cited"] or ""
-            page = layer.get(pid, "") if cond == "clean" else ocr.get(pid, "") + "\n" + card.get(pid, "")
+            if cond == "clean":
+                page = layer.get(pid, "")
+            elif cond == "real":
+                page = r_ocr.get(pid, "") + "\n" + r_card.get(pid, "")
+            else:
+                page = ocr.get(pid, "") + "\n" + card.get(pid, "")
             c = verify(str(p.get("answer", "")), str(p.get("quote", "") or ""), page, digital=(cond == "clean"))
             status = "verified" if (pid and c["verified"]) else "check the page"
         groups[f"{pipe}|{cond}|{lang}"].append((q["answerable"], d["correct"], status))

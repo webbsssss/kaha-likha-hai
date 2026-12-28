@@ -33,7 +33,7 @@ def main() -> None:
                 for rx in q["evidence"]:
                     m = re.search(rx, pages[pid], re.I | re.S)
                     if m:
-                        s, e = max(0, m.start() - 80), min(len(pages[pid]), m.end() + 120)
+                        s, e = max(0, m.start() - 250), min(len(pages[pid]), m.end() + 450)  # whole clause
                         snippets.append(f"[p{pid.split('#p')[1]}] ...{pages[pid][s:e]}...")
                         break
             w.writerow([q["qid"], q["product"], q["question_en"], q["question_hi"], "yes" if q["answerable"] else "NO",
