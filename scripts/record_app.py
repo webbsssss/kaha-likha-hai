@@ -41,6 +41,26 @@ def main() -> None:
             old.unlink()
         with sync_playwright() as p:
             browser = p.chromium.launch(channel="msedge", headless=True)
+
+            def wait_done(pg, limit_s: float = 90) -> None:
+                """Wait until Gradio has finished the request (no 'processing' timer left on the page)."""
+                pg.wait_for_timeout(800)
+                t0 = time.time()
+                while time.time() - t0 < limit_s and pg.get_by_text("processing", exact=False).count():
+                    pg.wait_for_timeout(300)
+                pg.wait_for_timeout(1200)
+
+            # Warm-up, not recorded: the first request loads the index and renders pages.
+            warm = browser.new_context(viewport={"width": 1920, "height": 1080})
+            wp = warm.new_page()
+            wp.goto("http://127.0.0.1:7861")
+            wp.wait_for_timeout(3000)
+            for q, _prod in QUESTIONS:
+                wp.get_by_text(q[:18], exact=False).first.click()
+                wp.wait_for_timeout(600)
+                wp.get_by_role("button", name="Ask").click()
+                wait_done(wp)
+            warm.close()
             ctx = browser.new_context(viewport={"width": 1920, "height": 1080}, device_scale_factor=1,
                                       record_video_dir=str(vids), record_video_size={"width": 1920, "height": 1080})
             page = ctx.new_page()
@@ -51,7 +71,8 @@ def main() -> None:
                 page.get_by_text(q[:18], exact=False).first.click()
                 page.wait_for_timeout(900)
                 page.get_by_role("button", name="Ask").click()
-                page.wait_for_timeout(7000)
+                wait_done(page)
+                page.wait_for_timeout(2500)
                 page.mouse.wheel(0, 450)
                 page.wait_for_timeout(3500)
                 page.mouse.wheel(0, -450)

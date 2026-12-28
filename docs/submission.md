@@ -25,3 +25,32 @@ We tested it honestly: 281 pages of 7 real public policies, each also as a simul
 **Data and safety:** only public policy documents (fetched from the insurers' URLs, not redistributed) and MMLongBench-Doc (CC BY-NC, evaluation only). No personal data. Answers help people understand their policy; they are not a claim decision.
 
 **Use of Patram 1.5:** page reading (OCR 3.0 card prompt), full-page Markdown (reading-quality test), multi-image question answering with page citation and quote, and abstention (NOT_FOUND).
+
+**Form fields**
+- Video URL: https://beingwebs-kaha-likha-hai-results.static.hf.space/video.mp4 (same file as docs/video.mp4, 2:50)
+- Presentation: docs/slides.pdf (10 slides)
+- Demo Link: https://huggingface.co/spaces/beingwebs/kaha-likha-hai-results (every question, Patram's answer, the boxed page)
+- Repository URL: https://github.com/webbsssss/kaha-likha-hai
+- Source Code: zip of the repository (`git archive`)
+- Additional File: write-up, slides, video, the teammate's fresh-account test, the reviewed question sheet
+
+**Instructions to Run**
+
+A. Re-check every number, no GPU (about 6 minutes on a laptop, tested with Python 3.13):
+1. `git clone https://github.com/webbsssss/kaha-likha-hai` and `cd kaha-likha-hai`
+2. `pip install -r requirements.txt`
+3. `python scripts/fetch_corpus.py` (downloads the 7 public policy PDFs from the insurers and checks their sha256)
+4. `python scripts/prepare_pages.py` (renders the pages and the simulated phone photos)
+5. `python evaluate.py` (prints every number in the README and write-up from the recorded runs in results/)
+6. `pytest -q`
+
+B. Try it on your own policy, free Kaggle GPU (about 15 minutes):
+1. In Kaggle, create a notebook and use File → Import Notebook with https://github.com/webbsssss/kaha-likha-hai/blob/main/notebooks/try_your_policy.ipynb
+2. Settings: Accelerator GPU T4 x2, Internet on (phone-verified account).
+3. Accept the model licences on Hugging Face (links in the first cell): Patram 1.5, Param2-Embedding-1.4B, IndicTrans2.
+4. Add-ons → Secrets: add HF_TOKEN (a Hugging Face read token) and switch it on for the notebook.
+5. In the "Your document" cell set PDF_URL or PDF_PATH (or PHOTOS for phone photos), then Run All. Ask more with ask("...") in Hindi or English. Each answer shows the page, the quote and a ✓ or ⚠ badge.
+
+C. No setup: the results explorer (Demo Link) shows all 77 questions with Patram's answers and the boxed pages.
+
+D. On your own GPU (20 GB+): `python ask.py --pdf policy.pdf --question "..."` or `python app.py --live`.

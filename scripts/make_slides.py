@@ -233,6 +233,16 @@ def main() -> None:
     for name in sorted(slides):
         render("png", str(out / f"{name}.html"), str(png_dir / f"{name}.png"))
         print("rendered", name)
+    # The same slides as one PDF deck (the submission form's "Presentation"), plus a frame of the app answering.
+    from PIL import Image
+
+    pages = [Image.open(png_dir / f"{name}.png").convert("RGB") for name in sorted(slides)]
+    app_frame = ROOT / "build" / "video" / "app_frame.png"
+    if app_frame.exists():
+        pages.insert(4, Image.open(app_frame).convert("RGB").resize(pages[0].size))
+    deck = ROOT / "docs" / "slides.pdf"
+    pages[0].save(deck, save_all=True, append_images=pages[1:], resolution=144)
+    print(f"wrote {deck.relative_to(ROOT)}: {len(pages)} slides, {deck.stat().st_size / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":

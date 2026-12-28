@@ -130,7 +130,7 @@ Examples with pages: `python scripts/failures.py`.
 
 ## Reproduce
 
-**All tables, no GPU (about a minute):**
+**All tables, no GPU (about 6 minutes on a laptop CPU, most of it rendering the 281 pages; tested with Python 3.13):**
 ```bash
 pip install -r requirements.txt
 python scripts/fetch_corpus.py          # downloads the 7 public policy PDFs from the insurers (checks sha256)
