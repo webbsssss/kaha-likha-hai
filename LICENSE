@@ -1,0 +1,19 @@
+Copyright 2026 Vaibhav Gupta and Anumit Bajpai
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Third-party models used (not included in this repository):
+  BharatGen Patram 1.5 (Apache 2.0), BharatGen Param2-Embedding-1.4B (Apache 2.0),
+  AI4Bharat IndicTrans2 distilled 200M models (MIT).
+Third-party data (not included): insurer policy wordings (public documents, fetched from the insurers' URLs),
+  MMLongBench-Doc (CC BY-NC 4.0, evaluation only).

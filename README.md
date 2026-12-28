@@ -1,0 +1,98 @@
+# Kahaan Likha Hai? · कहाँ लिखा है?
+
+**Ask your health insurance policy a question in Hindi or English. Get the answer with the page it is written on, or a plain "not written here".**
+
+Track 2 (Read, then retrieve) of the Patram Innovision Hackathon by BharatGen. Pages are read by [BharatGen Patram 1.5](https://huggingface.co/bharatgenai/Patram1.5-7B). Hindi questions are matched with [Param2-Embedding-1.4B](https://huggingface.co/bharatgenai/Param2-Embedding-1.4B) and translated with [IndicTrans2](https://huggingface.co/ai4bharat/indictrans2-indic-en-dist-200M).
+
+> Status, 28 Dec 2026: the GPU runs are in progress on Kaggle. Tables marked *pending* fill in from `results/` when they finish; `python evaluate.py` always prints the current numbers.
+
+## The problem
+
+- In FY25, **29.5 lakh health insurance claims were rejected** (8.39% of 3.51 crore claims, about 8,500 a day). Waiting periods and non-disclosure top the reasons ([Moneycontrol, citing IRDAI data](https://www.moneycontrol.com/news/business/personal-finance/around-8-500-health-insurance-claims-rejected-every-day-waiting-periods-non-disclosure-top-the-reasons-14108500.html)).
+- The policy wording that decides a claim runs 25 to 85 pages of English, with limits buried in tables. About 10.6% of Indians speak English (Census 2011).
+- Many policyholders have only a printed policy kit, so the realistic input is a **phone photo**. Photos have no text layer, and classic OCR loses words and numbers on them (measured below).
+
+**User:** Sunita's father needs cataract surgery. She photographs his policy and asks in Hindi *"मोतियाबिंद के ऑपरेशन के लिए कितना कवर मिलता है?"* She gets: *25% of the sum insured or ₹40,000, whichever is lower, per eye* with page 8 shown, and the 24-month waiting period on page 10. If she asks about something the policy does not say, she is told so, instead of getting a guess.
+
+## How it works
+
+```
+policy PDF or phone photos
+  └─ Patram 1.5 reads each page image into a "card" (OCR 3.0 prompt: topics with clause numbers, every limit/amount/period
+     copied with its label, and what was unclear)
+question (Hindi or English)
+  ├─ IndicTrans2: Hindi → English (for keyword search and for Patram)
+  ├─ Param2-Embedding: the Hindi question itself, matched by meaning
+  └─ hybrid search = BM25 + Param2, fused by reciprocal rank → top 3 pages
+Patram 1.5 reads those 3 page images and the question
+  └─ JSON: {answer, image number, exact quote}  or  {"answer": "NOT_FOUND"}
+answer translated back to Hindi with every number kept exactly as printed, shown next to the page image
+```
+
+Code: `kahaan/pipeline.py` (live system), `app.py` (demo), `scripts/` (evaluation), `evaluate.py` (one command for all results).
+
+## Evaluation
+
+Three questions, each answered with numbers and 95% bootstrap intervals over questions.
+
+| | Question | Compared |
+|---|---|---|
+| RQ1 | Which reading of a page makes the best search index, on clean PDFs and on phone photos? | PDF text layer · RapidOCR (PP-OCR, CPU) · Patram card |
+| RQ2 | Can Hindi questions find English pages? | English · Hindi as is (Param2) · Hindi translated (IndicTrans2) × BM25 / Param2 / hybrid |
+| RQ3 | Does reading the page image beat reading OCR text, and does it say "not found" when it should? | Patram on page images (P1) · Patram on RapidOCR text (P2) · Patram on the PDF text layer (P3) |
+
+**Data**
+- *Our set (insurance):* 7 public documents from 5 insurers (HDFC ERGO Arogya Sanjeevani and my:Optima Secure with its Customer Information Sheet, Star Family Health Optima, Niva Bupa ReAssure 2.0, Care Supreme, Tata AIG MediCare): **281 pages**. Each page also gets a simulated phone photo (tilt, uneven light, soft focus, noise, WhatsApp-style JPEG; `kahaan/degrade.py`, seeded). **77 questions in English and Hindi**, 66 answerable and 11 not answerable from the document. Gold pages are defined by evidence patterns matched against the PDF text layer (`scripts/build_questions.py`), so every label can be audited. Questions come from the policy text and are checked by the team (`docs/question_review.csv`).
+- *Public benchmark:* [MMLongBench-Doc](https://github.com/mayubo2333/MMLongBench-Doc) (CC BY-NC 4.0, research use), the 6 "Administration/Industry file" documents: 96 pages, 59 questions, 15 unanswerable, 17 needing more than one page. Search runs on the PDF text layer here; Patram reads the retrieved page images.
+
+**Answer scoring** is rule-based so anyone can re-run it (`scripts/score_answers.py`): an answer is correct when every expected number or polarity in the question's `answer_keys` appears; for MMLongBench-Doc, integer match, list containment or token F1 ≥ 0.6. We also report page-citation accuracy, false "not found", correct "not found" on unanswerable questions, and **silent errors** (a wrong answer with no flag).
+
+### Results
+
+*Reading quality (all 281 pages; reference = PDF text layer).* RapidOCR's word error rate goes from 33.5% on clean renders to **65.7% on phone photos**, and it keeps 92.9% → **69.1%** of the page's numbers. Patram rows fill in from the Markdown sample run (*pending*).
+
+*RQ1, BM25 page recall@3, "my policy" mode (66 answerable questions):* PDF text layer 92.4%, RapidOCR clean 90.9%, **RapidOCR on photos 69.7%**. Patram cards (*pending*).
+
+*RQ2, RQ3, MMLongBench-Doc:* *pending*.
+
+*Speed (Kaggle 2× T4, fp16, batch 4):* about 12 s per page for a card, about 45 s for full Markdown (smoke test). Full-run numbers and cost per 1,000 pages: `python evaluate.py`.
+
+### Failures we know about
+*(filled in from the runs: misses by type, with page images)*
+
+## Reproduce
+
+**All tables, no GPU (about a minute):**
+```bash
+pip install -r requirements.txt
+python scripts/fetch_corpus.py          # downloads the 7 public policy PDFs from the insurers (checks sha256)
+python scripts/prepare_pages.py         # renders pages and the simulated phone photos
+python evaluate.py                      # prints every number in this README from results/
+pytest -q
+```
+
+**GPU steps (free, on Kaggle 2× T4):** accept the licences of Patram 1.5, Param2-Embedding-1.4B and IndicTrans2 on Hugging Face, run `hf auth login` and `kaggle auth login`, then:
+```bash
+python scripts/read_ocr.py --condition clean && python scripts/read_ocr.py --condition photo   # baseline, CPU
+python scripts/kaggle_launch.py --spec data/specs/cards.json --name kahaan-read-cards --hours 4
+python scripts/kaggle_launch.py --spec data/specs/markdown.json --name kahaan-read-markdown --hours 3
+python scripts/kaggle_answer_launch.py --name kahaan-answer-img --pipelines P1
+python scripts/kaggle_answer_launch.py --name kahaan-answer-txt --pipelines P2,P3 --skip-data
+python scripts/kaggle_fetch.py <name>    # downloads each run's output into results/kaggle/<name>/
+```
+The notebooks are private. Your Hugging Face token never leaves your machine: the launcher sends 1-hour download links, and the notebook checks every weight file's sha256. Model revisions are pinned (`MODEL_REVISION` in `scripts/gpu_read.py`). On a single GPU with 20 GB or more, `scripts/gpu_read.py` and `scripts/gpu_answer.py` run directly (bf16).
+
+**Try it on your own policy:** `python app.py --live --share` on a GPU machine. Without a GPU, `python app.py` searches the sample policies using Patram's saved page readings.
+
+## Data, licences and safety
+- Policy wordings are public documents published by the insurers. They are not stored in this repository; `data/corpus.json` lists their URLs and checksums.
+- No personal data: no real policy schedules, Aadhaar, PAN, bank or medical records.
+- MMLongBench-Doc is CC BY-NC 4.0 and used for evaluation only. No benchmark data was used to tune prompts or train anything.
+- Code: Apache 2.0. Patram 1.5, Param2-Embedding (Apache 2.0) and IndicTrans2 (MIT) are used unmodified.
+- Answers help people understand their policy. They are not a claim decision.
+
+## Limits
+- Patram's model card lists English and code-mixed pages; Hindi support here is on the question side (policies in English).
+- The phone photos are simulated. Real photos (folds, glare, fingers, shadows) are harder; a real-photo test set is next.
+- 77 questions over 7 documents is small; intervals are wide and reported.
+- Gold labels come from the PDF text layer and were checked by the team.

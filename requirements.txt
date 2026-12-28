@@ -1,0 +1,16 @@
+# CPU: evaluation, OCR baseline, demo search. GPU steps install their own pinned packages (see scripts/kaggle_*.py).
+numpy>=2.0
+pandas>=2.2
+pillow>=11.0
+pypdfium2>=4.30
+requests>=2.32
+opencv-python-headless>=4.10
+rapidocr-onnxruntime>=1.4
+rapidfuzz>=3.9
+pyarrow>=17.0
+gradio>=6.0
+huggingface_hub>=1.0
+kaggle>=2.0
+pytest>=8.0
+# GPU only (pinned to the versions Patram 1.5 was tested with):
+# torch==2.10.0 torchvision transformers==4.57.6 accelerate einops sentencepiece sacremoses IndicTransToolkit
