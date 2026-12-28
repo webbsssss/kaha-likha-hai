@@ -7,8 +7,8 @@ How the labels are made. Each question carries one or more `evidence` patterns. 
 PDF text layer matches one of them, so the labels are reproducible and anyone can audit them. The script fails if
 a pattern matches nothing. Unanswerable questions (answerable=False) ask for something the document does not state.
 
-Provenance: questions, Hindi wording and answers come from the policy text, then
-checked one by one by Anumit Bajpai (field `checked_by`; his sheet is docs/question_review_reviewed.csv).
+Provenance: questions, Hindi wording and answers come from the policy text and were checked one by one by
+Anumit Bajpai (field `checked_by`; his sheet is docs/question_review_reviewed.csv).
 Hindi is written the way people type it, with common English insurance words kept (claim, room rent, waiting
 period).
 """
