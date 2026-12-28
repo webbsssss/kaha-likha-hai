@@ -82,6 +82,7 @@ def ask(q):
     print("A:", r["answer"])
     if r["found"]:
         print("   page", r["cited_page"].split("#p")[1], "|", r["quote"])
+        print("   ✓ quote and numbers found on the page" if r.get("verified") else "   ⚠ check the page")
         display(r["cited_image"].resize((r["cited_image"].width // 2, r["cited_image"].height // 2)))
     else:
         print("   searched pages", [p.split("#p")[1] for p in r["searched_pages"]])

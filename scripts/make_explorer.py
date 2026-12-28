@@ -47,6 +47,9 @@ def main() -> None:
         for line in open(f, encoding="utf-8"):
             r = json.loads(line)
             recs.setdefault(r["job"], r)
+    trust_file = ROOT / "results" / "trust_check.json"
+    trust = {d["job"]: d["status"] for d in json.loads(trust_file.read_text(encoding="utf-8"))["detail"]} \
+        if trust_file.exists() else {}
     rows = []
     for q in qs:
         cells = []
@@ -72,6 +75,7 @@ def main() -> None:
                        "right to say not found" if (not q["answerable"] and d["abstained"]) else
                        "said not found" if d["abstained"] else "wrong")
             cells.append({"label": label, "answer": str(p.get("answer", "")), "quote": str(p.get("quote", "")),
+                          "trust": trust.get(job, ""),
                           "cited": cited, "img": img_name, "verdict": verdict,
                           "gold_shown": bool(set(d["gold"]) & set(d["top_pages"]))})
         rows.append({"q": q, "cells": cells})
@@ -83,6 +87,10 @@ def main() -> None:
         img = (f"<a href='img/{c['img']}' target='_blank'><img src='img/{c['img']}' loading='lazy'></a>"
                if c["img"] else "")
         page = f"<div class='pg'>page {c['cited'].split('#p')[1]}</div>" if c["cited"] else ""
+        if c.get("trust") == "verified":
+            page += "<div class='pg' style='color:#1a7f37'>✓ quote and numbers found on the page</div>"
+        elif c.get("trust") == "check the page":
+            page += "<div class='pg' style='color:#9a6700'>⚠ check the page</div>"
         quote = f"<div class='quote'>\u201c{html.escape(c['quote'][:240])}\u201d</div>" if c["quote"] else ""
         return (f"<td class='{cls}'><div class='verdict'>{c['verdict']}</div><div class='ans'>"
                 f"{html.escape(c['answer'][:300])}</div>{quote}{page}{img}</td>")

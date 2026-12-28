@@ -129,7 +129,7 @@ def main() -> None:
     <td class='num'>{h['mmlb_img_correct']} · {h['mmlb_img_abstain']}</td></tr>
 <tr><td>Speed and cost to read a page (2x T4, fp16)</td><td></td><td class='num'>{h['card_s_per_page']} s · {h['cost_per_1000']}/1,000 pages</td></tr>
 </table>
-<p class='foot'>95% intervals, per-question results and one command to reproduce everything: python evaluate.py</p>""")
+<p class='foot'>95% intervals · automatic scoring re-checked by hand on 40 answers ({h['audit']}) · one command reproduces everything: python evaluate.py</p>""")
     slides["08_close"] = page("""
 <h2>Who uses it, who pays</h2>
 <div class='row'>

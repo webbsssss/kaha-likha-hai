@@ -77,6 +77,16 @@ def page_image(page_id: str, condition: str = "clean"):
         return None
 
 
+@lru_cache(maxsize=1)
+def _trust() -> dict:
+    f = ROOT / "results" / "trust_check.json"
+    return {d["job"]: d["status"] for d in json.loads(f.read_text(encoding="utf-8"))["detail"]} if f.exists() else {}
+
+
+def trust_status(job: str) -> str:
+    return _trust().get(job, "")
+
+
 def boxed(page_id: str, quote: str):
     """The page with Patram's quoted words boxed (digital PDFs); the plain page if the quote is not found."""
     doc, p = page_id.split("#p")
@@ -125,8 +135,12 @@ def offline_ask(question: str, product: str):
             return html, page_image(r["top_pages"][0]), "Recorded Patram 1.5 answer (GPU run)"
         q_m = re.search(r'"quote"\s*:\s*"([^"]*)"', reply)
         quote = q_m.group(1) if q_m else ""
+        status = trust_status(f"{match['qid']}|P1|clean|en")
+        badge = ("<br><span style='color:#1a7f37'>✓ quote and numbers found on the page</span>" if status == "verified"
+                 else "<br><span style='color:#9a6700'>⚠ check the page: the quote or a number could not be matched</span>"
+                 if status == "check the page" else "")
         html = (f"<div class='found answer'><b>{ans}</b><br>Written on page {cited.split('#p')[1]} of "
-                f"{cited.split('#')[0]}: <i>\u201c{quote}\u201d</i></div>")
+                f"{cited.split('#')[0]}: <i>\u201c{quote}\u201d</i>{badge}</div>")
         return html, boxed(cited, quote), "Recorded Patram 1.5 answer (GPU run); the box shows the quoted words"
     best = top[0]
     html = (f"<div class='notfound answer'>This free page has no GPU, so Patram cannot answer new questions here. "
