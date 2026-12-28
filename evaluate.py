@@ -6,6 +6,7 @@ What it runs, in order:
   1. scripts/eval_reading.py    how much of each page the readers recover (clean renders and phone photos)
   2. scripts/eval_retrieval.py  BM25 search over each reader's text (RQ1)
   3. scripts/eval_search.py     BM25 vs Param2 vs hybrid; English vs Hindi vs translated Hindi (RQ2)
+     scripts/real_search.py     the same search on real phone photos of one printed policy
   4. scripts/score_answers.py   answers, page citations, "not found", silent errors (RQ3 + MMLongBench-Doc)
   5. scripts/trust_check.py     is each answer really on the page it cites? (the app's badge)
   6. scripts/audit_scorer.py    agreement of the automatic scorer with a careful reading of 40 sampled answers
@@ -22,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-STEPS = ["eval_reading.py", "eval_retrieval.py", "eval_search.py", "score_answers.py", "trust_check.py",
+STEPS = ["eval_reading.py", "eval_retrieval.py", "eval_search.py", "real_search.py", "score_answers.py", "trust_check.py",
          "audit_scorer.py"]
 
 

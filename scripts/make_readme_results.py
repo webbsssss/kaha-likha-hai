@@ -46,6 +46,15 @@ def main() -> None:
                           f"questions on simulated photos: {h['img_sim_same_q']}. Hindi questions (translated): "
                           f"{h['img_real_hi_correct']}. Silent errors {h['img_real_silent']} vs {h['ocr_real_silent']}. "
                           f"A small set: read it as a check that the simulated result carries over to real photos.")
+        rs = h.get("real_search", {})
+        if rs.get("real|en"):
+            real_line += (f" Finding the page (fused search, right page in the top 3, the {rs['real|en'].split('/')[1]} "
+                          f"answerable questions whose pages were photographed): real photos {rs['real|en']}, our simulated "
+                          f"photos of the same pages {rs.get('photo|en', 'n/a')}, clean PDF {rs.get('clean|en', 'n/a')}; with the "
+                          f"Hindi question translated: {rs.get('real|hi2en', 'n/a')}, {rs.get('photo|hi2en', 'n/a')} and "
+                          f"{rs.get('clean|hi2en', 'n/a')}." if not h.get("img_real_correct") else
+                          f" Finding the page on the real photos (fused search, top 3): {rs['real|en']} in English, "
+                          f"{rs.get('real|hi2en', 'n/a')} with the Hindi question translated.")
         real_line += "\n"
     block = f"""<!-- RESULTS -->
 All numbers below are printed by `python evaluate.py` from the files in `results/` (95% bootstrap intervals in the

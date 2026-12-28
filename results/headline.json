@@ -74,5 +74,13 @@
  "real_ocr_pages": 22,
  "real_ocr_nums_body": "80%",
  "sim_ocr_nums_body": "87%",
- "clean_ocr_nums_body": "90%"
+ "clean_ocr_nums_body": "90%",
+ "real_search": {
+  "real|en": "12/13",
+  "real|hi2en": "10/13",
+  "photo|en": "11/13",
+  "photo|hi2en": "11/13",
+  "clean|en": "13/13",
+  "clean|hi2en": "11/13"
+ }
 }

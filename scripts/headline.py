@@ -123,6 +123,9 @@ def main() -> None:
         h["real_ocr_nums_body"] = pct(rq.get("real|rapidocr|real", {}).get("number_recall_body"))
         h["sim_ocr_nums_body"] = pct(rq.get("real|rapidocr|photo", {}).get("number_recall_body"))
         h["clean_ocr_nums_body"] = pct(rq.get("real|rapidocr|clean", {}).get("number_recall_body"))
+    rs = load("real_search.json").get("top3", {})
+    if rs:
+        h["real_search"] = {k: f"{v[0]}/{v[1]}" for k, v in rs.items()}
     if "insurance|F1|real|en" in t:
         real_f = ROOT / "data" / "real_photos" / "pages.jsonl"
         h["real_pages"] = sum(1 for _ in open(real_f, encoding="utf-8")) if real_f.exists() else 0

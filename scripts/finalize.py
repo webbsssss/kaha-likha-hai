@@ -33,6 +33,7 @@ def main() -> None:
     run("scripts/eval_reading.py")
     run("scripts/eval_retrieval.py")
     run("scripts/eval_search.py")
+    run("scripts/real_search.py")
     run("scripts/score_answers.py")
     run("scripts/trust_check.py")
     run("scripts/audit_scorer.py")
