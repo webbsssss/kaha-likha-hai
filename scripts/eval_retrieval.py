@@ -17,8 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from kahaan.metrics import fmt, mean_ci, paired_diff_ci, recall_at, reciprocal_rank  # noqa: E402
-from kahaan.search import BM25, load_texts, pages  # noqa: E402
+from kaha.metrics import fmt, mean_ci, paired_diff_ci, recall_at, reciprocal_rank  # noqa: E402
+from kaha.search import BM25, load_texts, pages  # noqa: E402
 
 READERS = [("text_layer", "clean"), ("rapidocr", "clean"), ("patram_card", "clean"),
            ("rapidocr", "photo"), ("patram_card", "photo")]

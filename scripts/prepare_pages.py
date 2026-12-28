@@ -19,8 +19,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from kahaan.degrade import phone_photo  # noqa: E402
-from kahaan.pages import render_pdf  # noqa: E402
+from kaha.degrade import phone_photo  # noqa: E402
+from kaha.pages import render_pdf  # noqa: E402
 
 
 def main() -> None:

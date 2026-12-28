@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
-RUNS = ["kahaan-answer-img", "kahaan-answer-base", "kahaan-answer-fused", "kahaan-pipeline-test"]
+RUNS = ["kaha-answer-img", "kaha-answer-base", "kaha-answer-fused", "kaha-pipeline-test"]
 
 
 def run(*args: str) -> None:

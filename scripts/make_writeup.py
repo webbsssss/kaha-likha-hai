@@ -34,9 +34,9 @@ def main() -> None:
     main_f = (fail.get("insurance|F1|photo|en") or fail.get("insurance|P1|photo|en") or {}).get("counts", {})
     fails_line = ", ".join(f"{n} {k}" for k, n in sorted(main_f.items(), key=lambda kv: -kv[1]) if not k.startswith("ok"))
     html = f"""<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>
-<h1>Kahaan Likha Hai? · कहाँ लिखा है? (Where is it written?)</h1>
+<h1>Kaha Likha Hai? · कहाँ लिखा है? (Where is it written?)</h1>
 <div class='sub'>Ask your health insurance policy a question in Hindi or English; get the answer with the page it is written on,
-or “not written here”. Track 2 (Read, then retrieve) · Vaibhav Gupta, Anumit Bajpai · github.com/webbsssss/kahaan-likha-hai · every answer with its page: huggingface.co/spaces/beingwebs/kahaan-likha-hai-results</div>
+or “not written here”. Track 2 (Read, then retrieve) · Vaibhav Gupta, Anumit Bajpai · github.com/webbsssss/kaha-likha-hai · every answer with its page: huggingface.co/spaces/beingwebs/kaha-likha-hai-results</div>
 
 <h2>1. Problem and user</h2>
 <p>India rejected <b>29.5 lakh health insurance claims in FY25</b> (about 8,500 a day); waiting periods and exclusions are top

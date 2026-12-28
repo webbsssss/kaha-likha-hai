@@ -1,7 +1,7 @@
 """Retry a Kaggle launch every 2 minutes until Kaggle accepts it (2 GPU sessions max).
 
-    python scripts/launch_when_free.py --name kahaan-answer-fused ...            (args for kaggle_answer_launch.py)
-    python scripts/launch_when_free.py --script scripts/kaggle_pipeline_test.py --after kahaan-answer-fused --skip-data
+    python scripts/launch_when_free.py --name kaha-answer-fused ...            (args for kaggle_answer_launch.py)
+    python scripts/launch_when_free.py --script scripts/kaggle_pipeline_test.py --after kaha-answer-fused --skip-data
 Log: results/logs/launch_when_free.log
 """
 from __future__ import annotations

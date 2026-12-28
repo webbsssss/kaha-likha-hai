@@ -1,10 +1,10 @@
 """Run Patram 1.5 reads in a PRIVATE Kaggle notebook (free GPU T4 x2), driven from this machine.
 
     python scripts/kaggle_launch.py --smoke                       # 4 pages, both tasks, batching check
-    python scripts/kaggle_launch.py --spec data/specs/full.json --name kahaan-read-full --hours 6
+    python scripts/kaggle_launch.py --spec data/specs/full.json --name kaha-read-full --hours 6
 
 What it does:
-  1. Makes (once) a private Kaggle dataset `<user>/kahaan-inputs` with the page images, pages.jsonl and Patram's
+  1. Makes (once) a private Kaggle dataset `<user>/kaha-inputs` with the page images, pages.jsonl and Patram's
      small files (code, tokenizer, configs; Apache-2.0). Use --update-data after re-rendering pages.
   2. Asks Hugging Face, with your local login, for short-lived (about 1 hour) download links to the three weight
      files. The token itself never leaves this machine; the notebook checks each file's sha256.
@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
 MODEL_ID = "bharatgenai/Patram1.5-7B"
 MODEL_REVISION = "02bef1fe7f87ee19288aacca852a7314567e3d96"
-DATASET_SLUG = "kahaan-inputs"
+DATASET_SLUG = "kaha-inputs"
 PIP = ["torch==2.10.0", "torchvision", "transformers==4.57.6", "accelerate", "einops"]
 
 
@@ -207,7 +207,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--spec", help="JSON spec for gpu_read.py")
-    ap.add_argument("--name", default="kahaan-patram-smoke")
+    ap.add_argument("--name", default="kaha-patram-smoke")
     ap.add_argument("--hours", type=float, default=0.75)
     ap.add_argument("--update-data", action="store_true")
     a = ap.parse_args()

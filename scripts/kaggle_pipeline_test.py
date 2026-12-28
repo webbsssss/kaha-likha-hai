@@ -1,4 +1,4 @@
-"""Test the live system (kahaan/pipeline.py, used by app.py --live, ask.py and the notebook) on a Kaggle GPU.
+"""Test the live system (kaha/pipeline.py, used by app.py --live, ask.py and the notebook) on a Kaggle GPU.
 
     python scripts/kaggle_pipeline_test.py
 
@@ -21,7 +21,7 @@ from kaggle_answer_launch import INDIC_EN, PARAM2  # noqa: E402
 from kaggle_launch import BUILD, MODEL_ID, MODEL_REVISION, ROOT, kaggle, signed_weight_links, username  # noqa: E402
 
 EN_INDIC = ("ai4bharat/indictrans2-en-indic-dist-200M", "2cfd0a20057756d756bf3e53528f492afc52f91a")
-DATASET = "kahaan-models-small"
+DATASET = "kaha-models-small"
 PIP = ["torch==2.10.0", "torchvision", "transformers==4.57.6", "accelerate", "einops", "sentencepiece",
        "sacremoses", "IndicTransToolkit", "pypdfium2", "rapidocr-onnxruntime"]
 
@@ -49,7 +49,7 @@ with ThreadPoolExecutor(4) as ex:
 r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", *JOB["pip"]], capture_output=True, text=True)
 log("pip", r.returncode, (r.stdout + r.stderr)[-800:] if r.returncode else "")
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==4.57.6"], capture_output=True)
-pkg = Path("/tmp/app/kahaan"); pkg.mkdir(parents=True, exist_ok=True)
+pkg = Path("/tmp/app/kaha"); pkg.mkdir(parents=True, exist_ok=True)
 for name, src in JOB["code"].items():
     (pkg / name).write_text(base64.b64decode(src).decode())
 (Path("/tmp/app") / "test.py").write_text(base64.b64decode(JOB["test"]).decode())
@@ -61,7 +61,7 @@ import json, time, sys, glob, requests, torch
 from pathlib import Path
 sys.path.insert(0, "/tmp/app")
 from PIL import Image
-from kahaan.pipeline import Pipeline
+from kaha.pipeline import Pipeline
 t0 = time.time()
 pipe = Pipeline.load("/tmp/models/patram", "/tmp/models/param2", "/tmp/models/indic_en", "/tmp/models/en_indic")
 out = {"load_s": round(time.time() - t0, 1),
@@ -129,11 +129,11 @@ def main() -> None:
              + signed_weight_links(*PARAM2, prefix="param2/")
              + signed_weight_links(*INDIC_EN, prefix="indic_en/")
              + signed_weight_links(*EN_INDIC, prefix="en_indic/"))
-    code = {n: (ROOT / "kahaan" / n).read_text(encoding="utf-8") for n in
+    code = {n: (ROOT / "kaha" / n).read_text(encoding="utf-8") for n in
             ("__init__.py", "pipeline.py", "search.py", "highlight.py", "metrics.py")}
     job = {"files": files, "pip": PIP, "code": {k: base64.b64encode(v.encode()).decode() for k, v in code.items()},
            "test": base64.b64encode(TEST.encode()).decode()}
-    name = "kahaan-pipeline-test"
+    name = "kaha-pipeline-test"
     folder = BUILD / "kernels" / name
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
@@ -141,7 +141,7 @@ def main() -> None:
                                    encoding="utf-8")
     meta = {"id": f"{user}/{name}", "title": name, "code_file": "run.py", "language": "python", "kernel_type": "script",
             "is_private": True, "enable_gpu": True, "enable_internet": True,
-            "dataset_sources": [f"{user}/{DATASET}", f"{user}/kahaan-inputs"], "competition_sources": [],
+            "dataset_sources": [f"{user}/{DATASET}", f"{user}/kaha-inputs"], "competition_sources": [],
             "kernel_sources": []}
     (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(kaggle("kernels", "push", "-p", str(folder), "--accelerator", "NvidiaTeslaT4", "-t", "3600", check=False)

@@ -1,7 +1,7 @@
 """Check a Kaggle run and download its output.
 
-    python scripts/kaggle_fetch.py kahaan-patram-smoke --status
-    python scripts/kaggle_fetch.py kahaan-patram-smoke            # download output to results/kaggle/<name>/
+    python scripts/kaggle_fetch.py kaha-patram-smoke --status
+    python scripts/kaggle_fetch.py kaha-patram-smoke            # download output to results/kaggle/<name>/
 """
 from __future__ import annotations
 
@@ -34,7 +34,8 @@ def main() -> None:
     print(kaggle("kernels", "status", ref, check=False).strip())
     if a.status:
         return
-    dst = ROOT / "results" / "kaggle" / a.name
+    # Runs started before the project rename live on Kaggle as kahaan-*; keep them under the new local names.
+    dst = ROOT / "results" / "kaggle" / a.name.replace("kahaan-", "kaha-")
     dst.mkdir(parents=True, exist_ok=True)
     print(kaggle("kernels", "output", ref, "-p", str(dst), check=False).strip()[-800:])
     reads = list((dst / "reads").rglob("*.json")) if (dst / "reads").exists() else []

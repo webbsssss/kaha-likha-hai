@@ -28,7 +28,7 @@ def scenes(h: dict) -> list[tuple[str, list[tuple[str, str]]]]:
     N = "en-IN-PrabhatNeural"
     H = "hi-IN-SwaraNeural"
     return [
-        ("01_title", [(N, "Kahaan Likha Hai. Where is it written? Ask your health insurance policy a question, in Hindi "
+        ("01_title", [(N, "Kaha Likha Hai. Where is it written? Ask your health insurance policy a question, in Hindi "
                           "or English, and get the answer with the page it is written on.")]),
         ("02_problem", [(N, "Last year, Indian insurers rejected twenty nine and a half lakh health claims, about eight "
                             "thousand five hundred a day. Waiting periods and exclusions are among the top reasons, "

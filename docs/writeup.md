@@ -1,6 +1,6 @@
-# Kahaan Likha Hai? (Where is it written?)
+# Kaha Likha Hai? (Where is it written?)
 **Ask your health insurance policy a question in Hindi or English; get the answer with the page it is written on, or "not written here".**
-Patram Innovision Hackathon · Track 2 (Read, then retrieve) · Team: Vaibhav Gupta, Anumit Bajpai · Code: github.com/webbsssss/kahaan-likha-hai
+Patram Innovision Hackathon · Track 2 (Read, then retrieve) · Team: Vaibhav Gupta, Anumit Bajpai · Code: github.com/webbsssss/kaha-likha-hai
 
 ## 1. Problem
 India rejected **29.5 lakh health insurance claims in FY25**, about 8,500 a day, with waiting periods and non-disclosure as top reasons (IRDAI data via Moneycontrol). The clauses that decide a claim sit in 25 to 85 pages of English policy wording, often in tables, and many families hold only a printed copy. About 10.6% of Indians speak English. Our user is a policyholder or the relative helping them (or a hospital TPA desk, a CSC operator, a claims helper) who needs one clause, fast, in their language, and needs to know when the policy simply does not say.

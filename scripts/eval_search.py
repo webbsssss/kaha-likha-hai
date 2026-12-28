@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from kahaan.metrics import fmt, mean_ci, paired_diff_ci, recall_at  # noqa: E402
+from kaha.metrics import fmt, mean_ci, paired_diff_ci, recall_at  # noqa: E402
 
 
 def main() -> None:

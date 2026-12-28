@@ -1,12 +1,12 @@
 """Launch the answering job (scripts/gpu_answer.py) in private Kaggle notebooks (GPU T4 x2).
 
-    python scripts/kaggle_answer_launch.py --name kahaan-answer-img --pipelines P1
-    python scripts/kaggle_answer_launch.py --name kahaan-answer-txt --pipelines P2,P2s,P3
+    python scripts/kaggle_answer_launch.py --name kaha-answer-img --pipelines P1
+    python scripts/kaggle_answer_launch.py --name kaha-answer-txt --pipelines P2,P2s,P3
 
 Inputs attached to the notebook:
-  <user>/kahaan-inputs       page images (from scripts/kaggle_launch.py)
-  <user>/kahaan-extra        questions, OCR reads, benchmark pages, small model files (built here)
-  <user>/kahaan-read-cards   output of the card run (Patram's page cards)
+  <user>/kaha-inputs       page images (from scripts/kaggle_launch.py)
+  <user>/kaha-extra        questions, OCR reads, benchmark pages, small model files (built here)
+  <user>/kaha-read-cards   output of the card run (Patram's page cards)
 Weights come through short-lived links made with your local Hugging Face login.
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kaggle_launch import BUILD, MODEL_ID, MODEL_REVISION, ROOT, kaggle, signed_weight_links, username  # noqa: E402
 
-EXTRA = "kahaan-extra"
+EXTRA = "kaha-extra"
 PARAM2 = ("bharatgenai/Param2-Embedding-1.4B", "96ba7c9b464f438c46392ec3b8e7c2610d0a18f9")
 INDIC_EN = ("ai4bharat/indictrans2-indic-en-dist-200M", "d66a2122ad6d28184f3dc3797b652bd80ae3f65f")
 PIP = ["torch==2.10.0", "torchvision", "transformers==4.57.6", "accelerate", "einops", "sentencepiece",
@@ -94,7 +94,7 @@ if extra is None:  # dataset kept as a zip
 else:
     base = extra.parent
 shutil.copytree(base / "inputs", root / "inputs", dirs_exist_ok=True)
-pages = find("pages.jsonl").parent                     # kahaan-inputs/pages
+pages = find("pages.jsonl").parent                     # kaha-inputs/pages
 os.symlink(pages, root / "data" / "pages")
 os.symlink(base / "mmlb_pages", root / "data" / "mmlb" / "pages")
 cards = find("card", True)
@@ -157,7 +157,7 @@ def main() -> None:
     ap.add_argument("--hours", type=float, default=3.0)
     ap.add_argument("--max-minutes", type=float, default=160)
     ap.add_argument("--skip-data", action="store_true")
-    ap.add_argument("--cards-kernel", default="kahaan-read-cards")
+    ap.add_argument("--cards-kernel", default="kaha-read-cards")
     a = ap.parse_args()
     user = username()
     if not a.skip_data:
@@ -168,7 +168,7 @@ def main() -> None:
     print(f"{len(files)} weight links, {sum(f['size'] for f in files) / 1e9:.1f} GB")
     code = {"gpu_answer.py": (ROOT / "scripts" / "gpu_answer.py").read_text(encoding="utf-8"),
             "gpu_read.py": (ROOT / "scripts" / "gpu_read.py").read_text(encoding="utf-8"),
-            "search.py": (ROOT / "kahaan" / "search.py").read_text(encoding="utf-8")}
+            "search.py": (ROOT / "kaha" / "search.py").read_text(encoding="utf-8")}
     job = {"files": files, "pip": PIP, "max_minutes": a.max_minutes, "pipelines": a.pipelines,
            "conditions": a.conditions, "fill_cards": a.fill_cards, "job_regex": a.job_regex,
            "code": {k: base64.b64encode(v.encode()).decode() for k, v in code.items()}}
@@ -179,7 +179,7 @@ def main() -> None:
                                    encoding="utf-8")
     meta = {"id": f"{user}/{a.name}", "title": a.name, "code_file": "run.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-            "dataset_sources": [f"{user}/kahaan-inputs", f"{user}/{EXTRA}"], "competition_sources": [],
+            "dataset_sources": [f"{user}/kaha-inputs", f"{user}/{EXTRA}"], "competition_sources": [],
             "kernel_sources": [f"{user}/{a.cards_kernel}"] if a.cards_kernel else []}
     (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(kaggle("kernels", "push", "-p", str(folder), "--accelerator", "NvidiaTeslaT4", "-t",

@@ -32,7 +32,7 @@ def parse(reply: str) -> dict:
 def main() -> None:
     from PIL import Image
 
-    from kahaan.highlight import highlight
+    from kaha.highlight import highlight
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--publish", action="store_true")
@@ -104,7 +104,7 @@ def main() -> None:
             counts[label] = sum(v["verdict"] in ("correct", "right to say not found") for v in vs), len(vs)
     summary = " · ".join(f"{k}: <b>{a}/{n}</b> right" for k, (a, n) in counts.items())
     page = f"""<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'>
-<title>Kahaan Likha Hai? · results explorer</title><style>
+<title>Kaha Likha Hai? · results explorer</title><style>
 body {{ font-family: 'Segoe UI', 'Nirmala UI', system-ui, sans-serif; margin: 0; background: #f6f4ee; color: #10231b; }}
 header {{ background: #0b3d2e; color: #fff; padding: 22px 28px; }} header h1 {{ margin: 0 0 6px; font-size: 26px; }}
 header p {{ margin: 4px 0; opacity: .9; }} input {{ font-size: 17px; padding: 8px 12px; width: 420px; margin-top: 10px; border-radius: 8px; border: 0; }}
@@ -115,10 +115,10 @@ td.q {{ width: 26%; font-size: 15px; }} .prod {{ font-size: 12px; color: #5b6b63
 .verdict {{ font-size: 12px; font-weight: 700; text-transform: uppercase; }} .ok .verdict {{ color: #1a7f37; }}
 .bad .verdict {{ color: #c0392b; }} .nf .verdict {{ color: #9a6700; }} .ans {{ font-weight: 600; margin: 3px 0; }}
 .quote {{ font-size: 12px; color: #444; }} .pg {{ font-size: 12px; color: #5b6b63; }} .na {{ color: #999; }}
-</style></head><body><header><h1>Kahaan Likha Hai? · कहाँ लिखा है? · results explorer</h1>
+</style></head><body><header><h1>Kaha Likha Hai? · कहाँ लिखा है? · results explorer</h1>
 <p>77 questions (English + Hindi) over 7 public health insurance policies (281 pages). Every answer below is BharatGen Patram 1.5
 reading page images on a Kaggle GPU; on digital PDFs the quoted words are boxed on the page.</p>
-<p>{summary}</p><p><a style='color:#ffd84d' href='https://github.com/webbsssss/kahaan-likha-hai'>Code, evaluation and how to run it on your own policy</a></p>
+<p>{summary}</p><p><a style='color:#ffd84d' href='https://github.com/webbsssss/kaha-likha-hai'>Code, evaluation and how to run it on your own policy</a></p>
 <input id='f' placeholder='Filter: cataract, room, मोतियाबिंद, Star…' oninput="for (const tr of document.querySelectorAll('tbody tr')) tr.style.display = tr.dataset.text.includes(this.value.toLowerCase()) ? '' : 'none'">
 </header><table><thead><tr><th>Question</th>{''.join(f'<th>{g[2]}</th>' for g in GROUPS)}</tr></thead>
 <tbody>{''.join(body)}</tbody></table></body></html>"""
@@ -130,8 +130,8 @@ reading page images on a Kaggle GPU; on digital PDFs the quoted words are boxed 
         from huggingface_hub import HfApi
 
         api = HfApi()
-        repo = f"{api.whoami()['name']}/kahaan-likha-hai-results"
-        (OUT / "README.md").write_text("---\ntitle: Kahaan Likha Hai results\nemoji: 📄\ncolorFrom: green\n"
+        repo = f"{api.whoami()['name']}/kaha-likha-hai-results"
+        (OUT / "README.md").write_text("---\ntitle: Kaha Likha Hai results\nemoji: 📄\ncolorFrom: green\n"
                                        "colorTo: yellow\nsdk: static\npinned: false\nlicense: apache-2.0\n---\n",
                                        encoding="utf-8")
         api.create_repo(repo, repo_type="space", space_sdk="static", exist_ok=True)

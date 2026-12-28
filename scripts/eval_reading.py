@@ -22,8 +22,8 @@ from rapidfuzz.distance import Levenshtein
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from kahaan.metrics import fmt, mean_ci  # noqa: E402
-from kahaan.search import load_texts, pages  # noqa: E402
+from kaha.metrics import fmt, mean_ci  # noqa: E402
+from kaha.search import load_texts, pages  # noqa: E402
 
 
 def words(text: str) -> list[str]:

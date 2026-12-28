@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from kahaan.metrics import fmt, mean_ci  # noqa: E402
+from kaha.metrics import fmt, mean_ci  # noqa: E402
 
 ABSTAIN = re.compile(r"not[_ ]found|not (stated|mentioned|specified|provided|available|given|present|found)|"
                      r"does not (state|mention|specify|contain|provide|say)|do not (state|mention|contain)|"
@@ -170,7 +170,7 @@ def main() -> None:
         print(f"{key[0]:12} {key[1]:4} {key[2]:6} {key[3]:6} {row['n']:>3}  {cells} {row['seconds']:6.1f}")
     out = ROOT / "results" / "answers_scored.json"
     # Paired differences on the same questions (a minus b), 95% bootstrap interval.
-    from kahaan.metrics import paired_diff_ci
+    from kaha.metrics import paired_diff_ci
 
     per = defaultdict(dict)
     for d in detail:

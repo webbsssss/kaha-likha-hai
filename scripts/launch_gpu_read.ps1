@@ -29,18 +29,18 @@ if (-not $env:HF_TOKEN) {
 
 # Inputs: page images plus pages.jsonl, synced to a private bucket by the -v flag below.
 Copy-Item data\pages.jsonl data\pages\pages.jsonl -Force
-$outBucket = "$user/kahaan-reads"
+$outBucket = "$user/kaha-reads"
 hf buckets info $outBucket *> $null
-if ($LASTEXITCODE -ne 0) { hf buckets create kahaan-reads --private | Out-Null }
+if ($LASTEXITCODE -ne 0) { hf buckets create kaha-reads --private | Out-Null }
 
 $common = @("--flavor", $Flavor, "--timeout", $Timeout, "--secrets", "HF_TOKEN",
             "-v", "./data/pages:/pages", "-v", "hf://buckets/${outBucket}:/out", "-d")
 if ($Smoke) {
-    $id = hf jobs uv run @common --name kahaan-smoke scripts/gpu_read.py --pages /pages --out /out/smoke --smoke
+    $id = hf jobs uv run @common --name kaha-smoke scripts/gpu_read.py --pages /pages --out /out/smoke --smoke
     "smoke job: $id"
 } else {
     for ($i = 0; $i -lt $Shards; $i++) {
-        $id = hf jobs uv run @common --name "kahaan-read-$i" scripts/gpu_read.py --pages /pages --out /out/full `
+        $id = hf jobs uv run @common --name "kaha-read-$i" scripts/gpu_read.py --pages /pages --out /out/full `
             --tasks $Tasks --conditions $Conditions --shard $i --num-shards $Shards
         "shard ${i}: $id"
     }

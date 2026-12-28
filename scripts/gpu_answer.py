@@ -328,7 +328,7 @@ def main() -> int:
     ap.add_argument("--patram", required=True)
     ap.add_argument("--param2", required=True)
     ap.add_argument("--indic-en", required=True)
-    ap.add_argument("--search-module", required=True, help="path to kahaan/search.py")
+    ap.add_argument("--search-module", required=True, help="path to kaha/search.py")
     ap.add_argument("--max-minutes", type=float, default=0)
     ap.add_argument("--skip", default="", help="comma list of stages to skip: translate,answers")
     ap.add_argument("--pipelines", default="", help="comma list of answer pipelines to run (P1,P2,P3); default all")

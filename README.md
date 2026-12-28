@@ -1,4 +1,4 @@
-# Kahaan Likha Hai? · कहाँ लिखा है?
+# Kaha Likha Hai? · कहाँ लिखा है?
 
 **Ask your health insurance policy a question in Hindi or English. Get the answer with the page it is written on, or a plain "not written here".**
 
@@ -13,7 +13,7 @@ Track 2 (Read, then retrieve) of the Patram Innovision Hackathon by BharatGen. P
 - Hindi questions (translated with IndicTrans2) are answered correctly 76% of the time vs 82% in English (-6.1 points [-15.2, +3.0]); on the public MMLongBench-Doc
   benchmark, image reading beats the text layer 39% vs 23% (+15.9 points [+6.8, +27.3]).
 - Free to run: 19 s per page on Kaggle's 2× T4, $3.78 per 1,000 pages at cloud rates.
-- **Browse every answer with its boxed page:** [results explorer](https://huggingface.co/spaces/beingwebs/kahaan-likha-hai-results)
+- **Browse every answer with its boxed page:** [results explorer](https://huggingface.co/spaces/beingwebs/kaha-likha-hai-results)
 - Video: [docs/video.mp4](docs/video.mp4) · Write-up: [docs/writeup.pdf](docs/writeup.pdf) · Try your own policy:
   [notebooks/try_your_policy.ipynb](notebooks/try_your_policy.ipynb)
 <!-- /GLANCE -->
@@ -42,7 +42,7 @@ Patram 1.5 reads those 3 page images and the question
 answer translated back to Hindi with every number kept exactly as printed, shown next to the page image
 ```
 
-Code: `kahaan/pipeline.py` (live system), `app.py` (demo), `scripts/` (evaluation), `evaluate.py` (one command for all results).
+Code: `kaha/pipeline.py` (live system), `app.py` (demo), `scripts/` (evaluation), `evaluate.py` (one command for all results).
 
 ## Evaluation
 
@@ -55,7 +55,7 @@ Three questions, each answered with numbers and 95% bootstrap intervals over que
 | RQ3 | Does reading the page image beat reading OCR text, and does it say "not found" when it should? | Patram on page images (P1) · Patram on RapidOCR text (P2) · Patram on the PDF text layer (P3) |
 
 **Data**
-- *Our set (insurance):* 7 public documents from 5 insurers (HDFC ERGO Arogya Sanjeevani and my:Optima Secure with its Customer Information Sheet, Star Family Health Optima, Niva Bupa ReAssure 2.0, Care Supreme, Tata AIG MediCare): **281 pages**. Each page also gets a simulated phone photo (tilt, uneven light, soft focus, noise, WhatsApp-style JPEG; `kahaan/degrade.py`, seeded). **77 questions in English and Hindi**, 66 answerable and 11 not answerable from the document. Gold pages are defined by evidence patterns matched against the PDF text layer (`scripts/build_questions.py`), so every label can be audited. Questions, Hindi wording and answers come from the policy text; the review sheet `docs/question_review.csv` shows, for every question, the words on the gold page that match.
+- *Our set (insurance):* 7 public documents from 5 insurers (HDFC ERGO Arogya Sanjeevani and my:Optima Secure with its Customer Information Sheet, Star Family Health Optima, Niva Bupa ReAssure 2.0, Care Supreme, Tata AIG MediCare): **281 pages**. Each page also gets a simulated phone photo (tilt, uneven light, soft focus, noise, WhatsApp-style JPEG; `kaha/degrade.py`, seeded). **77 questions in English and Hindi**, 66 answerable and 11 not answerable from the document. Gold pages are defined by evidence patterns matched against the PDF text layer (`scripts/build_questions.py`), so every label can be audited. Questions, Hindi wording and answers come from the policy text; the review sheet `docs/question_review.csv` shows, for every question, the words on the gold page that match.
 - *Public benchmark:* [MMLongBench-Doc](https://github.com/mayubo2333/MMLongBench-Doc) (CC BY-NC 4.0, research use), the 6 "Administration/Industry file" documents: 96 pages, 59 questions, 15 unanswerable, 17 needing more than one page. Search runs on the PDF text layer here; Patram reads the retrieved page images.
 
 **Answer scoring** is rule-based so anyone can re-run it (`scripts/score_answers.py`): an answer is correct when every expected number or polarity in the question's `answer_keys` appears; for MMLongBench-Doc, integer match, list containment or token F1 ≥ 0.6. We also report page-citation accuracy, false "not found", correct "not found" on unanswerable questions, and **silent errors** (a wrong answer with no flag).
@@ -126,14 +126,14 @@ pytest -q
 **GPU steps (free, on Kaggle 2× T4):** accept the licences of Patram 1.5, Param2-Embedding-1.4B and IndicTrans2 on Hugging Face, run `hf auth login` and `kaggle auth login`, then:
 ```bash
 python scripts/read_ocr.py --condition clean && python scripts/read_ocr.py --condition photo   # baseline, CPU
-python scripts/kaggle_launch.py --spec data/specs/cards.json --name kahaan-read-cards --hours 4
-python scripts/kaggle_launch.py --spec data/specs/markdown.json --name kahaan-read-markdown --hours 3
+python scripts/kaggle_launch.py --spec data/specs/cards.json --name kaha-read-cards --hours 4
+python scripts/kaggle_launch.py --spec data/specs/markdown.json --name kaha-read-markdown --hours 3
 # answers (each job also translates the Hindi questions, embeds pages and queries with Param2, and ranks pages)
-python scripts/kaggle_answer_launch.py --name kahaan-answer-txt --cards-kernel "" --job-regex "\|mmlb\|"
-python scripts/kaggle_answer_launch.py --name kahaan-answer-base --pipelines P2,P3 --skip-data
-python scripts/kaggle_answer_launch.py --name kahaan-answer-img --pipelines P1 --conditions clean,photo --fill-cards clean,photo --skip-data
-python scripts/kaggle_answer_launch.py --name kahaan-answer-fused --pipelines P1,P2 --job-regex "\|F[12]\|" --skip-data
-python scripts/kaggle_pipeline_test.py   # end-to-end test of kahaan/pipeline.py (what app.py --live and ask.py run)
+python scripts/kaggle_answer_launch.py --name kaha-answer-txt --cards-kernel "" --job-regex "\|mmlb\|"
+python scripts/kaggle_answer_launch.py --name kaha-answer-base --pipelines P2,P3 --skip-data
+python scripts/kaggle_answer_launch.py --name kaha-answer-img --pipelines P1 --conditions clean,photo --fill-cards clean,photo --skip-data
+python scripts/kaggle_answer_launch.py --name kaha-answer-fused --pipelines P1,P2 --job-regex "\|F[12]\|" --skip-data
+python scripts/kaggle_pipeline_test.py   # end-to-end test of kaha/pipeline.py (what app.py --live and ask.py run)
 python scripts/kaggle_fetch.py <name>    # downloads each run's output into results/kaggle/<name>/
 ```
 The notebooks are private. Your Hugging Face token never leaves your machine: the launcher sends 1-hour download links, and the notebook checks every weight file's sha256. Model revisions are pinned (`MODEL_REVISION` in `scripts/gpu_read.py`). On a single GPU with 20 GB or more, `scripts/gpu_read.py` and `scripts/gpu_answer.py` run directly (bf16).

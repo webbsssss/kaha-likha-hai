@@ -18,16 +18,16 @@ def main() -> None:
         if (ROOT / "results" / "failures.json").exists() else {}
     counts = (fail.get("insurance|F1|photo|en") or fail.get("insurance|P1|photo|en") or {}).get("counts", {})
     live_line = ""
-    pt = ROOT / "results" / "kaggle" / "kahaan-pipeline-test" / "pipeline_test.json"
+    pt = ROOT / "results" / "kaggle" / "kaha-pipeline-test" / "pipeline_test.json"
     if pt.exists():
         res = json.loads(pt.read_text(encoding="utf-8"))
         answers = res.get("pdf_answers", [])
         shown = "; ".join(f"“{r['question'][:48]}” → {('p' + r['cited_page'].split('#p')[1] + ': ') if r.get('cited_page') and r.get('found') else ''}"
                           f"{r['answer'][:70]}" for r in answers)
-        live_line = (f"\n**Live system test** (`kahaan/pipeline.py`, the code behind `app.py --live`, `ask.py` and the "
+        live_line = (f"\n**Live system test** (`kaha/pipeline.py`, the code behind `app.py --live`, `ask.py` and the "
                      f"notebook, on Kaggle 2× T4): models loaded in {res.get('load_s')} s; Patram read 12 pages of the "
                      f"public Arogya Sanjeevani PDF in {res.get('read_pdf_s')} s; answers: {shown}. "
-                     f"Full output: `results/kaggle/kahaan-pipeline-test/pipeline_test.json`.")
+                     f"Full output: `results/kaggle/kaha-pipeline-test/pipeline_test.json`.")
     block = f"""<!-- RESULTS -->
 All numbers below are printed by `python evaluate.py` from the files in `results/` (95% bootstrap intervals in the
 output). 66 answerable + 11 unanswerable questions; 281 pages; phone photos simulated.
@@ -86,7 +86,7 @@ Examples with pages: `python scripts/failures.py`.
 - Hindi questions (translated with IndicTrans2) are answered correctly {h['img_photo_hi_correct']} of the time vs {h['img_photo_correct']} in English ({h['hindi_diff']}); on the public MMLongBench-Doc
   benchmark, image reading beats the text layer {h['mmlb_img_correct']} vs {h['mmlb_txt_correct']} ({h['mmlb_diff']}).
 - Free to run: {h['card_s_per_page']} s per page on Kaggle's 2× T4, {h['cost_per_1000']} per 1,000 pages at cloud rates.
-- **Browse every answer with its boxed page:** [results explorer](https://huggingface.co/spaces/beingwebs/kahaan-likha-hai-results)
+- **Browse every answer with its boxed page:** [results explorer](https://huggingface.co/spaces/beingwebs/kaha-likha-hai-results)
 - Video: [docs/video.mp4](docs/video.mp4) · Write-up: [docs/writeup.pdf](docs/writeup.pdf) · Try your own policy:
   [notebooks/try_your_policy.ipynb](notebooks/try_your_policy.ipynb)
 <!-- /GLANCE -->"""

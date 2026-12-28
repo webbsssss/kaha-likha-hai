@@ -1,4 +1,4 @@
-"""Build notebooks/try_your_policy.ipynb: run Kahaan Likha Hai? on your own PDF on a free Kaggle GPU.
+"""Build notebooks/try_your_policy.ipynb: run Kaha Likha Hai? on your own PDF on a free Kaggle GPU.
 
     python scripts/make_notebook.py
 """
@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = "https://github.com/webbsssss/kahaan-likha-hai"
+REPO = "https://github.com/webbsssss/kaha-likha-hai"
 
 
 def md(text: str) -> dict:
@@ -22,7 +22,7 @@ def code(text: str) -> dict:
 
 CELLS = [
     md(f"""
-# Kahaan Likha Hai? · Try it on your own policy
+# Kaha Likha Hai? · Try it on your own policy
 
 Ask a health insurance policy (or any English document) a question in Hindi or English. The answer comes with the
 page it is written on, or "not written here". Pages are read by **BharatGen Patram 1.5**.
@@ -38,8 +38,8 @@ page it is written on, or "not written here". Pages are read by **BharatGen Patr
 Then *Run all*. Code and evaluation: {REPO}
 """),
     code(f"""
-!git clone -q {REPO} /kaggle/working/kahaan
-%cd /kaggle/working/kahaan
+!git clone -q {REPO} /kaggle/working/kaha
+%cd /kaggle/working/kaha
 !pip install -q "torch==2.10.0" torchvision "transformers==4.57.6" accelerate einops sentencepiece sacremoses IndicTransToolkit pypdfium2 rapidocr-onnxruntime
 !pip install -q "transformers==4.57.6"
 """),
@@ -47,8 +47,8 @@ Then *Run all*. Code and evaluation: {REPO}
 import os
 from kaggle_secrets import UserSecretsClient
 os.environ["HF_TOKEN"] = UserSecretsClient().get_secret("HF_TOKEN")
-import sys; sys.path.insert(0, "/kaggle/working/kahaan")
-from kahaan.pipeline import Pipeline
+import sys; sys.path.insert(0, "/kaggle/working/kaha")
+from kaha.pipeline import Pipeline
 pipe = Pipeline.load()          # Patram 1.5 (fp16 over the two T4s), Param2-Embedding, IndicTrans2; about 4 minutes
 """),
     md("""

@@ -20,7 +20,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data" / "corpus.json"
 PDF_DIR = ROOT / "data" / "pdfs"
-HEADERS = {"User-Agent": "Mozilla/5.0 (research corpus fetcher; kahaan-likha-hai)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (research corpus fetcher; kaha-likha-hai)"}
 
 
 def sha256(path: Path) -> str:

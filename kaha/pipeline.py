@@ -2,7 +2,7 @@
 
 Used by app.py (demo) and ask.py (command line). Needs a CUDA GPU (one 20 GB+ card in bf16, or two 16 GB T4s in fp16).
 
-    from kahaan.pipeline import Pipeline
+    from kaha.pipeline import Pipeline
     p = Pipeline.load()                         # Patram 1.5, Param2-Embedding, IndicTrans2 (both directions)
     p.add_pdf("policy.pdf")                     # or p.add_images([...]) for phone photos
     p.ask("मोतियाबिंद के लिए कितना कवर है?")
@@ -16,7 +16,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from kahaan.search import BM25, rrf
+from kaha.search import BM25, rrf
 
 PATRAM = ("bharatgenai/Patram1.5-7B", "02bef1fe7f87ee19288aacca852a7314567e3d96")
 PARAM2 = ("bharatgenai/Param2-Embedding-1.4B", "96ba7c9b464f438c46392ec3b8e7c2610d0a18f9")
@@ -194,7 +194,7 @@ class Pipeline:
     def search(self, question_en: str, question_raw: str, k: int = 3) -> list[Page]:
         import numpy as np
 
-        from kahaan.search import tokenize
+        from kaha.search import tokenize
 
         bm = self.lib.bm25.rank(question_en)[:50] if tokenize(question_en) else []
         q = self._embed([question_raw], query=True)[0]

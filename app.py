@@ -1,4 +1,4 @@
-"""Kahaan Likha Hai? (Where is it written?) Ask your health insurance policy a question in Hindi or English.
+"""Kaha Likha Hai? (Where is it written?) Ask your health insurance policy a question in Hindi or English.
 
     python app.py --live            # GPU: Patram 1.5 reads your PDF or phone photos and answers, citing the page
     python app.py                   # CPU: search the 7 sample policies with Patram's saved page readings
@@ -20,7 +20,7 @@ import gradio as gr
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from kahaan.search import BM25, load_texts  # noqa: E402
+from kaha.search import BM25, load_texts  # noqa: E402
 
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 CSS = ".answer {font-size: 1.15rem} .found {border-left: 6px solid #1a7f37; padding-left: 10px} " \
@@ -82,7 +82,7 @@ def boxed(page_id: str, quote: str):
     doc, p = page_id.split("#p")
     pdf = ROOT / "data" / "pdfs" / f"{doc}.pdf"
     if quote and pdf.exists():
-        from kahaan.highlight import highlight
+        from kaha.highlight import highlight
         img, found = highlight(pdf, int(p), quote)
         if found:
             return img
@@ -145,7 +145,7 @@ def live_load_policy(pdf, photos, sample):
     from PIL import Image
 
     if PIPE is None:
-        from kahaan.pipeline import Pipeline
+        from kaha.pipeline import Pipeline
         PIPE = Pipeline.load()
     if pdf is not None:
         pages = PIPE.add_pdf(pdf if isinstance(pdf, str) else pdf.name)
@@ -171,7 +171,7 @@ def live_ask(question):
         html = f"<div class='notfound answer'><b>{r['answer']}</b></div>"
     image = r["cited_image"]
     if r["found"] and PIPE.source_pdf:
-        from kahaan.highlight import highlight
+        from kaha.highlight import highlight
         image, _ = highlight(PIPE.source_pdf, int(r["cited_page"].split("#p")[1]), r["quote"])
     return html, image, f"Searched pages {', '.join(p.split('#p')[1] for p in r['searched_pages'])} " \
                                    f"in {r['seconds']} s"
@@ -181,8 +181,8 @@ def live_ask(question):
 def build(live: bool):
     names, *_ = offline_data()
     products = sorted(set(names.values()))
-    with gr.Blocks(title="Kahaan Likha Hai?") as demo:
-        gr.Markdown("# Kahaan Likha Hai? \u00b7 \u0915\u0939\u093e\u0901 \u0932\u093f\u0916\u093e \u0939\u0948?\n"
+    with gr.Blocks(title="Kaha Likha Hai?") as demo:
+        gr.Markdown("# Kaha Likha Hai? \u00b7 \u0915\u0939\u093e\u0901 \u0932\u093f\u0916\u093e \u0939\u0948?\n"
                     "Ask your health insurance policy a question in Hindi or English. The answer comes with the page "
                     "it is written on, or a plain *not written here*. Pages are read by **BharatGen Patram 1.5**.")
         if live:

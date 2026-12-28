@@ -65,7 +65,7 @@ def demo_frame(question: str, answer: str, note: str, page_img, found: bool = Tr
     return page(f"""
 <div class='row'>
   <div style='flex: 1.05; display: flex; flex-direction: column;'>
-    <div class='tag'>{label or 'Kahaan Likha Hai?'}</div>
+    <div class='tag'>{label or 'Kaha Likha Hai?'}</div>
     <div class='q' style='margin-top: 40px'>{question}</div>
     <div class='a {'' if found else 'nf'}'>{answer}</div>
     <p class='sub' style='font-size: 34px'>{note}</p>
@@ -76,7 +76,7 @@ def demo_frame(question: str, answer: str, note: str, page_img, found: bool = Tr
 
 
 def main() -> None:
-    from kahaan.highlight import highlight
+    from kaha.highlight import highlight
 
     h = json.loads((ROOT / "results" / "headline.json").read_text(encoding="utf-8"))
     out = ROOT / "docs" / "slides"
@@ -84,7 +84,7 @@ def main() -> None:
     slides = {}
     slides["01_title"] = page("""
 <div style='margin: auto 0;'>
-  <h1 style='font-size: 120px'>कहाँ लिखा है?<br>Kahaan Likha Hai?</h1>
+  <h1 style='font-size: 120px'>कहाँ लिखा है?<br>Kaha Likha Hai?</h1>
   <p class='sub'>Ask your health insurance policy a question in Hindi or English.<br>
   Get the answer with the page it is written on, or a plain <i>“not written here”</i>.</p>
   <p style='margin-top: 60px'><span class='tag'>Track 2 · Read, then retrieve</span><span class='tag'>BharatGen Patram 1.5</span>
@@ -138,14 +138,14 @@ def main() -> None:
   <div class='card' style='flex: 1'><p><b>Next</b>: real phone photos from volunteers, 22 languages for answers (IndicTrans2), WhatsApp front end.</p></div>
 </div>
 <p style='margin-top: 50px; font-size: 54px; font-weight: 700'>Built for Bharat, on BharatGen.</p>
-<p class='foot'>github.com/webbsssss/kahaan-likha-hai · Vaibhav Gupta, Anumit Bajpai</p>""", dark=False)
+<p class='foot'>github.com/webbsssss/kaha-likha-hai · Vaibhav Gupta, Anumit Bajpai</p>""", dark=False)
 
     # Demo frames from recorded Patram answers.
     img, _ = highlight(ROOT / "data" / "pdfs" / "hdfc_arogya_sanjeevani_pw.pdf", 8,
                        "The Company shall indemnify medical expenses incurred for treatment of Cataract, subject to a "
                        "limit of 25% of Sum Insured or Rs.40,000/-, whichever is lower, per each eye in one policy year.")
     # The Hindi answer shown must be the system's own output (IndicTrans2 in the live pipeline test), not ours.
-    pt = ROOT / "results" / "kaggle" / "kahaan-pipeline-test" / "pipeline_test.json"
+    pt = ROOT / "results" / "kaggle" / "kaha-pipeline-test" / "pipeline_test.json"
     hindi_answer, note_src = None, "Recorded Patram 1.5 answer"
     if pt.exists():
         res = json.loads(pt.read_text(encoding="utf-8"))
@@ -196,7 +196,7 @@ def main() -> None:
 
     ocr_text = {r["page_id"]: r["text"] for r in map(json.loads, open(ROOT / "results" / "reads" / "rapidocr_photo.jsonl",
                                                                      encoding="utf-8"))}["hdfc_arogya_sanjeevani_pw#p8"]
-    md_text = json.loads((ROOT / "results" / "kaggle" / "kahaan-read-markdown" / "reads" / "markdown" / "photo" /
+    md_text = json.loads((ROOT / "results" / "kaggle" / "kaha-read-markdown" / "reads" / "markdown" / "photo" /
                           "hdfc_arogya_sanjeevani_pw" / "p008.json").read_text(encoding="utf-8"))["text"]
 
     def clip(text: str) -> str:

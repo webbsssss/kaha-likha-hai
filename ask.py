@@ -30,7 +30,7 @@ def main() -> int:
 
     from PIL import Image
 
-    from kahaan.pipeline import Pipeline
+    from kaha.pipeline import Pipeline
 
     pipe = Pipeline.load(translate=not a.no_translate)
     if a.pdf:
