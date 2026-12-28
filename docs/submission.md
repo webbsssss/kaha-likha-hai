@@ -1,0 +1,25 @@
+# HackerEarth submission: copy-paste text
+
+**Track:** Track 2 · Read, then retrieve
+
+**Project name:** Kahaan Likha Hai? (कहाँ लिखा है? · "Where is it written?")
+
+**One line:** Ask your health insurance policy a question in Hindi or English, from a PDF or a phone photo, and get the answer with the page and the exact words it is written in, or a plain "not written here".
+
+**Team:** Vaibhav Gupta, Anumit Bajpai
+
+**Links**
+- Code (public repository): https://github.com/webbsssss/kahaan-likha-hai
+- Evaluation, one command, no GPU: `python evaluate.py` (prints every number in the write-up from `results/`)
+- Try it on your own PDF on a free GPU: `notebooks/try_your_policy.ipynb` (Kaggle, GPU T4 x2)
+- Results explorer (every question, Patram's answer, the boxed page): build/explorer/index.html in the repo (static page)
+- Video (≤ 3 min): docs/video.mp4 · Write-up (2 pages): docs/writeup.pdf
+
+**Short description (for the form)**
+India rejected 29.5 lakh health insurance claims in FY25, and waiting periods and exclusions are among the top reasons. Those rules are written in 25 to 85 pages of English, and many families only have the printed copy. Kahaan Likha Hai? lets anyone ask in Hindi or English. Patram 1.5 reads every page image (PDF or phone photo) into a card of clauses and limits with an OCR 3.0 prompt. Fused search (BM25 over the card plus page text, and BharatGen Param2-Embedding by meaning) finds the top 3 pages. Patram reads those page images and answers with the page and exact quote, or says NOT_FOUND. The quote is boxed on the page, and the answer goes back to Hindi with every number kept exactly as printed.
+
+We tested it honestly: 281 pages of 7 real public policies, each also as a simulated phone photo; 77 questions in English and Hindi (11 not answerable from the document); MMLongBench-Doc as a public benchmark. Baselines are the PDF text layer, RapidOCR, and Patram reading OCR text instead of the image. Scoring is rule-based (no LLM judge) with 95% bootstrap intervals, and the failures are reported by type. Everything runs on open weights on free Kaggle GPUs (2× T4), so insurers and TPAs can run it on their own servers.
+
+**Data and safety:** only public policy documents (fetched from the insurers' URLs, not redistributed) and MMLongBench-Doc (CC BY-NC, evaluation only). No personal data. Answers help people understand their policy; they are not a claim decision.
+
+**Use of Patram 1.5:** page reading (OCR 3.0 card prompt), full-page Markdown (reading-quality test), multi-image question answering with page citation and quote, and abstention (NOT_FOUND).

@@ -114,8 +114,12 @@ pytest -q
 python scripts/read_ocr.py --condition clean && python scripts/read_ocr.py --condition photo   # baseline, CPU
 python scripts/kaggle_launch.py --spec data/specs/cards.json --name kahaan-read-cards --hours 4
 python scripts/kaggle_launch.py --spec data/specs/markdown.json --name kahaan-read-markdown --hours 3
-python scripts/kaggle_answer_launch.py --name kahaan-answer-img --pipelines P1
-python scripts/kaggle_answer_launch.py --name kahaan-answer-txt --pipelines P2,P3 --skip-data
+# answers (each job also translates the Hindi questions, embeds pages and queries with Param2, and ranks pages)
+python scripts/kaggle_answer_launch.py --name kahaan-answer-txt --cards-kernel "" --job-regex "\|mmlb\|"
+python scripts/kaggle_answer_launch.py --name kahaan-answer-base --pipelines P2,P3 --skip-data
+python scripts/kaggle_answer_launch.py --name kahaan-answer-img --pipelines P1 --conditions clean,photo --fill-cards clean,photo --skip-data
+python scripts/kaggle_answer_launch.py --name kahaan-answer-fused --pipelines P1,P2 --job-regex "\|F[12]\|" --skip-data
+python scripts/kaggle_pipeline_test.py   # end-to-end test of kahaan/pipeline.py (what app.py --live and ask.py run)
 python scripts/kaggle_fetch.py <name>    # downloads each run's output into results/kaggle/<name>/
 ```
 The notebooks are private. Your Hugging Face token never leaves your machine: the launcher sends 1-hour download links, and the notebook checks every weight file's sha256. Model revisions are pinned (`MODEL_REVISION` in `scripts/gpu_read.py`). On a single GPU with 20 GB or more, `scripts/gpu_read.py` and `scripts/gpu_answer.py` run directly (bf16).
