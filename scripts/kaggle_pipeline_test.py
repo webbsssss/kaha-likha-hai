@@ -33,7 +33,7 @@ START = time.time()
 JOB = json.loads(base64.b64decode("__JOB__").decode())
 def log(*a): print(f"[boot {time.time() - START:6.0f}s]", *a, flush=True)
 inp = Path("/kaggle/input")
-small = next(p for p in sorted(inp.rglob("patram_small")) if p.is_dir()).parent
+small = next(p for p in sorted(inp.rglob("en_indic_small")) if p.is_dir()).parent
 for name in ("patram", "param2", "indic_en", "en_indic"):
     shutil.copytree(small / f"{name}_small", f"/tmp/models/{name}", dirs_exist_ok=True)
 def fetch(f):

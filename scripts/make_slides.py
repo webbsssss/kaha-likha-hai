@@ -144,11 +144,24 @@ def main() -> None:
     img, _ = highlight(ROOT / "data" / "pdfs" / "hdfc_arogya_sanjeevani_pw.pdf", 8,
                        "The Company shall indemnify medical expenses incurred for treatment of Cataract, subject to a "
                        "limit of 25% of Sum Insured or Rs.40,000/-, whichever is lower, per each eye in one policy year.")
+    # The Hindi answer shown must be the system's own output (IndicTrans2 in the live pipeline test), not ours.
+    pt = ROOT / "results" / "kaggle" / "kahaan-pipeline-test" / "pipeline_test.json"
+    hindi_answer, note_src = None, "Recorded Patram 1.5 answer"
+    if pt.exists():
+        res = json.loads(pt.read_text(encoding="utf-8"))
+        hi = next((r for r in res.get("pdf_answers", []) if "मोतियाबिंद" in r.get("question", "")), None)
+        if hi and hi.get("found"):
+            hindi_answer = hi["answer"]
+            note_src = "Live pipeline output (Patram 1.5 + IndicTrans2), Kaggle 2x T4"
+    rec_en = "25% of Sum Insured or Rs.40,000/-, whichever is lower, per each eye in one policy year"
+    answer_html = (f"{hindi_answer}<br><span style='font-size: 32px; opacity: .8'>{rec_en}</span>" if hindi_answer
+                   else f"{rec_en}<br><span style='font-size: 30px; opacity: .8'>(the live app translates the answer "
+                        f"into Hindi with IndicTrans2, keeping every number as printed)</span>")
     slides["03_demo_cataract"] = demo_frame(
         "मोतियाबिंद (cataract) के ऑपरेशन के लिए कितना कवर मिलता है?",
-        "बीमा राशि का 25% या ₹40,000, जो भी कम हो, प्रति आंख, एक पॉलिसी वर्ष में।<br>"
-        "<span style='font-size: 32px; opacity: .8'>25% of Sum Insured or Rs.40,000/-, whichever is lower, per each eye</span>",
-        "Written on page 8, clause 1.3 (boxed). Also check page 10: cataract has a 24-month waiting period.",
+        answer_html,
+        f"Written on page 8, clause 1.3 (boxed). Also check page 10: cataract has a 24-month waiting period. "
+        f"<br><span style='font-size: 26px'>{note_src}.</span>",
         img, True, "HDFC ERGO Arogya Sanjeevani · Hindi question")
     from PIL import Image
     nf_img = Image.open(ROOT / "data" / "pages" / "photo" / "hdfc_arogya_sanjeevani_pw" / "p021.jpg").convert("RGB")

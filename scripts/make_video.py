@@ -43,6 +43,9 @@ def scenes(h: dict) -> list[tuple[str, list[tuple[str, str]]]]:
                                   "rupees, per eye. Page eight, with the exact words boxed.")]),
         ("04_demo_notfound", [(N, "And when the policy does not say something, like the premium for a forty year old, it "
                                   "says so, instead of guessing. That is Patram's abstention, and we measure it.")]),
+        ("clip:app_demo", [(N, "Here is the app. The Hindi question shows the answer with the clause boxed on the page. "
+                               "Ask for the premium, which the policy never states, and it says: not written in this "
+                               "policy, instead of guessing.")]),
         ("05_how", [(N, "Four steps. Patram turns each page, a PDF or a photo, into a card of clauses and limits, using an "
                         "OCR 3.0 prompt. Search combines keywords with BharatGen's Param 2 embeddings, across "
                         "languages. Patram reads the top three page images and must quote the page, or answer not "
@@ -88,11 +91,18 @@ def main() -> None:
     (V / "clips").mkdir(parents=True, exist_ok=True)
     ff = ffmpeg()
     clips, total = [], 0.0
+    skip = {"04_demo_notfound"}          # the app recording shows the "not found" case instead
     for slide, lines in scenes(h):
-        png = V / "slides" / f"{slide}.png"
-        if not png.exists():
-            print("skip (no slide):", slide)
+        if slide in skip:
             continue
+        is_clip = slide.startswith("clip:")
+        name = slide.split(":", 1)[1] if is_clip else slide
+        png = V / "slides" / f"{slide}.png"
+        src_video = V / f"{name}.mp4"
+        if (is_clip and not src_video.exists()) or (not is_clip and not png.exists()):
+            print("skip (no source):", slide)
+            continue
+        slide = name
         own = V / "voice" / f"{slide}.mp3"
         parts = []
         if own.exists() and own.stat().st_mtime > 0 and own.with_suffix(".own").exists():
@@ -110,6 +120,15 @@ def main() -> None:
         d = duration(audio) + 0.6
         total += d
         clip = V / "clips" / f"{slide}.mp4"
+        if is_clip:
+            speed = max(0.6, min(1.6, duration(src_video) / d))     # fit the recording to the narration
+            subprocess.run([ff, "-y", "-i", str(src_video), "-i", str(audio), "-filter_complex",
+                            f"[0:v]setpts=PTS/{speed:.3f},scale=1920:1080,fps=25,tpad=stop_mode=clone:stop_duration=5[v]",
+                            "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                            "-b:a", "160k", "-t", f"{d:.2f}", str(clip)], check=True, capture_output=True)
+            clips.append(clip)
+            print(f"{slide:22} {d:5.1f}s  (total {total:5.1f}s)  [screen recording x{speed:.2f}]")
+            continue
         subprocess.run([ff, "-y", "-loop", "1", "-framerate", "25", "-i", str(png), "-i", str(audio),
                         "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p", "-vf", "scale=1920:1080",
                         "-c:a", "aac", "-b:a", "160k", "-t", f"{d:.2f}", "-shortest", str(clip)],
