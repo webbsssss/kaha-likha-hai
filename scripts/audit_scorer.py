@@ -53,7 +53,6 @@ def main() -> None:
         for line in open(f, encoding="utf-8"):
             r = json.loads(line)
             recs.setdefault(r["job"], r)
-    # The sample is drawn the same way every time.
     rng = random.Random(2026)
     sample = []
     for key, n in (("F1|photo|en", 20), ("P1|clean|en", 10), ("P1|mmlb|en", 10)):

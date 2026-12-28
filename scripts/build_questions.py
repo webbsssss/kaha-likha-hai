@@ -7,9 +7,10 @@ How the labels are made. Each question carries one or more `evidence` patterns. 
 PDF text layer matches one of them, so the labels are reproducible and anyone can audit them. The script fails if
 a pattern matches nothing. Unanswerable questions (answerable=False) ask for something the document does not state.
 
-Provenance: questions, Hindi wording and answers come from the policy text and must be
-checked by the team (field `checked_by`). Hindi is written the way people type it, with common English insurance
-words kept (claim, room rent, waiting period).
+Provenance: questions, Hindi wording and answers come from the policy text, then
+checked one by one by Anumit Bajpai (field `checked_by`; his sheet is docs/question_review_reviewed.csv).
+Hindi is written the way people type it, with common English insurance words kept (claim, room rent, waiting
+period).
 """
 from __future__ import annotations
 
@@ -34,7 +35,7 @@ OPTIMA = ["hdfc_optima_secure_pw", "hdfc_optima_secure_cis"]
 
 # (qid, docs, question_en, question_hi, answer or None if unanswerable, [evidence regex], kind)
 Q = [
-    # ---------------- HDFC ERGO Arogya Sanjeevani
+    # HDFC ERGO Arogya Sanjeevani
     ("AS01", ["hdfc_arogya_sanjeevani_pw"], "What is the room rent limit per day?",
      "रूम रेंट की प्रतिदिन सीमा कितनी है?",
      "Room, boarding and nursing together: 2% of the sum insured, up to Rs 5,000 per day.",
@@ -97,7 +98,7 @@ Q = [
     ("AS16", ["hdfc_arogya_sanjeevani_pw"], "Up to how many times can the Booster+ sum insured grow in this policy?",
      "इस पॉलिसी में Booster+ बीमा राशि कितनी गुना तक बढ़ सकती है?", None, [], "unanswerable"),
 
-    # ---------------- HDFC ERGO my:Optima Secure (policy wording + customer information sheet)
+    # HDFC ERGO my:Optima Secure (policy wording + customer information sheet)
     ("OS01", OPTIMA, "Is there a room rent limit?", "क्या रूम रेंट की कोई सीमा है?",
      "No fixed limit: room rent is paid at actuals unless the policy schedule says otherwise.",
      [r"Room\s+rent limit shall be .At Actuals"], "limit"),
@@ -136,7 +137,7 @@ Q = [
     ("OS11", OPTIMA, "What discount do I get for walking 10,000 steps a day?",
      "रोज़ 10,000 कदम चलने पर कितनी छूट मिलती है?", None, [], "unanswerable"),
 
-    # ---------------- Star Health Family Health Optima
+    # Star Health Family Health Optima
     ("SF01", ["star_family_health_optima_pw"], "Which room can I take with a Rs 5 lakh sum insured?",
      "5 लाख की बीमा राशि पर कौन सा कमरा मिलेगा?",
      "A single standard A/C room (for sum insured of Rs 5 lakh and above).",
@@ -198,7 +199,7 @@ Q = [
      "No. For Rs 3-4 lakh sum insured the limit is up to Rs 5,000 per day.",
      [r"3,00,000/- Upto 5,000/- per day"], "limit"),
 
-    # ---------------- Niva Bupa ReAssure 2.0
+    # Niva Bupa ReAssure 2.0
     ("NR01", ["niva_reassure2_pw"], "Is there any limit on the room I can choose?",
      "क्या कमरे के चुनाव पर कोई सीमा है?",
      "No. Any room can be chosen; there is no room rent limit.",
@@ -249,7 +250,7 @@ Q = [
     ("NR14", ["niva_reassure2_pw"], "What is the co-payment for treatment in a Zone A city like Mumbai?",
      "Mumbai जैसे Zone A शहर में इलाज पर कितना co-payment लगता है?", None, [], "unanswerable"),
 
-    # ---------------- Care Supreme
+    # Care Supreme
     ("CS01", ["care_supreme_pw"], "Is there a room rent limit?", "क्या रूम रेंट की कोई सीमा है?",
      "No. The eligible room rent or room category is 'No limit'.",
      [r"Room Category applicable for the\s+Insured Person under the Policy is .No limit"], "limit"),
@@ -284,7 +285,7 @@ Q = [
     ("CS10", ["care_supreme_pw"], "How much does the policy pay for a gym membership?",
      "जिम मेंबरशिप के लिए पॉलिसी कितना पैसा देती है?", None, [], "unanswerable"),
 
-    # ---------------- Tata AIG MediCare
+    # Tata AIG MediCare
     ("TM01", ["tata_medicare_pw"], "For how many days before admission are expenses covered?",
      "भर्ती से पहले के कितने दिनों का खर्च मिलता है?",
      "Up to 60 days before admission.",

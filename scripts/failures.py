@@ -1,4 +1,4 @@
-"""Where does the system fail? Categorise every miss of a pipeline and print examples.
+"""Categorise every miss of a pipeline and print examples.
 
     python scripts/failures.py [group]      default group: insurance|F1|photo|en (Patram on photos, fused search)
 

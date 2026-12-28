@@ -100,7 +100,7 @@ differences with their intervals.</p>
 
 <p><b>Trust check and scorer audit.</b> The app checks that Patram's quote and every number in its answer are on the cited page (<code>kaha/trust.py</code>). On digital PDFs this verifies {h['trust_clean_verified']} of answers, {h['trust_clean_acc']} of them correct, and cuts silent errors {h['trust_clean_silent']}; on photos only numbers can be checked, so it confirms them ({h['trust_photo_acc']} correct among verified) but catches no extra errors. We re-read {h['audit'].split('/')[1]} random scored answers against the policy text: the scorer agreed on {h['audit']} (after fixing one list rule the audit exposed). Scoring the answer text alone, photos still favour the image ({h['strict_img_photo']} vs {h['strict_ocr_photo']}).</p>
 
-<h2>5. Failures (honest account)</h2>
+<h2>5. Failures</h2>
 <ul>
 <li>Main pipeline on photos: {fails_line or 'see results/failures.json'}. A teammate ran the judge notebook on a fresh Kaggle account: it worked end to end once a missing package was added (fixed). Search misses dominate: when the right page is not in the top 3,
 Patram cannot recover; multi-page answers (a clause plus a table elsewhere) are the hardest.</li>

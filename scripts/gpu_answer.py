@@ -34,7 +34,7 @@ def read_jsonl(p: Path) -> list[dict]:
     return [json.loads(line) for line in open(p, encoding="utf-8")]
 
 
-# ----------------------------------------------------------------------------- inputs
+# inputs
 def load_inputs(data: Path, card_dirs: list[Path]):
     corpus = read_jsonl(next(data.rglob("corpus_pages.jsonl")))
     mmlb = read_jsonl(next(data.rglob("mmlb_pages.jsonl")))
@@ -71,7 +71,7 @@ def load_inputs(data: Path, card_dirs: list[Path]):
     return corpus, mmlb, qs, mq, texts
 
 
-# ----------------------------------------------------------------------------- stage 1
+# stage 1
 def translate(qs, out: Path, model_dir: str, field: str = "question_hi", name: str = "translations.json") -> dict:
     dst = out / name
     if dst.exists():
@@ -102,7 +102,7 @@ def translate(qs, out: Path, model_dir: str, field: str = "question_hi", name: s
     return out_map
 
 
-# ----------------------------------------------------------------------------- stage 2
+# stage 2
 def embed(texts, queries: dict[str, str], out: Path, model_dir: str):
     import numpy as np
 
@@ -146,7 +146,7 @@ def embed(texts, queries: dict[str, str], out: Path, model_dir: str):
     return page_ids, page_vecs, qids, qvecs
 
 
-# ----------------------------------------------------------------------------- stage 3
+# stage 3
 def rankings(texts, qs, mq, translations, emb, search_mod, out: Path) -> dict:
     import numpy as np
 
@@ -214,7 +214,7 @@ def rankings(texts, qs, mq, translations, emb, search_mod, out: Path) -> dict:
     return res
 
 
-# ----------------------------------------------------------------------------- stage 4
+# stage 4
 IMG_PROMPT = (
     "You are reading {n} pages of {what}, shown as Image 1 to Image {n}.\n"
     "Question: {question}\n"

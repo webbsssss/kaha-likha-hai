@@ -30,11 +30,15 @@ def main() -> None:
     qs = {q["qid"]: q for q in map(json.loads, open(ROOT / "data" / "questions" / "questions.jsonl", encoding="utf-8"))}
     mq = {q["qid"]: q for q in map(json.loads, open(ROOT / "data" / "mmlb" / "questions.jsonl", encoding="utf-8"))}
     vals = defaultdict(list)
+    real_f = ROOT / "data" / "real_photos" / "pages.jsonl"
+    real_pages = {json.loads(line)["page_id"] for line in open(real_f, encoding="utf-8")} if real_f.exists() else set()
     for key, r in ranks.items():
         reader, cond, qid, lang, mode = key.split("|")
         q = qs.get(qid) or mq.get(qid)
         if not q or not q["answerable"] or not q["gold_pages"]:
             continue
+        if cond == "real" and (mode != "my_policy" or not set(q["gold_pages"]) <= real_pages):
+            continue          # only the photographed pages of one policy exist as real photos
         gold = set(q["gold_pages"])
         for method in ("bm25", "dense", "hybrid"):
             if r.get(method):

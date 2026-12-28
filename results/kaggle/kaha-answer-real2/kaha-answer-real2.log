@@ -1,0 +1,42 @@
+[{"stream_name":"stdout","time":18.527393618,"data":"[boot     17s] cards: /kaggle/input/notebooks/weebss/kahaan-read-cards | pages: /kaggle/input/datasets/weebss/kahaan-inputs/pages\n"}
+,{"stream_name":"stdout","time":30.690045831,"data":"[boot     29s] patram/model-00001-of-00003.safetensors from Kaggle input /kaggle/input/notebooks/weebss/kaha-weights-patram\n"}
+,{"stream_name":"stdout","time":30.948115722,"data":"[boot     30s] patram/model-00002-of-00003.safetensors from Kaggle input /kaggle/input/notebooks/weebss/kaha-weights-patram\n"}
+,{"stream_name":"stdout","time":30.948205406,"data":"[boot     30s] patram/model-00003-of-00003.safetensors from Kaggle input /kaggle/input/notebooks/weebss/kaha-weights-patram\n"}
+,{"stream_name":"stdout","time":30.948214068,"data":"[boot     30s] param2/model.safetensors from Kaggle input /kaggle/input/notebooks/weebss/kaha-weights-small\n"}
+,{"stream_name":"stdout","time":30.94822058,"data":"[boot     30s] indic_en/model.safetensors from Kaggle input /kaggle/input/notebooks/weebss/kaha-weights-small\n"}
+,{"stream_name":"stdout","time":266.430110203,"data":"[boot    265s] pip exit 0 \n"}
+,{"stream_name":"stdout","time":268.368579795,"data":"[boot    267s] starting --data /tmp/root --out /kaggle/working --patram /tmp/models/patram --param2 /tmp/models/param2 --indic-en /tmp/models/indic_en --search-module /tmp/search.py --max-minutes 75.0 --pipelines P1,P2 --conditions real --fill-cards real --reader /tmp/gpu_read.py --job-regex \\|real\\| --only-conditions real --cards /kaggle/input/notebooks/weebss/kahaan-read-cards\n"}
+,{"stream_name":"stdout","time":307.350592109,"data":"[   38.9s] reader ('rapidocr', 'real'): 22 pages\n"}
+,{"stream_name":"stdout","time":307.350628562,"data":"[   38.9s] reader ('patram_card', 'real'): 0 pages\n"}
+,{"stream_name":"stdout","time":307.392418513,"data":"[   38.9s] stage 0: reading 22 missing real cards\n"}
+,{"stream_name":"stdout","time":314.992529183,"data":"[    7.5s] torch 2.10.0+cu128, transformers 4.57.6, gpus ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":343.982687861,"data":"Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.\n"}
+,{"stream_name":"stderr","time":4163.143340548,"data":"\rLoading checkpoint shards:   0%|          | 0/3 [00:00\u003c?, ?it/s]\rLoading checkpoint shards:  33%|███▎      | 1/3 [21:52\u003c43:44, 1312.03s/it]\rLoading checkpoint shards:  67%|██████▋   | 2/3 [44:48\u003c22:29, 1349.91s/it]\rLoading checkpoint shards: 100%|██████████| 3/3 [1:03:37\u003c00:00, 1249.01s/it]\rLoading checkpoint shards: 100%|██████████| 3/3 [1:03:37\u003c00:00, 1272.47s/it]\n"}
+,{"stream_name":"stdout","time":4163.296171453,"data":"[ 3855.8s] model loaded as float16; GiB per GPU [6.8, 7.66]\n"}
+,{"stream_name":"stdout","time":4163.315159807,"data":"[ 3855.8s] card/real: 22 to read in 3 size groups\n"}
+,{"stream_name":"stderr","time":4164.376213516,"data":"The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stdout","time":4205.596414441,"data":"[ 3898.1s] 4 reads done; last batch 4 x card/real (1200, 1600): 42.3s\n"}
+,{"stream_name":"stdout","time":4311.27253843,"data":"[ 4003.8s] 8 reads done; last batch 4 x card/real (1200, 1600): 105.7s\n"}
+,{"stream_name":"stdout","time":4523.759636111,"data":"[ 4216.3s] 20 reads done; last batch 4 x card/real (1200, 1600): 38.4s\n"}
+,{"stream_name":"stdout","time":4553.360215743,"data":"[ 4245.9s] summary {\"card/real\": {\"reads\": 22, \"seconds_per_read\": 17.73, \"new_tokens_per_read\": 160.8}}\n"}
+,{"stream_name":"stdout","time":4557.658649906,"data":"[ 4289.2s] reader ('rapidocr', 'real'): 22 pages\n"}
+,{"stream_name":"stdout","time":4557.658688095,"data":"[ 4289.2s] reader ('patram_card', 'real'): 22 pages\n"}
+,{"stream_name":"stdout","time":4759.183437921,"data":"[ 4490.7s] translated 77 questions; e.g. [('AS01', 'What is the daily limit on room rent?'), ('AS02', 'How much money will you get per day for the ICU?')]\n"}
+,{"stream_name":"stdout","time":5435.904249345,"data":"[ 5167.4s] embedded 22 pages for rapidocr|real\n"}
+,{"stream_name":"stdout","time":5438.428569366,"data":"[ 5170.0s] embedded 22 pages for patram_card|real\n"}
+,{"stream_name":"stdout","time":5443.410701422,"data":"[ 5174.9s] embedded 521 queries\n"}
+,{"stream_name":"stdout","time":5443.58024605,"data":"[ 5175.1s] wrote 1155 rankings\n"}
+,{"stream_name":"stdout","time":5443.58120519,"data":"[ 5175.1s] 48 answer jobs selected\n"}
+,{"stream_name":"stdout","time":5443.666544177,"data":"[ 5175.2s] answers: 48 to do, 0 already done\n"}
+,{"stream_name":"stderr","time":5443.679653481,"data":"Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.\n"}
+,{"stream_name":"stderr","time":6382.587012365,"data":"\rLoading checkpoint shards:   0%|          | 0/3 [00:00\u003c?, ?it/s]\rLoading checkpoint shards:  33%|███▎      | 1/3 [15:27\u003c30:55, 927.74s/it]\rLoading checkpoint shards:  67%|██████▋   | 2/3 [15:32\u003c06:25, 385.09s/it]\rLoading checkpoint shards: 100%|██████████| 3/3 [15:37\u003c00:00, 211.34s/it]\rLoading checkpoint shards: 100%|██████████| 3/3 [15:37\u003c00:00, 312.52s/it]\n"}
+,{"stream_name":"stdout","time":6382.729756144,"data":"[ 6114.3s] time limit reached; stopping cleanly\n"}
+,{"stream_name":"stdout","time":6382.755169067,"data":"[ 6114.3s] done\n"}
+,{"stream_name":"stdout","time":6385.423361157,"data":"[boot   6384s] exit 0\n"}
+,{"stream_name":"stderr","time":6387.59884492,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6387.598881336,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6387.848391881,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6387.848419797,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6388.769833829,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6389.339787949,"data":"[NbConvertApp] Writing 382483 bytes to __results__.html\n"}
+]

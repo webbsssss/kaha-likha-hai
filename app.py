@@ -3,9 +3,9 @@
     python app.py --live            # GPU: Patram 1.5 reads your PDF or phone photos and answers, citing the page
     python app.py                   # CPU: search the 7 sample policies with Patram's saved page readings
 
-The CPU mode is what runs on the free Hugging Face Space. It uses Patram's page cards and answers recorded on a
-GPU (results/), searches them with BM25 (and Param2-Embedding when its vectors are present), and shows the page.
-It never invents an answer: for a new question it shows the pages and what Patram read on them.
+The CPU mode needs no GPU. It uses Patram's page cards and answers recorded on a GPU (results/), searches them
+with BM25 (and Param2-Embedding when its vectors are present), and shows the page. For a question outside the
+evaluation set it shows the closest pages and what Patram read on them, not a made-up answer.
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ EXAMPLES = [
 ]
 
 
-# ------------------------------------------------------------------------------------------- offline (CPU) mode
+# offline (CPU) mode
 @lru_cache(maxsize=1)
 def offline_data():
     manifest = json.loads((ROOT / "data" / "corpus.json").read_text(encoding="utf-8"))
@@ -114,7 +114,7 @@ def offline_ask(question: str, product: str):
     pool = {pid: t for pid, t in cards.items() if pid.split("#")[0] in docs}
     if not pool:
         return "Patram's page readings for this policy are not loaded yet.", None, ""
-    # Same question as one we evaluated? Then show Patram's recorded answer for it.
+    # A question from the evaluation set: show Patram's recorded answer.
     norm = question.strip().lower()
     match = next((q for q in qs if q["product"] == product and norm in (q["question_en"].lower(), q["question_hi"])),
                  None)
@@ -150,7 +150,7 @@ def offline_ask(question: str, product: str):
     return html, page_image(best), "Search over Patram's saved page readings (BM25)"
 
 
-# ------------------------------------------------------------------------------------------- live (GPU) mode
+# live (GPU) mode
 PIPE = None
 
 
@@ -193,7 +193,7 @@ def live_ask(question):
                                    f"in {r['seconds']} s"
 
 
-# ------------------------------------------------------------------------------------------- UI
+# UI
 def build(live: bool):
     names, *_ = offline_data()
     products = sorted(set(names.values()))

@@ -109,7 +109,8 @@ Examples with pages: `python scripts/failures.py`.
 <!-- /RESULTS -->"""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     real_bullet = (f"\n- On **real phone photos** of a printed policy ({h['real_ocr_pages']} pages, {h['real_n']} questions), Patram "
-                   f"reading the photo answers {h['img_real_correct']} correctly vs {h['ocr_real_correct']} with OCR text."
+                   f"reading the photo answers {h['img_real_correct']} correctly vs {h['ocr_real_correct']} with OCR text "
+                   f"({h['real_diff']}; a small check)."
                    if h.get("img_real_correct") else "")
     glance = f"""<!-- GLANCE -->
 **At a glance** (281 pages of 7 real policies, 77 questions in Hindi and English, phone photos simulated):

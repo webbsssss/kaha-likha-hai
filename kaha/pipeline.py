@@ -51,7 +51,7 @@ NUM_MASK = re.compile(r"(Rs\.?\s?[\d,]+(?:/-)?|₹\s?[\d,]+|\d[\d,]*(?:\.\d+)?\s
 @dataclass
 class Page:
     page_id: str
-    image: object                 # PIL image
+    image: object
     text: str = ""                # page text for search: PDF text layer, or classic OCR of a photo
     card: str = ""                # Patram 1.5's reading of the page (OCR 3.0 card)
 
@@ -75,7 +75,7 @@ class Pipeline:
         self.lib = Library()
         self.source_pdf: str | None = None
 
-    # ------------------------------------------------------------------ loading
+    # loading
     @classmethod
     def load(cls, patram_path: str | None = None, param2_path: str | None = None,
              indic_en_path: str | None = None, en_indic_path: str | None = None, translate: bool = True):
@@ -116,7 +116,7 @@ class Pipeline:
                                device=roomiest())
         return cls(patram, proc, embedder, emb_tok, to_en, to_hi)
 
-    # ------------------------------------------------------------------ Patram calls
+    # Patram calls
     def _generate(self, prompt: str, images: list, max_new_tokens: int) -> str:
         import torch
 
@@ -132,7 +132,7 @@ class Pipeline:
     def read_card(self, image) -> str:
         return self._generate(CARD_PROMPT, [image], 1024)
 
-    # ------------------------------------------------------------------ indexing
+    # indexing
     def _embed(self, texts: list[str], query: bool):
         import numpy as np
         import torch
@@ -203,7 +203,7 @@ class Pipeline:
             layers = None
         return self.add_images(images, name, texts=layers)
 
-    # ------------------------------------------------------------------ answering
+    # answering
     def search(self, question_en: str, question_raw: str, k: int = 3) -> list[Page]:
         import numpy as np
 

@@ -1,0 +1,7 @@
+{
+  "card/real": {
+    "reads": 22,
+    "seconds_per_read": 17.73,
+    "new_tokens_per_read": 160.8
+  }
+}

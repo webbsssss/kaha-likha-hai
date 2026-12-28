@@ -66,7 +66,7 @@ def main() -> None:
                             "top5": {q["qid"]: ranks[q["qid"]][:5] for q in qs}}
             print(f"{reader:22} {cond:6} {mode:10} {cover:6.0%}  " + " ".join(f"{fmt(mean_ci(m[k])):>20}"
                                                                          for k in ("R@1", "R@3", "R@5", "MRR@10")))
-    # Paired differences that answer the research question directly.
+    # Paired differences on the same questions.
     pairs = [("patram_card|photo|my_policy", "rapidocr|photo|my_policy"),
              ("patram_card|photo|library", "rapidocr|photo|library"),
              ("patram_card|clean|my_policy", "text_layer|clean|my_policy"),

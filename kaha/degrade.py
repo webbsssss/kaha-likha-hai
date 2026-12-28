@@ -27,14 +27,14 @@ def phone_photo(rgb: np.ndarray, doc_id: str, page: int, long_side: int = 1400, 
     rng = _rng(doc_id, page)
     h, w = rgb.shape[:2]
 
-    # 1. Put the sheet on a table: pad with a table colour.
+    # Put the sheet on a table: pad with a table colour.
     pad = int(0.07 * max(h, w))
     table = np.array([rng.integers(70, 110), rng.integers(60, 95), rng.integers(45, 80)], dtype=np.uint8)
     canvas = np.empty((h + 2 * pad, w + 2 * pad, 3), dtype=np.uint8)
     canvas[:] = table
     canvas[pad:pad + h, pad:pad + w] = rgb
 
-    # 2. Tilted camera: move each corner of the sheet by up to 3.5% of the page size.
+    # Tilted camera: move each corner of the sheet by up to 3.5% of the page size.
     H, W = canvas.shape[:2]
     src = np.float32([[pad, pad], [pad + w, pad], [pad + w, pad + h], [pad, pad + h]])
     jitter = rng.uniform(-0.035, 0.035, size=(4, 2)) * np.float32([w, h])
@@ -43,7 +43,7 @@ def phone_photo(rgb: np.ndarray, doc_id: str, page: int, long_side: int = 1400, 
     warped = cv2.warpPerspective(canvas, M, (W, H), flags=cv2.INTER_LINEAR,
                                  borderMode=cv2.BORDER_CONSTANT, borderValue=table.tolist())
 
-    # 3. Uneven light: a gradient across the page plus one soft shadow.
+    # Uneven light: a gradient across the page plus one soft shadow.
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     angle = rng.uniform(0, 2 * np.pi)
     grad = (np.cos(angle) * xx / W + np.sin(angle) * yy / H)
@@ -54,14 +54,14 @@ def phone_photo(rgb: np.ndarray, doc_id: str, page: int, long_side: int = 1400, 
     shadow = 1.0 - rng.uniform(0.12, 0.25) * np.exp(-(((xx - cx) / sx) ** 2 + ((yy - cy) / sy) ** 2))
     lit = warped.astype(np.float32) * (light * shadow)[..., None]
 
-    # 4. Soft focus and sensor noise.
+    # Soft focus and sensor noise.
     sigma = float(rng.uniform(0.6, 1.2))
     lit = cv2.GaussianBlur(lit, (0, 0), sigma)
     noise_sd = float(rng.uniform(2.0, 5.0))
     lit = lit + rng.normal(0, noise_sd, size=lit.shape).astype(np.float32)
     out = np.clip(lit, 0, 255).astype(np.uint8)
 
-    # 5. Messaging-app size and compression.
+    # Messaging-app size and compression.
     scale = long_side / max(out.shape[:2])
     if scale < 1:
         out = cv2.resize(out, (int(out.shape[1] * scale), int(out.shape[0] * scale)), interpolation=cv2.INTER_AREA)

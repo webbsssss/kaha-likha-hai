@@ -144,7 +144,7 @@ def main() -> None:
     img, _ = highlight(ROOT / "data" / "pdfs" / "hdfc_arogya_sanjeevani_pw.pdf", 8,
                        "The Company shall indemnify medical expenses incurred for treatment of Cataract, subject to a "
                        "limit of 25% of Sum Insured or Rs.40,000/-, whichever is lower, per each eye in one policy year.")
-    # The Hindi answer shown must be the system's own output (IndicTrans2 in the live pipeline test), not ours.
+    # The Hindi answer shown is the system's own output (IndicTrans2), never typed in by hand.
     pt = ROOT / "results" / "kaggle" / "kaha-pipeline-test" / "pipeline_test.json"
     hindi_answer, note_src = None, "Recorded Patram 1.5 answer"
     live = ROOT / "docs" / "judge_test" / "live_answers.json"

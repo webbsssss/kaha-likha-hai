@@ -1,4 +1,4 @@
-"""Trust check: is Patram's answer really written on the page it cites? (the check the app shows as a badge)
+"""Trust check: is Patram's answer written on the page it cites? The app shows the result as a badge.
 
     python scripts/trust_check.py
 

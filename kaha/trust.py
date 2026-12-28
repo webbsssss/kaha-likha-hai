@@ -1,4 +1,4 @@
-"""Is an answer really written on the page it cites? Checks that need no extra model call.
+"""Check that an answer is written on the page it cites, without another model call.
 
 Digital PDF (exact text layer): Patram's quote must be on the page and every number in the answer must be on it.
 Photo (no text layer, only OCR + Patram's card): every number in the answer must be on the page; an answer without
