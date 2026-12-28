@@ -1,0 +1,12 @@
+{
+  "markdown/photo": {
+    "reads": 62,
+    "seconds_per_read": 41.58,
+    "new_tokens_per_read": 669.3
+  },
+  "markdown/clean": {
+    "reads": 62,
+    "seconds_per_read": 44.77,
+    "new_tokens_per_read": 670.7
+  }
+}

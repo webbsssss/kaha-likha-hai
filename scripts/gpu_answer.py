@@ -168,6 +168,29 @@ def rankings(texts, qs, mq, translations, emb, search_mod, out: Path) -> dict:
                         order = []
                     hyb = search_mod.rrf([r for r in (bm_rank, order) if r])[:50]
                     res[f"{key}|{qkey}"] = {"bm25": bm_rank[:10], "dense": order[:10], "hybrid": hyb[:10]}
+    # Fused index: BM25 over Patram's card + the page's OCR (photo) or text layer (clean), Param2 on the same text.
+    for cond, base in (("photo", "rapidocr"), ("clean", "text_layer")):
+        cards = texts.get(("patram_card", cond), {})
+        base_t = texts.get((base, cond), {})
+        bkey = f"{base}|{cond}"
+        if not cards or bkey not in page_ids:
+            continue
+        joined = {i: cards.get(i, "") + "\n" + base_t.get(i, "") for i in base_t}
+        bm = search_mod.BM25(joined)
+        ids = page_ids[bkey]
+        P = page_vecs[bkey].astype(np.float32)
+        for q in qs:
+            allowed = {i for i in ids if i.split("#")[0] in q["docs"]}
+            for lang, text in (("en", q["question_en"]), ("hi", q["question_hi"]),
+                               ("hi2en", translations.get(q["qid"], ""))):
+                qkey = f"{q['qid']}|{lang}|my_policy"
+                if not text or qkey not in qindex:
+                    continue
+                bm_rank = bm.rank(text, allowed)[:50] if search_mod.tokenize(text) else []
+                s = P @ qvecs[qindex[qkey]].astype(np.float32)
+                order = [ids[j] for j in np.argsort(-s) if ids[j] in allowed][:50]
+                hyb = search_mod.rrf([r for r in (bm_rank, order) if r])[:50]
+                res[f"fused|{cond}|{qkey}"] = {"bm25": bm_rank[:10], "dense": order[:10], "hybrid": hyb[:10]}
     dst.write_text(json.dumps(res), encoding="utf-8")
     log(f"wrote {len(res)} rankings")
     return res
@@ -207,6 +230,14 @@ def answer_jobs(qs, mq, translations, ranks):
         if translations.get(q["qid"]):
             jobs.append((f"{q['qid']}|P1|photo|hi2en", "P1", "photo", translations[q["qid"]], what,
                          f"patram_card|photo|{q['qid']}|hi2en|my_policy", None))
+        # Same pages for both readers (fused search), so only the way of reading differs.
+        jobs.append((f"{q['qid']}|F1|photo|en", "P1", "photo", q["question_en"], what,
+                     f"fused|photo|{q['qid']}|en|my_policy", None))
+        jobs.append((f"{q['qid']}|F2|photo|en", "P2", "photo", q["question_en"], what,
+                     f"fused|photo|{q['qid']}|en|my_policy", ("rapidocr", "photo")))
+        if translations.get(q["qid"]):
+            jobs.append((f"{q['qid']}|F1|photo|hi2en", "P1", "photo", translations[q["qid"]], what,
+                         f"fused|photo|{q['qid']}|hi2en|my_policy", None))
     for q in mq:
         what = "a document"
         jobs.append((f"{q['qid']}|P1|mmlb|en", "P1", "mmlb", q["question"], what,

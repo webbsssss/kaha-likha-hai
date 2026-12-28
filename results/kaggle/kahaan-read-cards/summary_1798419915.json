@@ -1,0 +1,12 @@
+{
+  "card/clean": {
+    "reads": 281,
+    "seconds_per_read": 19.74,
+    "new_tokens_per_read": 187.1
+  },
+  "card/photo": {
+    "reads": 281,
+    "seconds_per_read": 19.59,
+    "new_tokens_per_read": 187.1
+  }
+}

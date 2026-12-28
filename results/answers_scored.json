@@ -1,4 +1,1002 @@
 {
- "table": {},
- "detail": []
+ "table": {
+  "MMLongBench|P1|mmlb|en": {
+   "correct": [
+    0.38636363636363635,
+    0.25,
+    0.5227272727272727
+   ],
+   "cited_ok": [
+    0.5227272727272727,
+    0.38636363636363635,
+    0.6590909090909091
+   ],
+   "retrieved_gold": [
+    0.6363636363636364,
+    0.5,
+    0.7727272727272727
+   ],
+   "false_abstain": [
+    0.1590909090909091,
+    0.06818181818181818,
+    0.2727272727272727
+   ],
+   "silent_error": [
+    0.4406779661016949,
+    0.3220338983050847,
+    0.576271186440678
+   ],
+   "abstain_ok": [
+    0.6,
+    0.3333333333333333,
+    0.8666666666666667
+   ],
+   "seconds": 19.984915254237286,
+   "n": 59
+  }
+ },
+ "detail": [
+  {
+   "job": "MM001|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "John W. Sanders III, CAPT, MC, USN",
+   "cited": "mmlb_0b854773#p2",
+   "gold": [
+    "mmlb_0b854773#p2"
+   ],
+   "top_pages": [
+    "mmlb_0b854773#p12",
+    "mmlb_0b854773#p2",
+    "mmlb_0b854773#p15"
+   ]
+  },
+  {
+   "job": "MM002|P1|mmlb|en",
+   "answerable": false,
+   "correct": false,
+   "abstained": false,
+   "answer": "Capt. John W. Sanders",
+   "cited": "mmlb_0b854773#p1",
+   "gold": [],
+   "top_pages": [
+    "mmlb_0b854773#p12",
+    "mmlb_0b854773#p2",
+    "mmlb_0b854773#p1"
+   ]
+  },
+  {
+   "job": "MM003|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rear Adm. (Ret.) Tim Ziemer",
+   "cited": "mmlb_0b854773#p1",
+   "gold": [
+    "mmlb_0b854773#p1"
+   ],
+   "top_pages": [
+    "mmlb_0b854773#p1",
+    "mmlb_0b854773#p4",
+    "mmlb_0b854773#p12"
+   ]
+  },
+  {
+   "job": "MM004|P1|mmlb|en",
+   "answerable": false,
+   "correct": false,
+   "abstained": false,
+   "answer": "Rear Adm. (Ret.) Tim Ziemer",
+   "cited": "mmlb_0b854773#p1",
+   "gold": [],
+   "top_pages": [
+    "mmlb_0b854773#p1",
+    "mmlb_0b854773#p4",
+    "mmlb_0b854773#p15"
+   ]
+  },
+  {
+   "job": "MM005|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Dr. Walter Gwenigale, Dr. Fatorma Bolay, U.S. Marine Col. Vernon Graham",
+   "cited": "mmlb_0b854773#p7",
+   "gold": [
+    "mmlb_0b854773#p7"
+   ],
+   "top_pages": [
+    "mmlb_0b854773#p7",
+    "mmlb_0b854773#p1",
+    "mmlb_0b854773#p3"
+   ]
+  },
+  {
+   "job": "MM006|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "1",
+   "cited": "mmlb_0b854773#p5",
+   "gold": [
+    "mmlb_0b854773#p14",
+    "mmlb_0b854773#p15",
+    "mmlb_0b854773#p2",
+    "mmlb_0b854773#p4",
+    "mmlb_0b854773#p5"
+   ],
+   "top_pages": [
+    "mmlb_0b854773#p5",
+    "mmlb_0b854773#p6",
+    "mmlb_0b854773#p4"
+   ]
+  },
+  {
+   "job": "MM007|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "1",
+   "cited": "mmlb_0b854773#p6",
+   "gold": [
+    "mmlb_0b854773#p9"
+   ],
+   "top_pages": [
+    "mmlb_0b854773#p6",
+    "mmlb_0b854773#p5",
+    "mmlb_0b854773#p16"
+   ]
+  },
+  {
+   "job": "MM008|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "4",
+   "cited": "mmlb_f8d3a162#p15",
+   "gold": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p16"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p17",
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p1"
+   ]
+  },
+  {
+   "job": "MM009|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "2",
+   "cited": "mmlb_f8d3a162#p15",
+   "gold": [
+    "mmlb_f8d3a162#p4",
+    "mmlb_f8d3a162#p5",
+    "mmlb_f8d3a162#p6"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p11",
+    "mmlb_f8d3a162#p6"
+   ]
+  },
+  {
+   "job": "MM010|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Florida Department of Health",
+   "cited": "mmlb_e79deb02#p2",
+   "gold": [
+    "mmlb_e79deb02#p2"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p16",
+    "mmlb_e79deb02#p5"
+   ]
+  },
+  {
+   "job": "MM011|P1|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p2",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p5",
+    "mmlb_e79deb02#p6"
+   ]
+  },
+  {
+   "job": "MM012|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "May 2016",
+   "cited": "mmlb_e79deb02#p2",
+   "gold": [
+    "mmlb_e79deb02#p5"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p6"
+   ]
+  },
+  {
+   "job": "MM013|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "By December 31, 2018, reduce the average time to issue a facility license from 60 days (2015) to 45 days.",
+   "cited": "mmlb_e79deb02#p6",
+   "gold": [
+    "mmlb_e79deb02#p5"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p6",
+    "mmlb_e79deb02#p5",
+    "mmlb_e79deb02#p16"
+   ]
+  },
+  {
+   "job": "MM014|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Rick Scott",
+   "cited": "mmlb_e79deb02#p1",
+   "gold": [
+    "mmlb_e79deb02#p1"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p1",
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p9"
+   ]
+  },
+  {
+   "job": "MM015|P1|mmlb|en",
+   "answerable": false,
+   "correct": false,
+   "abstained": false,
+   "answer": "Rick Scott",
+   "cited": "mmlb_e79deb02#p1",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p1",
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p9"
+   ]
+  },
+  {
+   "job": "MM016|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "3",
+   "cited": "mmlb_e79deb02#p2",
+   "gold": [
+    "mmlb_e79deb02#p1"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p6",
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p5"
+   ]
+  },
+  {
+   "job": "MM017|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p3",
+   "gold": [
+    "mmlb_e79deb02#p4"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p16",
+    "mmlb_e79deb02#p6"
+   ]
+  },
+  {
+   "job": "MM018|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p3",
+   "gold": [
+    "mmlb_e79deb02#p12"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p17",
+    "mmlb_e79deb02#p2"
+   ]
+  },
+  {
+   "job": "MM019|P1|mmlb|en",
+   "answerable": false,
+   "correct": false,
+   "abstained": false,
+   "answer": "SWOT Analysis",
+   "cited": "mmlb_e79deb02#p3",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p13",
+    "mmlb_e79deb02#p17"
+   ]
+  },
+  {
+   "job": "MM020|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "LONG, HEALTHY LIFE",
+   "cited": "mmlb_e79deb02#p5",
+   "gold": [
+    "mmlb_e79deb02#p5"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p6",
+    "mmlb_e79deb02#p16",
+    "mmlb_e79deb02#p5"
+   ]
+  },
+  {
+   "job": "MM021|P1|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p6",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p6",
+    "mmlb_e79deb02#p17",
+    "mmlb_e79deb02#p3"
+   ]
+  },
+  {
+   "job": "MM022|P1|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p2",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p17",
+    "mmlb_e79deb02#p4",
+    "mmlb_e79deb02#p2"
+   ]
+  },
+  {
+   "job": "MM023|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "28",
+   "cited": "mmlb_e79deb02#p13",
+   "gold": [
+    "mmlb_e79deb02#p13",
+    "mmlb_e79deb02#p14"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p13",
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p16"
+   ]
+  },
+  {
+   "job": "MM024|P1|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_e79deb02#p13",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p13",
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p11"
+   ]
+  },
+  {
+   "job": "MM025|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "5",
+   "cited": "mmlb_e79deb02#p3",
+   "gold": [
+    "mmlb_e79deb02#p11",
+    "mmlb_e79deb02#p13",
+    "mmlb_e79deb02#p16",
+    "mmlb_e79deb02#p17",
+    "mmlb_e79deb02#p7"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p3",
+    "mmlb_e79deb02#p2",
+    "mmlb_e79deb02#p11"
+   ]
+  },
+  {
+   "job": "MM026|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "8",
+   "cited": "mmlb_e79deb02#p7",
+   "gold": [
+    "mmlb_e79deb02#p7",
+    "mmlb_e79deb02#p9"
+   ],
+   "top_pages": [
+    "mmlb_e79deb02#p11",
+    "mmlb_e79deb02#p7",
+    "mmlb_e79deb02#p9"
+   ]
+  },
+  {
+   "job": "MM027|P1|mmlb|en",
+   "answerable": false,
+   "correct": false,
+   "abstained": false,
+   "answer": "4",
+   "cited": "mmlb_e79deb02#p7",
+   "gold": [],
+   "top_pages": [
+    "mmlb_e79deb02#p11",
+    "mmlb_e79deb02#p7",
+    "mmlb_e79deb02#p9"
+   ]
+  },
+  {
+   "job": "MM028|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "2021-02-08",
+   "cited": "mmlb_a5879805#p14",
+   "gold": [
+    "mmlb_a5879805#p14"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p3",
+    "mmlb_a5879805#p14",
+    "mmlb_a5879805#p11"
+   ]
+  },
+  {
+   "job": "MM029|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "3",
+   "cited": "mmlb_a5879805#p14",
+   "gold": [],
+   "top_pages": [
+    "mmlb_a5879805#p14",
+    "mmlb_a5879805#p5",
+    "mmlb_a5879805#p4"
+   ]
+  },
+  {
+   "job": "MM030|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "514-312-0292",
+   "cited": "mmlb_a5879805#p14",
+   "gold": [
+    "mmlb_a5879805#p14"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p14",
+    "mmlb_a5879805#p15",
+    "mmlb_a5879805#p10"
+   ]
+  },
+  {
+   "job": "MM031|P1|mmlb|en",
+   "answerable": false,
+   "correct": false,
+   "abstained": false,
+   "answer": "514-312-0292",
+   "cited": "mmlb_a5879805#p14",
+   "gold": [],
+   "top_pages": [
+    "mmlb_a5879805#p14",
+    "mmlb_a5879805#p15",
+    "mmlb_a5879805#p3"
+   ]
+  },
+  {
+   "job": "MM032|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "SUPERIOR COURT",
+   "cited": "mmlb_a5879805#p1",
+   "gold": [
+    "mmlb_a5879805#p1"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p3",
+    "mmlb_a5879805#p1",
+    "mmlb_a5879805#p4"
+   ]
+  },
+  {
+   "job": "MM033|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "lnahmiash@infavocats.com",
+   "cited": "mmlb_a5879805#p14",
+   "gold": [
+    "mmlb_a5879805#p14"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p14",
+    "mmlb_a5879805#p15",
+    "mmlb_a5879805#p1"
+   ]
+  },
+  {
+   "job": "MM034|P1|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_a5879805#p14",
+   "gold": [
+    "mmlb_a5879805#p2"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p2",
+    "mmlb_a5879805#p14",
+    "mmlb_a5879805#p4"
+   ]
+  },
+  {
+   "job": "MM035|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "12",
+   "cited": "mmlb_a5879805#p4",
+   "gold": [
+    "mmlb_a5879805#p1",
+    "mmlb_a5879805#p10",
+    "mmlb_a5879805#p11",
+    "mmlb_a5879805#p12",
+    "mmlb_a5879805#p2",
+    "mmlb_a5879805#p3",
+    "mmlb_a5879805#p4",
+    "mmlb_a5879805#p5",
+    "mmlb_a5879805#p6",
+    "mmlb_a5879805#p9"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p4",
+    "mmlb_a5879805#p3",
+    "mmlb_a5879805#p5"
+   ]
+  },
+  {
+   "job": "MM036|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "P-5, P-6, P-7, P-8, P-9, P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17, P-18, P-19, P-20, P-21, P-22, P-23, P-24, P-25, P-26",
+   "cited": "mmlb_a5879805#p3",
+   "gold": [],
+   "top_pages": [
+    "mmlb_a5879805#p3",
+    "mmlb_a5879805#p2",
+    "mmlb_a5879805#p4"
+   ]
+  },
+  {
+   "job": "MM037|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "2",
+   "cited": null,
+   "gold": [
+    "mmlb_a5879805#p1",
+    "mmlb_a5879805#p10",
+    "mmlb_a5879805#p2",
+    "mmlb_a5879805#p3"
+   ],
+   "top_pages": [
+    "mmlb_a5879805#p3",
+    "mmlb_a5879805#p2",
+    "mmlb_a5879805#p4"
+   ]
+  },
+  {
+   "job": "MM038|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p3",
+   "gold": [
+    "mmlb_3276a5b9#p16"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p3",
+    "mmlb_3276a5b9#p1",
+    "mmlb_3276a5b9#p7"
+   ]
+  },
+  {
+   "job": "MM039|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p5",
+   "gold": [
+    "mmlb_3276a5b9#p11"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p5",
+    "mmlb_3276a5b9#p1",
+    "mmlb_3276a5b9#p3"
+   ]
+  },
+  {
+   "job": "MM040|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p4",
+   "gold": [
+    "mmlb_3276a5b9#p15"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p4",
+    "mmlb_3276a5b9#p3",
+    "mmlb_3276a5b9#p1"
+   ]
+  },
+  {
+   "job": "MM041|P1|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p3",
+   "gold": [
+    "mmlb_3276a5b9#p10"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p3",
+    "mmlb_3276a5b9#p4",
+    "mmlb_3276a5b9#p1"
+   ]
+  },
+  {
+   "job": "MM042|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_3276a5b9#p5",
+   "gold": [
+    "mmlb_3276a5b9#p13",
+    "mmlb_3276a5b9#p14"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p5",
+    "mmlb_3276a5b9#p3",
+    "mmlb_3276a5b9#p6"
+   ]
+  },
+  {
+   "job": "MM043|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": 19.0,
+   "cited": "mmlb_3276a5b9#p15",
+   "gold": [
+    "mmlb_3276a5b9#p15",
+    "mmlb_3276a5b9#p16"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p15",
+    "mmlb_3276a5b9#p16",
+    "mmlb_3276a5b9#p5"
+   ]
+  },
+  {
+   "job": "MM044|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "blue, black",
+   "cited": "mmlb_3276a5b9#p4",
+   "gold": [],
+   "top_pages": [
+    "mmlb_3276a5b9#p4",
+    "mmlb_3276a5b9#p7",
+    "mmlb_3276a5b9#p5"
+   ]
+  },
+  {
+   "job": "MM045|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "1",
+   "cited": "mmlb_3276a5b9#p15",
+   "gold": [
+    "mmlb_3276a5b9#p15",
+    "mmlb_3276a5b9#p16"
+   ],
+   "top_pages": [
+    "mmlb_3276a5b9#p15",
+    "mmlb_3276a5b9#p16",
+    "mmlb_3276a5b9#p5"
+   ]
+  },
+  {
+   "job": "MM046|P1|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_7c3f6204#p8",
+   "gold": [],
+   "top_pages": [
+    "mmlb_7c3f6204#p8",
+    "mmlb_7c3f6204#p15",
+    "mmlb_7c3f6204#p4"
+   ]
+  },
+  {
+   "job": "MM047|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "2012 WL 3860732",
+   "cited": "mmlb_7c3f6204#p13",
+   "gold": [
+    "mmlb_7c3f6204#p1"
+   ],
+   "top_pages": [
+    "mmlb_7c3f6204#p13",
+    "mmlb_7c3f6204#p5",
+    "mmlb_7c3f6204#p4"
+   ]
+  },
+  {
+   "job": "MM048|P1|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_7c3f6204#p5",
+   "gold": [
+    "mmlb_7c3f6204#p1"
+   ],
+   "top_pages": [
+    "mmlb_7c3f6204#p5",
+    "mmlb_7c3f6204#p15",
+    "mmlb_7c3f6204#p12"
+   ]
+  },
+  {
+   "job": "MM049|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "2012 WL 3860732 (Del.Super.)",
+   "cited": "mmlb_7c3f6204#p13",
+   "gold": [
+    "mmlb_7c3f6204#p13",
+    "mmlb_7c3f6204#p14"
+   ],
+   "top_pages": [
+    "mmlb_7c3f6204#p10",
+    "mmlb_7c3f6204#p6",
+    "mmlb_7c3f6204#p13"
+   ]
+  },
+  {
+   "job": "MM050|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "one",
+   "cited": "mmlb_7c3f6204#p15",
+   "gold": [
+    "mmlb_7c3f6204#p1",
+    "mmlb_7c3f6204#p10",
+    "mmlb_7c3f6204#p11",
+    "mmlb_7c3f6204#p12",
+    "mmlb_7c3f6204#p13",
+    "mmlb_7c3f6204#p14",
+    "mmlb_7c3f6204#p15",
+    "mmlb_7c3f6204#p2",
+    "mmlb_7c3f6204#p3",
+    "mmlb_7c3f6204#p4",
+    "mmlb_7c3f6204#p5",
+    "mmlb_7c3f6204#p6",
+    "mmlb_7c3f6204#p7",
+    "mmlb_7c3f6204#p8",
+    "mmlb_7c3f6204#p9"
+   ],
+   "top_pages": [
+    "mmlb_7c3f6204#p15",
+    "mmlb_7c3f6204#p5",
+    "mmlb_7c3f6204#p1"
+   ]
+  },
+  {
+   "job": "MM051|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "Hanson",
+   "cited": "mmlb_7c3f6204#p11",
+   "gold": [
+    "mmlb_7c3f6204#p1"
+   ],
+   "top_pages": [
+    "mmlb_7c3f6204#p11",
+    "mmlb_7c3f6204#p5",
+    "mmlb_7c3f6204#p13"
+   ]
+  },
+  {
+   "job": "MM052|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": 1,
+   "cited": "mmlb_f8d3a162#p11",
+   "gold": [
+    "mmlb_f8d3a162#p1"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p11",
+    "mmlb_f8d3a162#p13",
+    "mmlb_f8d3a162#p5"
+   ]
+  },
+  {
+   "job": "MM053|P1|mmlb|en",
+   "answerable": false,
+   "correct": true,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_f8d3a162#p12",
+   "gold": [],
+   "top_pages": [
+    "mmlb_f8d3a162#p12",
+    "mmlb_f8d3a162#p3",
+    "mmlb_f8d3a162#p8"
+   ]
+  },
+  {
+   "job": "MM054|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "INTERVIEW",
+   "cited": "mmlb_f8d3a162#p16",
+   "gold": [
+    "mmlb_f8d3a162#p16"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p16",
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p7"
+   ]
+  },
+  {
+   "job": "MM055|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": true,
+   "answer": "NOT_FOUND",
+   "cited": "mmlb_f8d3a162#p15",
+   "gold": [
+    "mmlb_f8d3a162#p1",
+    "mmlb_f8d3a162#p2"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p5",
+    "mmlb_f8d3a162#p7"
+   ]
+  },
+  {
+   "job": "MM056|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Discrimination in the Workplace Continues",
+   "cited": "mmlb_f8d3a162#p15",
+   "gold": [
+    "mmlb_f8d3a162#p7"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p7",
+    "mmlb_f8d3a162#p12"
+   ]
+  },
+  {
+   "job": "MM057|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "3",
+   "cited": "mmlb_f8d3a162#p15",
+   "gold": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p3",
+    "mmlb_f8d3a162#p4",
+    "mmlb_f8d3a162#p7"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p7",
+    "mmlb_f8d3a162#p14"
+   ]
+  },
+  {
+   "job": "MM058|P1|mmlb|en",
+   "answerable": true,
+   "correct": false,
+   "abstained": false,
+   "answer": "3",
+   "cited": "mmlb_f8d3a162#p7",
+   "gold": [
+    "mmlb_f8d3a162#p6",
+    "mmlb_f8d3a162#p7"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p3",
+    "mmlb_f8d3a162#p6",
+    "mmlb_f8d3a162#p7"
+   ]
+  },
+  {
+   "job": "MM059|P1|mmlb|en",
+   "answerable": true,
+   "correct": true,
+   "abstained": false,
+   "answer": "Using Financial Information and Accounting",
+   "cited": "mmlb_f8d3a162#p10",
+   "gold": [
+    "mmlb_f8d3a162#p10"
+   ],
+   "top_pages": [
+    "mmlb_f8d3a162#p15",
+    "mmlb_f8d3a162#p10",
+    "mmlb_f8d3a162#p8"
+   ]
+  }
+ ]
 }

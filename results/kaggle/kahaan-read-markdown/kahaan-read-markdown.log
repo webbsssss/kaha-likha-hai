@@ -1,0 +1,35 @@
+[{"stream_name":"stdout","time":1.442634228,"data":"[boot      0s] python 3.13.16\n"}
+,{"stream_name":"stdout","time":1.482991398,"data":"name, memory.total [MiB], driver_version\n"}
+,{"stream_name":"stdout","time":1.483017293,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":1.483022392,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":1.483026685,"data":"\n"}
+,{"stream_name":"stdout","time":15.757775881,"data":"[boot     14s] inputs: /kaggle/input/datasets/weebss/kahaan-inputs/pages | /kaggle/input/datasets/weebss/kahaan-inputs/patram_small\n"}
+,{"stream_name":"stdout","time":89.197162874,"data":"[boot     88s] model-00001-of-00003.safetensors 5.35 GB ok\n"}
+,{"stream_name":"stdout","time":89.97757439,"data":"[boot     89s] model-00002-of-00003.safetensors 5.36 GB ok\n"}
+,{"stream_name":"stdout","time":89.977607249,"data":"[boot     89s] model-00003-of-00003.safetensors 4.81 GB ok\n"}
+,{"stream_name":"stdout","time":346.571245714,"data":"[boot    345s] pip install exit 0 \n"}
+,{"stream_name":"stdout","time":346.571908706,"data":"[boot    345s] starting reader\n"}
+,{"stream_name":"stdout","time":354.099767914,"data":"[    7.3s] torch 2.10.0+cu128, transformers 4.57.6, gpus ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":383.778851962,"data":"Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.\n"}
+,{"stream_name":"stderr","time":445.443331701,"data":"\rLoading checkpoint shards:   0%|          | 0/3 [00:00\u003c?, ?it/s]\rLoading checkpoint shards:  33%|███▎      | 1/3 [00:20\u003c00:40, 20.22s/it]\rLoading checkpoint shards:  67%|██████▋   | 2/3 [00:40\u003c00:20, 20.51s/it]\rLoading checkpoint shards: 100%|██████████| 3/3 [01:00\u003c00:00, 19.87s/it]\rLoading checkpoint shards: 100%|██████████| 3/3 [01:00\u003c00:00, 20.01s/it]\n"}
+,{"stream_name":"stdout","time":445.950752979,"data":"[   99.1s] model loaded as float16; GiB per GPU [6.8, 7.66]\n"}
+,{"stream_name":"stdout","time":465.814696796,"data":"[  119.0s] markdown/photo: 62 to read in 3 size groups\n"}
+,{"stream_name":"stderr","time":467.299669406,"data":"The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stdout","time":606.608970033,"data":"[  259.8s] 3 reads done; last batch 3 x markdown/photo (1040, 1400): 140.8s\n"}
+,{"stream_name":"stdout","time":732.281137894,"data":"[  385.5s] 6 reads done; last batch 3 x markdown/photo (1040, 1400): 125.7s\n"}
+,{"stream_name":"stdout","time":1350.996180742,"data":"[ 1004.2s] 21 reads done; last batch 3 x markdown/photo (1040, 1400): 143.0s\n"}
+,{"stream_name":"stdout","time":2389.660942647,"data":"[ 2042.8s] 42 reads done; last batch 3 x markdown/photo (1040, 1400): 137.5s\n"}
+,{"stream_name":"stdout","time":3043.779645685,"data":"[ 2697.0s] 62 reads done; last batch 3 x markdown/photo (1121, 1400): 102.9s\n"}
+,{"stream_name":"stdout","time":3069.866140778,"data":"[ 2723.1s] markdown/clean: 62 to read in 3 size groups\n"}
+,{"stream_name":"stdout","time":3888.174064933,"data":"[ 3541.4s] 80 reads done; last batch 3 x markdown/clean (1132, 1600): 137.9s\n"}
+,{"stream_name":"stdout","time":5028.608558324,"data":"[ 4681.8s] 101 reads done; last batch 3 x markdown/clean (1132, 1600): 183.8s\n"}
+,{"stream_name":"stdout","time":5733.203230438,"data":"[ 5386.4s] 121 reads done; last batch 3 x markdown/clean (1237, 1600): 112.9s\n"}
+,{"stream_name":"stdout","time":5845.451791465,"data":"[ 5498.6s] summary {\"markdown/photo\": {\"reads\": 62, \"seconds_per_read\": 41.58, \"new_tokens_per_read\": 669.3}, \"markdown/clean\": {\"reads\": 62, \"seconds_per_read\": 44.77, \"new_tokens_per_read\": 670.7}}\n"}
+,{"stream_name":"stdout","time":5850.370220803,"data":"[boot   5849s] reader exit 0\n"}
+,{"stream_name":"stderr","time":5852.929675908,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5852.929706623,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5853.232342279,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5853.232370707,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5854.137969564,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5854.968738414,"data":"[NbConvertApp] Writing 314683 bytes to __results__.html\n"}
+]

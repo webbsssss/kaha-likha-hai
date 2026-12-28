@@ -1,0 +1,57 @@
+[{"stream_name":"stdout","time":1.223668079,"data":"[boot      0s] python 3.13.16\n"}
+,{"stream_name":"stdout","time":1.261041412,"data":"name, memory.total [MiB], driver_version\n"}
+,{"stream_name":"stdout","time":1.2610817779999999,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":1.261087124,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":1.261091075,"data":"\n"}
+,{"stream_name":"stdout","time":2.819648861,"data":"[boot      2s] inputs: /kaggle/input/datasets/weebss/kahaan-inputs/pages | /kaggle/input/datasets/weebss/kahaan-inputs/patram_small\n"}
+,{"stream_name":"stdout","time":59.719365708,"data":"[boot     58s] model-00001-of-00003.safetensors 5.35 GB ok\n"}
+,{"stream_name":"stdout","time":121.390906691,"data":"[boot    120s] model-00002-of-00003.safetensors 5.36 GB ok\n"}
+,{"stream_name":"stdout","time":121.390946642,"data":"[boot    120s] model-00003-of-00003.safetensors 4.81 GB ok\n"}
+,{"stream_name":"stdout","time":331.947230743,"data":"[boot    331s] pip install exit 0 \n"}
+,{"stream_name":"stdout","time":331.947791447,"data":"[boot    331s] starting reader\n"}
+,{"stream_name":"stdout","time":340.382435531,"data":"[    8.2s] torch 2.10.0+cu128, transformers 4.57.6, gpus ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":368.797407976,"data":"Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.\n"}
+,{"stream_name":"stderr","time":432.501340213,"data":"\rLoading checkpoint shards:   0%|          | 0/3 [00:00\u003c?, ?it/s]\rLoading checkpoint shards:  33%|███▎      | 1/3 [00:21\u003c00:43, 21.71s/it]\rLoading checkpoint shards:  67%|██████▋   | 2/3 [00:43\u003c00:21, 21.47s/it]\rLoading checkpoint shards: 100%|██████████| 3/3 [01:02\u003c00:00, 20.39s/it]\rLoading checkpoint shards: 100%|██████████| 3/3 [01:02\u003c00:00, 20.70s/it]\n"}
+,{"stream_name":"stdout","time":432.640978773,"data":"[  100.5s] model loaded as float16; GiB per GPU [6.8, 7.66]\n"}
+,{"stream_name":"stdout","time":449.924499324,"data":"[  117.8s] card/clean: 281 to read in 3 size groups\n"}
+,{"stream_name":"stderr","time":451.119439442,"data":"The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stdout","time":478.531706097,"data":"[  146.4s] 4 reads done; last batch 4 x card/clean (1132, 1600): 28.6s\n"}
+,{"stream_name":"stdout","time":570.808041334,"data":"[  238.6s] 8 reads done; last batch 4 x card/clean (1132, 1600): 92.3s\n"}
+,{"stream_name":"stdout","time":778.225235553,"data":"[  446.1s] 20 reads done; last batch 4 x card/clean (1132, 1600): 44.5s\n"}
+,{"stream_name":"stdout","time":1045.433317101,"data":"[  713.3s] 40 reads done; last batch 4 x card/clean (1132, 1600): 48.5s\n"}
+,{"stream_name":"stdout","time":1408.515721967,"data":"[ 1076.4s] 60 reads done; last batch 4 x card/clean (1132, 1600): 82.3s\n"}
+,{"stream_name":"stdout","time":1825.881409158,"data":"[ 1493.7s] 80 reads done; last batch 4 x card/clean (1132, 1600): 204.8s\n"}
+,{"stream_name":"stdout","time":2600.443880101,"data":"[ 2268.3s] 100 reads done; last batch 4 x card/clean (1132, 1600): 204.7s\n"}
+,{"stream_name":"stdout","time":3392.674659903,"data":"[ 3060.5s] 120 reads done; last batch 4 x card/clean (1132, 1600): 82.3s\n"}
+,{"stream_name":"stdout","time":3939.065641623,"data":"[ 3606.9s] 140 reads done; last batch 4 x card/clean (1132, 1600): 126.4s\n"}
+,{"stream_name":"stdout","time":4094.208884481,"data":"[ 3762.0s] 161 reads done; last batch 4 x card/clean (875, 1236): 27.2s\n"}
+,{"stream_name":"stdout","time":4442.438640284,"data":"[ 4110.3s] 181 reads done; last batch 4 x card/clean (875, 1236): 30.4s\n"}
+,{"stream_name":"stdout","time":4617.456182458,"data":"[ 4285.3s] 201 reads done; last batch 4 x card/clean (875, 1236): 16.2s\n"}
+,{"stream_name":"stdout","time":5014.644980762,"data":"[ 4682.5s] 221 reads done; last batch 4 x card/clean (875, 1236): 21.8s\n"}
+,{"stream_name":"stdout","time":5388.548692962,"data":"[ 5056.4s] 240 reads done; last batch 4 x card/clean (1237, 1600): 23.7s\n"}
+,{"stream_name":"stdout","time":5819.520047274,"data":"[ 5487.4s] 260 reads done; last batch 4 x card/clean (1237, 1600): 56.4s\n"}
+,{"stream_name":"stdout","time":5990.425240078,"data":"[ 5658.3s] 280 reads done; last batch 4 x card/clean (1237, 1600): 24.1s\n"}
+,{"stream_name":"stdout","time":6015.055609561,"data":"[ 5682.9s] card/photo: 281 to read in 3 size groups\n"}
+,{"stream_name":"stdout","time":6388.286865029,"data":"[ 6056.1s] 301 reads done; last batch 4 x card/photo (1040, 1400): 31.8s\n"}
+,{"stream_name":"stdout","time":6623.742829162,"data":"[ 6291.6s] 321 reads done; last batch 4 x card/photo (1040, 1400): 31.1s\n"}
+,{"stream_name":"stdout","time":7296.318307978,"data":"[ 6964.2s] 341 reads done; last batch 4 x card/photo (1040, 1400): 55.5s\n"}
+,{"stream_name":"stdout","time":7763.29584953,"data":"[ 7431.1s] 361 reads done; last batch 4 x card/photo (1040, 1400): 188.0s\n"}
+,{"stream_name":"stdout","time":8255.703508109,"data":"[ 7923.5s] 381 reads done; last batch 4 x card/photo (1040, 1400): 121.2s\n"}
+,{"stream_name":"stdout","time":9042.74467127,"data":"[ 8710.6s] 401 reads done; last batch 4 x card/photo (1040, 1400): 130.3s\n"}
+,{"stream_name":"stdout","time":9484.000839091,"data":"[ 9151.8s] 421 reads done; last batch 4 x card/photo (1040, 1400): 87.8s\n"}
+,{"stream_name":"stdout","time":9626.23953198,"data":"[ 9294.1s] 442 reads done; last batch 4 x card/photo (1041, 1400): 24.0s\n"}
+,{"stream_name":"stdout","time":10107.942224213,"data":"[ 9775.8s] 462 reads done; last batch 4 x card/photo (1041, 1400): 39.5s\n"}
+,{"stream_name":"stdout","time":10357.315160426,"data":"[10025.1s] 482 reads done; last batch 4 x card/photo (1041, 1400): 27.3s\n"}
+,{"stream_name":"stdout","time":10508.091250866,"data":"[10175.9s] 502 reads done; last batch 4 x card/photo (1041, 1400): 30.1s\n"}
+,{"stream_name":"stdout","time":10713.817547166,"data":"[10381.7s] 521 reads done; last batch 4 x card/photo (1121, 1400): 20.2s\n"}
+,{"stream_name":"stdout","time":11164.3216906,"data":"[10832.2s] 541 reads done; last batch 4 x card/photo (1121, 1400): 71.3s\n"}
+,{"stream_name":"stdout","time":11515.129783083,"data":"[11183.0s] 561 reads done; last batch 4 x card/photo (1121, 1400): 42.4s\n"}
+,{"stream_name":"stdout","time":11519.742391114,"data":"[11187.6s] summary {\"card/clean\": {\"reads\": 281, \"seconds_per_read\": 19.74, \"new_tokens_per_read\": 187.1}, \"card/photo\": {\"reads\": 281, \"seconds_per_read\": 19.59, \"new_tokens_per_read\": 187.1}}\n"}
+,{"stream_name":"stdout","time":11524.81442749,"data":"[boot  11524s] reader exit 0\n"}
+,{"stream_name":"stderr","time":11527.25902595,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":11527.259055021,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11527.544082873,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11527.54410732,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11528.433545509,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11529.162324986,"data":"[NbConvertApp] Writing 312343 bytes to __results__.html\n"}
+]
