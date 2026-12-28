@@ -23,6 +23,7 @@ from pathlib import Path
 START = time.time()
 K_ANSWER = 3
 INSTRUCTION = "Retrieve text based on user query."
+ONLY_CONDITIONS: set[str] = set()       # e.g. {"real"}: embed and rank only these conditions
 
 
 def log(*a):
@@ -49,6 +50,22 @@ def load_inputs(data: Path, card_dirs: list[Path]):
                 r = json.loads(f.read_text(encoding="utf-8"))
                 texts[("patram_card", cond)].setdefault(r["page_id"], r["text"])
     texts[("text_layer", "mmlb")] = {p["page_id"]: p["text_layer"] for p in mmlb}
+    # Optional: real phone photos of a printed policy (scripts/real_photos_prepare.py), matched to their pages.
+    real = next(iter(sorted(data.rglob("real_pages.jsonl"))), None)
+    if real:
+        by_id = {p["page_id"]: p for p in corpus}
+        texts[("rapidocr", "real")] = {}
+        for r in read_jsonl(real):
+            if r["page_id"] in by_id:
+                by_id[r["page_id"]]["real_image"] = str(real.parent / r["image"])
+                texts[("rapidocr", "real")][r["page_id"]] = r["ocr"]
+        texts[("patram_card", "real")] = {}
+        for d in card_dirs:
+            for f in d.rglob("reads/card/real/*/p*.json"):
+                rec = json.loads(f.read_text(encoding="utf-8"))
+                texts[("patram_card", "real")].setdefault(rec["page_id"], rec["text"])
+    if ONLY_CONDITIONS:
+        texts = {k: v for k, v in texts.items() if k[1] in ONLY_CONDITIONS}
     for k, v in texts.items():
         log(f"reader {k}: {len(v)} pages")
     return corpus, mmlb, qs, mq, texts
@@ -169,7 +186,7 @@ def rankings(texts, qs, mq, translations, emb, search_mod, out: Path) -> dict:
                     hyb = search_mod.rrf([r for r in (bm_rank, order) if r])[:50]
                     res[f"{key}|{qkey}"] = {"bm25": bm_rank[:10], "dense": order[:10], "hybrid": hyb[:10]}
     # Fused index: BM25 over Patram's card + the page's OCR (photo) or text layer (clean), Param2 on the same text.
-    for cond, base in (("photo", "rapidocr"), ("clean", "text_layer")):
+    for cond, base in (("photo", "rapidocr"), ("clean", "text_layer"), ("real", "rapidocr")):
         cards = texts.get(("patram_card", cond), {})
         base_t = texts.get((base, cond), {})
         bkey = f"{base}|{cond}"
@@ -238,6 +255,14 @@ def answer_jobs(qs, mq, translations, ranks):
         if translations.get(q["qid"]):
             jobs.append((f"{q['qid']}|F1|photo|hi2en", "P1", "photo", translations[q["qid"]], what,
                          f"fused|photo|{q['qid']}|hi2en|my_policy", None))
+        # Real phone photos (only for documents that were photographed): same three jobs.
+        jobs.append((f"{q['qid']}|F1|real|en", "P1", "real", q["question_en"], what,
+                     f"fused|real|{q['qid']}|en|my_policy", None))
+        jobs.append((f"{q['qid']}|F2|real|en", "P2", "real", q["question_en"], what,
+                     f"fused|real|{q['qid']}|en|my_policy", ("rapidocr", "real")))
+        if translations.get(q["qid"]):
+            jobs.append((f"{q['qid']}|F1|real|hi2en", "P1", "real", translations[q["qid"]], what,
+                         f"fused|real|{q['qid']}|hi2en|my_policy", None))
     for q in mq:
         what = "a document"
         jobs.append((f"{q['qid']}|P1|mmlb|en", "P1", "mmlb", q["question"], what,
@@ -273,6 +298,8 @@ def run_answers(jobs, ranks, texts, corpus, mmlb, data: Path, out: Path, patram_
     for p in corpus:
         images[("clean", p["page_id"])] = data / p["clean_image"]
         images[("photo", p["page_id"])] = data / p["photo_image"]
+        if p.get("real_image"):
+            images[("real", p["page_id"])] = Path(p["real_image"])
     for p in mmlb:
         images[("mmlb", p["page_id"])] = data / p["clean_image"]
     env = {"dtype": str(dtype), "gpus": [torch.cuda.get_device_name(i) for i in range(n_gpu)],
@@ -337,7 +364,9 @@ def main() -> int:
     ap.add_argument("--fill-minutes", type=float, default=90, help="time budget for reading missing cards")
     ap.add_argument("--job-regex", default="", help="only answer jobs whose id matches, e.g. '\\|mmlb\\||\\|P2\\|'")
     ap.add_argument("--reader", default="/tmp/gpu_read.py", help="path to scripts/gpu_read.py (for --fill-cards)")
+    ap.add_argument("--only-conditions", default="", help="embed and rank only these conditions, e.g. real")
     a = ap.parse_args()
+    ONLY_CONDITIONS.update(filter(None, a.only_conditions.split(",")))
     data, out = Path(a.data), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     import importlib.util
@@ -349,20 +378,39 @@ def main() -> int:
     card_dirs = [Path(d) for d in a.cards.split(",") if d] + [out]
     corpus, mmlb, qs, mq, texts = load_inputs(data, card_dirs)
     if a.fill_cards:  # stage 0: Patram cards for pages the card run did not reach (same reader, same prompt)
+        import shutil
         import subprocess
 
-        ids = [p["page_id"] for p in corpus]
-        reads = [{"task": "card", "conditions": [c], "pages": [i for i in ids if i not in texts[("patram_card", c)]]}
-                 for c in a.fill_cards.split(",")]
-        reads = [r for r in reads if r["pages"]]
-        if reads:
-            spec = out / "fill_spec.json"
-            spec.write_text(json.dumps({"reads": reads, "batch": {"card": 4}, "max_minutes": a.fill_minutes,
+        for cond in a.fill_cards.split(","):
+            if cond == "real":
+                # gpu_read.py reads <pages>/pages.jsonl and images under <pages>/<cond>/...; build that for the photos.
+                tmp = Path("/tmp/real_pages")
+                rows = []
+                for p in corpus:
+                    if p.get("real_image") and p["page_id"] not in texts.get(("patram_card", "real"), {}):
+                        dst = tmp / "real" / p["doc_id"] / f"p{p['page']:03d}.jpg"
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy(p["real_image"], dst)
+                        rows.append({**p, "real_image": f"data/pages/real/{p['doc_id']}/p{p['page']:03d}.jpg"})
+                if not rows:
+                    continue
+                with open(tmp / "pages.jsonl", "w", encoding="utf-8") as fh:
+                    for r in rows:
+                        fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+                pages_arg, ids = tmp, [r["page_id"] for r in rows]
+            else:
+                pages_arg = data / "data" / "pages"
+                ids = [p["page_id"] for p in corpus if p["page_id"] not in texts.get(("patram_card", cond), {})]
+            if not ids:
+                continue
+            spec = out / f"fill_spec_{cond}.json"
+            spec.write_text(json.dumps({"reads": [{"task": "card", "conditions": [cond], "pages": ids}],
+                                        "batch": {"card": 4}, "max_minutes": a.fill_minutes,
                                         "max_new_tokens": {"card": 512}}), encoding="utf-8")
-            log(f"stage 0: reading {sum(len(r['pages']) for r in reads)} missing cards")
-            subprocess.run([sys.executable, a.reader, "--pages", str(data / "data" / "pages"), "--out", str(out),
+            log(f"stage 0: reading {len(ids)} missing {cond} cards")
+            subprocess.run([sys.executable, a.reader, "--pages", str(pages_arg), "--out", str(out),
                             "--model", a.patram, "--spec", str(spec)], check=False)
-            corpus, mmlb, qs, mq, texts = load_inputs(data, card_dirs)
+        corpus, mmlb, qs, mq, texts = load_inputs(data, card_dirs)
     skip = set(filter(None, a.skip.split(",")))
     translations = {}
     if "translate" not in skip:

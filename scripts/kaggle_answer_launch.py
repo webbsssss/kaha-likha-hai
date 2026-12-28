@@ -48,6 +48,15 @@ def build_extra(user: str) -> None:
             for f in sorted((ROOT / "data" / name).rglob("*")):
                 if f.is_file() and ".cache" not in f.parts:
                     zf.write(f, f"{name}/{f.relative_to(ROOT / 'data' / name).as_posix()}")
+        real = ROOT / "data" / "real_photos" / "pages.jsonl"
+        if real.exists():  # real phone photos (scripts/real_photos_prepare.py): paths relative to inputs/
+            rows = [json.loads(line) for line in open(real, encoding="utf-8")]
+            for r in rows:
+                src = ROOT / r["image"]
+                r["image"] = src.relative_to(ROOT / "data" / "real_photos").as_posix()
+                zf.write(src, f"inputs/{r['image']}")
+            zf.writestr("inputs/real_pages.jsonl", "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+            print(f"added {len(rows)} real photos")
     print(f"built extra.zip: {z.stat().st_size / 1e6:.1f} MB")
     ref = f"{user}/{EXTRA}"
     (folder / "dataset-metadata.json").write_text(json.dumps({"title": EXTRA, "id": ref,
@@ -139,7 +148,7 @@ args = [sys.executable, "/tmp/gpu_answer.py", "--data", str(root), "--out", "/ka
         "--search-module", "/tmp/search.py", "--max-minutes", str(JOB["max_minutes"]),
         "--pipelines", JOB["pipelines"], "--conditions", JOB.get("conditions", ""),
         "--fill-cards", JOB.get("fill_cards", ""), "--reader", "/tmp/gpu_read.py",
-        "--job-regex", JOB.get("job_regex", "")]
+        "--job-regex", JOB.get("job_regex", ""), "--only-conditions", JOB.get("only_conditions", "")]
 if cards_root:
     args += ["--cards", str(cards_root)]
 log("starting", " ".join(args[2:]))
@@ -154,6 +163,9 @@ def main() -> None:
     ap.add_argument("--conditions", default="")
     ap.add_argument("--fill-cards", default="", help="e.g. photo,clean: read cards the card run did not finish")
     ap.add_argument("--job-regex", default="", help="only answer jobs whose id matches this regex")
+    ap.add_argument("--only-conditions", default="", help="embed and rank only these conditions, e.g. real")
+    ap.add_argument("--inputs-dataset", default="kahaan-inputs",
+                    help="Kaggle dataset with the page images (ours was created before the project was renamed)")
     ap.add_argument("--hours", type=float, default=3.0)
     ap.add_argument("--max-minutes", type=float, default=160)
     ap.add_argument("--skip-data", action="store_true")
@@ -171,6 +183,7 @@ def main() -> None:
             "search.py": (ROOT / "kaha" / "search.py").read_text(encoding="utf-8")}
     job = {"files": files, "pip": PIP, "max_minutes": a.max_minutes, "pipelines": a.pipelines,
            "conditions": a.conditions, "fill_cards": a.fill_cards, "job_regex": a.job_regex,
+           "only_conditions": a.only_conditions,
            "code": {k: base64.b64encode(v.encode()).decode() for k, v in code.items()}}
     folder = BUILD / "kernels" / a.name
     shutil.rmtree(folder, ignore_errors=True)
@@ -179,7 +192,7 @@ def main() -> None:
                                    encoding="utf-8")
     meta = {"id": f"{user}/{a.name}", "title": a.name, "code_file": "run.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-            "dataset_sources": [f"{user}/kaha-inputs", f"{user}/{EXTRA}"], "competition_sources": [],
+            "dataset_sources": [f"{user}/{a.inputs_dataset}", f"{user}/{EXTRA}"], "competition_sources": [],
             "kernel_sources": [f"{user}/{a.cards_kernel}"] if a.cards_kernel else []}
     (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(kaggle("kernels", "push", "-p", str(folder), "--accelerator", "NvidiaTeslaT4", "-t",
