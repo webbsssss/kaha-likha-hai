@@ -92,22 +92,23 @@ def build_inputs(user: str, update: bool) -> None:
     raise SystemExit(f"dataset {ref} is still processing; run again in a minute")
 
 
-def signed_weight_links() -> list[dict]:
+def signed_weight_links(repo: str = MODEL_ID, revision: str = MODEL_REVISION,
+                        suffixes: tuple[str, ...] = (".safetensors",), prefix: str = "") -> list[dict]:
     from huggingface_hub import HfApi, get_token
 
     token = get_token()
     if not token:
         raise SystemExit("not logged in to Hugging Face; run `hf auth login`")
-    info = HfApi().model_info(MODEL_ID, revision=MODEL_REVISION, files_metadata=True)
+    info = HfApi().model_info(repo, revision=revision, files_metadata=True)
     files = []
     for s in info.siblings:
-        if not s.rfilename.endswith(".safetensors"):
+        if not s.rfilename.endswith(suffixes) or not s.lfs:
             continue
-        url = f"https://huggingface.co/{MODEL_ID}/resolve/{MODEL_REVISION}/{s.rfilename}"
+        url = f"https://huggingface.co/{repo}/resolve/{revision}/{s.rfilename}"
         r = requests.head(url, headers={"Authorization": f"Bearer {token}"}, allow_redirects=False, timeout=30)
         if r.status_code not in (301, 302, 307) or "location" not in r.headers:
-            raise SystemExit(f"no download link for {s.rfilename} (HTTP {r.status_code}); accept the model licence")
-        files.append({"path": s.rfilename, "size": s.size, "sha256": s.lfs.sha256, "url": r.headers["location"]})
+            raise SystemExit(f"no download link for {repo}/{s.rfilename} (HTTP {r.status_code}); accept the licence")
+        files.append({"path": prefix + s.rfilename, "size": s.size, "sha256": s.lfs.sha256, "url": r.headers["location"]})
     return files
 
 

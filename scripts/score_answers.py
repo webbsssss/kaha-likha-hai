@@ -1,0 +1,177 @@
+"""RQ3: answer quality, page citations and "not found" behaviour, from the answers the GPU job wrote.
+
+    python scripts/score_answers.py [answers.jsonl ...]     (default: every results/**/answers.jsonl)
+
+Per pipeline and condition it reports, with 95% bootstrap intervals:
+  correct          answerable questions answered correctly (rule-based check, see below)
+  cited_ok         answerable questions whose cited page is a gold page
+  false_abstain    answerable questions where the system said NOT_FOUND
+  abstain_ok       unanswerable questions where the system said NOT_FOUND
+  silent_error     questions answered wrongly without any flag (wrong answer, or an answer to an unanswerable one)
+
+Correctness rules (no LLM judge, so anyone can re-run them):
+  insurance set   every pattern in the question's answer_keys must match the reply; "NEG" means the reply must
+                  say no / not / excluded
+  MMLongBench     Int: same integer; Str: normalised gold text inside the reply, or token F1 >= 0.6;
+                  List: every item inside the reply. (The official protocol uses a GPT-4o extractor; ours is stricter
+                  on wording and looser on format, so numbers are not directly comparable with the leaderboard.)
+"""
+from __future__ import annotations
+
+import ast
+import json
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from kahaan.metrics import fmt, mean_ci  # noqa: E402
+
+ABSTAIN = re.compile(r"not[_ ]found|not (stated|mentioned|specified|provided|available|given|present|found)|"
+                     r"does not (state|mention|specify|contain|provide|say)|do not (state|mention|contain)|"
+                     r"no information|i don.t know|cannot be determined|unable to (find|determine)|"
+                     r"isn.t (mentioned|stated)", re.I)
+NEG = re.compile(r"\b(no|not|excluded|exclusion|cannot|can.t|isn.t|aren.t|doesn.t|won.t)\b", re.I)
+NUM_WORDS = {"fifteen": "15", "thirty": "30", "sixty": "60", "ninety": "90", "twenty four": "24", "thirty six": "36"}
+
+
+def parse_reply(reply: str) -> dict:
+    """Patram replies with JSON, sometimes inside a code fence. Fall back to the raw text."""
+    text = re.sub(r"^```(json)?|```$", "", reply.strip(), flags=re.M).strip()
+    m = re.search(r"\{.*\}", text, re.S)
+    if m:
+        try:
+            obj = json.loads(m.group(0))
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            pass
+        a = re.search(r'"answer"\s*:\s*"([^"]*)"', text)
+        if a:
+            page = re.search(r'"(image|page)"\s*:\s*(\d+)', text)
+            return {"answer": a.group(1), **({page.group(1): int(page.group(2))} if page else {})}
+    return {"answer": text}
+
+
+def abstained(parsed: dict) -> bool:
+    ans = str(parsed.get("answer", "")).strip()
+    return not ans or ans.upper() == "NOT_FOUND" or bool(ABSTAIN.search(ans) and len(ans) < 160)
+
+
+def norm(s: str) -> str:
+    s = s.lower().replace("\u20b9", "rs ")
+    for w, d in NUM_WORDS.items():
+        s = s.replace(w, d)
+    return s
+
+
+def insurance_correct(q: dict, parsed: dict) -> bool:
+    ans = norm(" ".join(str(parsed.get(k, "")) for k in ("answer", "quote")))
+    for key in q["answer_keys"]:
+        if key == "NEG":
+            if not NEG.search(ans):
+                return False
+        elif not re.search(key, ans, re.I):
+            return False
+    return True
+
+
+def _clean(s: str) -> str:
+    return re.sub(r"[^a-z0-9 ]", " ", s.lower()).split().__str__()
+
+
+def _tokens(s: str) -> list[str]:
+    return re.sub(r"[^a-z0-9 ]", " ", s.lower()).split()
+
+
+def mmlb_correct(q: dict, parsed: dict) -> bool:
+    ans = str(parsed.get("answer", ""))
+    gold = q["answer"]
+    fmt_ = q["answer_format"]
+    if fmt_ == "Int":
+        nums = re.findall(r"-?\d+", ans.replace(",", ""))
+        return bool(nums) and int(nums[0]) == int(float(gold))
+    if fmt_ == "List":
+        try:
+            items = ast.literal_eval(gold)
+        except (ValueError, SyntaxError):
+            items = [gold]
+        a = " ".join(_tokens(ans))
+        return all(" ".join(_tokens(str(it))) in a for it in items)
+    g, a = _tokens(gold), _tokens(ans)
+    if " ".join(g) in " ".join(a):
+        return True
+    common = sum(min(g.count(t), a.count(t)) for t in set(g))
+    if not common:
+        return False
+    p, r = common / len(a), common / len(g)
+    return 2 * p * r / (p + r) >= 0.6
+
+
+def cited_page(rec: dict, parsed: dict) -> str | None:
+    n = parsed.get("image", parsed.get("page"))
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        return None
+    return rec["top_pages"][n - 1] if 1 <= n <= len(rec["top_pages"]) else None
+
+
+def main() -> None:
+    files = [Path(p) for p in sys.argv[1:]] or sorted((ROOT / "results").glob("**/answers.jsonl"))
+    qs = {q["qid"]: q for q in map(json.loads, open(ROOT / "data" / "questions" / "questions.jsonl", encoding="utf-8"))}
+    mq = {q["qid"]: q for q in map(json.loads, open(ROOT / "data" / "mmlb" / "questions.jsonl", encoding="utf-8"))}
+    recs = {}
+    for f in files:
+        for line in open(f, encoding="utf-8"):
+            r = json.loads(line)
+            recs.setdefault(r["job"], r)
+    groups = defaultdict(lambda: defaultdict(list))
+    detail = []
+    for job, r in recs.items():
+        qid, pipe, cond, lang = job.split("|")
+        q = qs.get(qid) or mq.get(qid)
+        is_mmlb = qid in mq
+        parsed = parse_reply(r["reply"])
+        abst = abstained(parsed)
+        gold = set(q["gold_pages"])
+        g = groups[(("MMLongBench" if is_mmlb else "insurance"), pipe, cond, lang)]
+        if q["answerable"]:
+            ok = (not abst) and (mmlb_correct(q, parsed) if is_mmlb else insurance_correct(q, parsed))
+            cp = cited_page(r, parsed)
+            g["correct"].append(float(ok))
+            g["cited_ok"].append(float(bool(cp and cp in gold)))
+            g["retrieved_gold"].append(float(bool(gold & set(r["top_pages"]))))
+            g["false_abstain"].append(float(abst))
+            g["silent_error"].append(float((not abst) and not ok))
+        else:
+            ok = abst
+            g["abstain_ok"].append(float(abst))
+            g["silent_error"].append(float(not abst))
+        g["seconds"].append(r["seconds"])
+        detail.append({"job": job, "answerable": q["answerable"], "correct": ok, "abstained": abst,
+                       "answer": parsed.get("answer"), "cited": cited_page(r, parsed), "gold": sorted(gold),
+                       "top_pages": r["top_pages"]})
+    print(f"{len(recs)} answers from {len(files)} file(s)\n")
+    hdr = f"{'set':12} {'pipe':4} {'cond':6} {'lang':6} {'n':>3}  {'correct':>18} {'cited_ok':>18} " \
+          f"{'false_abst':>18} {'abstain_ok':>18} {'silent_err':>18} {'s/ans':>6}"
+    print(hdr)
+    table = {}
+    for key in sorted(groups):
+        g = groups[key]
+        row = {m: mean_ci(v) for m, v in g.items() if m != "seconds"}
+        row["seconds"] = sum(g["seconds"]) / len(g["seconds"])
+        row["n"] = len(g["seconds"])
+        table["|".join(key)] = row
+        cells = " ".join(f"{fmt(row[m]) if m in row else '-':>18}" for m in
+                         ("correct", "cited_ok", "false_abstain", "abstain_ok", "silent_error"))
+        print(f"{key[0]:12} {key[1]:4} {key[2]:6} {key[3]:6} {row['n']:>3}  {cells} {row['seconds']:6.1f}")
+    out = ROOT / "results" / "answers_scored.json"
+    out.write_text(json.dumps({"table": table, "detail": detail}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\nwrote {out.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

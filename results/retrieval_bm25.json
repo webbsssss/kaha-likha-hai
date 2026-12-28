@@ -1,0 +1,4927 @@
+{
+ "n_questions": 66,
+ "results": {
+  "text_layer|clean|my_policy": {
+   "reader": "text_layer",
+   "condition": "clean",
+   "mode": "my_policy",
+   "coverage": 1.0,
+   "R@1": [
+    0.7272727272727273,
+    0.6212121212121212,
+    0.8333333333333334
+   ],
+   "R@3": [
+    0.9242424242424242,
+    0.8484848484848485,
+    0.9848484848484849
+   ],
+   "R@5": [
+    0.9848484848484849,
+    0.9545454545454546,
+    1.0
+   ],
+   "MRR@10": [
+    0.8257575757575758,
+    0.7563131313131313,
+    0.8939393939393939
+   ],
+   "top5": {
+    "AS01": [
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p6",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS02": [
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p8"
+    ],
+    "AS03": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p11"
+    ],
+    "AS04": [
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p15"
+    ],
+    "AS05": [
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p14",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p21"
+    ],
+    "AS06": [
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p16"
+    ],
+    "AS07": [
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p23",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p26"
+    ],
+    "AS08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p20"
+    ],
+    "AS09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p6",
+     "hdfc_arogya_sanjeevani_pw#p5",
+     "hdfc_arogya_sanjeevani_pw#p21"
+    ],
+    "AS10": [
+     "hdfc_arogya_sanjeevani_pw#p22",
+     "hdfc_arogya_sanjeevani_pw#p16",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p15"
+    ],
+    "AS11": [
+     "hdfc_arogya_sanjeevani_pw#p23",
+     "hdfc_arogya_sanjeevani_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p9"
+    ],
+    "AS12": [
+     "hdfc_arogya_sanjeevani_pw#p15",
+     "hdfc_arogya_sanjeevani_pw#p14",
+     "hdfc_arogya_sanjeevani_pw#p16",
+     "hdfc_arogya_sanjeevani_pw#p5",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS13": [
+     "hdfc_arogya_sanjeevani_pw#p13",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p23",
+     "hdfc_arogya_sanjeevani_pw#p18"
+    ],
+    "AS14": [
+     "hdfc_arogya_sanjeevani_pw#p11",
+     "hdfc_arogya_sanjeevani_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p14"
+    ],
+    "OS01": [
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p11",
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_cis#p6"
+    ],
+    "OS02": [
+     "hdfc_optima_secure_pw#p13",
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p43",
+     "hdfc_optima_secure_cis#p2"
+    ],
+    "OS03": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p7",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p29",
+     "hdfc_optima_secure_pw#p39"
+    ],
+    "OS04": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_cis#p8",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p30",
+     "hdfc_optima_secure_pw#p10"
+    ],
+    "OS05": [
+     "hdfc_optima_secure_pw#p35",
+     "hdfc_optima_secure_cis#p7",
+     "hdfc_optima_secure_pw#p37",
+     "hdfc_optima_secure_pw#p36",
+     "hdfc_optima_secure_pw#p19"
+    ],
+    "OS06": [
+     "hdfc_optima_secure_pw#p15",
+     "hdfc_optima_secure_pw#p51",
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p49",
+     "hdfc_optima_secure_pw#p32"
+    ],
+    "OS07": [
+     "hdfc_optima_secure_pw#p17",
+     "hdfc_optima_secure_pw#p27",
+     "hdfc_optima_secure_pw#p39",
+     "hdfc_optima_secure_pw#p51",
+     "hdfc_optima_secure_pw#p52"
+    ],
+    "OS08": [
+     "hdfc_optima_secure_pw#p49",
+     "hdfc_optima_secure_pw#p42",
+     "hdfc_optima_secure_cis#p5",
+     "hdfc_optima_secure_pw#p35",
+     "hdfc_optima_secure_pw#p32"
+    ],
+    "OS09": [
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_optima_secure_pw#p11",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_cis#p6",
+     "hdfc_optima_secure_pw#p26"
+    ],
+    "SF01": [
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p12",
+     "star_family_health_optima_pw#p11",
+     "star_family_health_optima_pw#p13"
+    ],
+    "SF02": [
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p10"
+    ],
+    "SF03": [
+     "star_family_health_optima_pw#p13",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p11",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p9"
+    ],
+    "SF04": [
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p30",
+     "star_family_health_optima_pw#p23"
+    ],
+    "SF05": [
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p21",
+     "star_family_health_optima_pw#p22"
+    ],
+    "SF06": [
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p32"
+    ],
+    "SF07": [
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p10",
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p12",
+     "star_family_health_optima_pw#p13"
+    ],
+    "SF08": [
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p28"
+    ],
+    "SF09": [
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p23",
+     "star_family_health_optima_pw#p28",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF10": [
+     "star_family_health_optima_pw#p12",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p14"
+    ],
+    "SF11": [
+     "star_family_health_optima_pw#p26",
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p10"
+    ],
+    "SF12": [
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p26",
+     "star_family_health_optima_pw#p21",
+     "star_family_health_optima_pw#p31",
+     "star_family_health_optima_pw#p32"
+    ],
+    "SF13": [
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p15",
+     "star_family_health_optima_pw#p16",
+     "star_family_health_optima_pw#p21",
+     "star_family_health_optima_pw#p30"
+    ],
+    "SF14": [
+     "star_family_health_optima_pw#p30",
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p32"
+    ],
+    "SF16": [
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p13",
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p14"
+    ],
+    "NR01": [
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p8"
+    ],
+    "NR02": [
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p13",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p14"
+    ],
+    "NR03": [
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p20",
+     "niva_reassure2_pw#p21",
+     "niva_reassure2_pw#p6",
+     "niva_reassure2_pw#p8"
+    ],
+    "NR04": [
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p20",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p24"
+    ],
+    "NR05": [
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p12"
+    ],
+    "NR06": [
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p12",
+     "niva_reassure2_pw#p17",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p2"
+    ],
+    "NR07": [
+     "niva_reassure2_pw#p7",
+     "niva_reassure2_pw#p8",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p20"
+    ],
+    "NR08": [
+     "niva_reassure2_pw#p7",
+     "niva_reassure2_pw#p9",
+     "niva_reassure2_pw#p6",
+     "niva_reassure2_pw#p13",
+     "niva_reassure2_pw#p4"
+    ],
+    "NR09": [
+     "niva_reassure2_pw#p13",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p14"
+    ],
+    "NR10": [
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p11",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR11": [
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p14",
+     "niva_reassure2_pw#p17",
+     "niva_reassure2_pw#p23"
+    ],
+    "NR12": [
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p7",
+     "niva_reassure2_pw#p13"
+    ],
+    "CS01": [
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p23",
+     "care_supreme_pw#p58",
+     "care_supreme_pw#p10",
+     "care_supreme_pw#p11"
+    ],
+    "CS02": [
+     "care_supreme_pw#p22",
+     "care_supreme_pw#p21",
+     "care_supreme_pw#p27",
+     "care_supreme_pw#p26",
+     "care_supreme_pw#p25"
+    ],
+    "CS03": [
+     "care_supreme_pw#p15",
+     "care_supreme_pw#p32",
+     "care_supreme_pw#p21",
+     "care_supreme_pw#p27",
+     "care_supreme_pw#p22"
+    ],
+    "CS04": [
+     "care_supreme_pw#p34",
+     "care_supreme_pw#p24",
+     "care_supreme_pw#p35",
+     "care_supreme_pw#p9",
+     "care_supreme_pw#p10"
+    ],
+    "CS05": [
+     "care_supreme_pw#p45",
+     "care_supreme_pw#p36",
+     "care_supreme_pw#p54",
+     "care_supreme_pw#p17",
+     "care_supreme_pw#p56"
+    ],
+    "CS06": [
+     "care_supreme_pw#p15",
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p31",
+     "care_supreme_pw#p30",
+     "care_supreme_pw#p11"
+    ],
+    "CS07": [
+     "care_supreme_pw#p24",
+     "care_supreme_pw#p34",
+     "care_supreme_pw#p10",
+     "care_supreme_pw#p35",
+     "care_supreme_pw#p9"
+    ],
+    "CS08": [
+     "care_supreme_pw#p48",
+     "care_supreme_pw#p45",
+     "care_supreme_pw#p46",
+     "care_supreme_pw#p29",
+     "care_supreme_pw#p47"
+    ],
+    "TM01": [
+     "tata_medicare_pw#p12",
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p24",
+     "tata_medicare_pw#p31"
+    ],
+    "TM02": [
+     "tata_medicare_pw#p12",
+     "tata_medicare_pw#p40",
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p28",
+     "tata_medicare_pw#p1"
+    ],
+    "TM03": [
+     "tata_medicare_pw#p14",
+     "tata_medicare_pw#p42",
+     "tata_medicare_pw#p20",
+     "tata_medicare_pw#p17",
+     "tata_medicare_pw#p33"
+    ],
+    "TM04": [
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p16",
+     "tata_medicare_pw#p19",
+     "tata_medicare_pw#p36"
+    ],
+    "TM05": [
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p8",
+     "tata_medicare_pw#p9",
+     "tata_medicare_pw#p32"
+    ],
+    "TM06": [
+     "tata_medicare_pw#p33",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p14",
+     "tata_medicare_pw#p18",
+     "tata_medicare_pw#p19"
+    ],
+    "TM07": [
+     "tata_medicare_pw#p18",
+     "tata_medicare_pw#p19",
+     "tata_medicare_pw#p33",
+     "tata_medicare_pw#p16",
+     "tata_medicare_pw#p14"
+    ],
+    "TM08": [
+     "tata_medicare_pw#p26",
+     "tata_medicare_pw#p20",
+     "tata_medicare_pw#p12",
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p24"
+    ]
+   }
+  },
+  "text_layer|clean|library": {
+   "reader": "text_layer",
+   "condition": "clean",
+   "mode": "library",
+   "coverage": 1.0,
+   "R@1": [
+    0.4696969696969697,
+    0.3484848484848485,
+    0.5909090909090909
+   ],
+   "R@3": [
+    0.8181818181818182,
+    0.7272727272727273,
+    0.9090909090909091
+   ],
+   "R@5": [
+    0.9242424242424242,
+    0.8484848484848485,
+    0.9848484848484849
+   ],
+   "MRR@10": [
+    0.6404040404040404,
+    0.555050505050505,
+    0.730050505050505
+   ],
+   "top5": {
+    "AS01": [
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p8"
+    ],
+    "AS02": [
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p25"
+    ],
+    "AS03": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p11"
+    ],
+    "AS04": [
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p7"
+    ],
+    "AS05": [
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p14",
+     "hdfc_arogya_sanjeevani_pw#p20"
+    ],
+    "AS06": [
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p25"
+    ],
+    "AS07": [
+     "hdfc_arogya_sanjeevani_pw#p23",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p25",
+     "hdfc_arogya_sanjeevani_pw#p21"
+    ],
+    "AS08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "niva_reassure2_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p10"
+    ],
+    "AS09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p6",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS10": [
+     "hdfc_arogya_sanjeevani_pw#p22",
+     "hdfc_arogya_sanjeevani_pw#p16",
+     "hdfc_arogya_sanjeevani_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p1"
+    ],
+    "AS11": [
+     "hdfc_arogya_sanjeevani_pw#p23",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p25"
+    ],
+    "AS12": [
+     "hdfc_arogya_sanjeevani_pw#p15",
+     "niva_reassure2_pw#p13",
+     "hdfc_arogya_sanjeevani_pw#p16",
+     "hdfc_arogya_sanjeevani_pw#p14",
+     "hdfc_arogya_sanjeevani_pw#p21"
+    ],
+    "AS13": [
+     "hdfc_arogya_sanjeevani_pw#p13",
+     "hdfc_arogya_sanjeevani_pw#p23",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_optima_secure_pw#p22"
+    ],
+    "AS14": [
+     "hdfc_arogya_sanjeevani_pw#p11",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p1"
+    ],
+    "OS01": [
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_pw#p11",
+     "hdfc_arogya_sanjeevani_pw#p7"
+    ],
+    "OS02": [
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_pw#p13",
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p43",
+     "hdfc_arogya_sanjeevani_pw#p21"
+    ],
+    "OS03": [
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p7",
+     "hdfc_optima_secure_pw#p39",
+     "hdfc_optima_secure_pw#p29"
+    ],
+    "OS04": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p30",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p9"
+    ],
+    "OS05": [
+     "hdfc_optima_secure_pw#p35",
+     "niva_reassure2_pw#p13",
+     "hdfc_optima_secure_cis#p7",
+     "hdfc_arogya_sanjeevani_pw#p15",
+     "care_supreme_pw#p48"
+    ],
+    "OS06": [
+     "hdfc_optima_secure_pw#p15",
+     "hdfc_optima_secure_pw#p51",
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p49",
+     "hdfc_optima_secure_pw#p32"
+    ],
+    "OS07": [
+     "hdfc_optima_secure_pw#p17",
+     "hdfc_optima_secure_pw#p27",
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p23",
+     "hdfc_optima_secure_pw#p39"
+    ],
+    "OS08": [
+     "hdfc_optima_secure_pw#p49",
+     "tata_medicare_pw#p15",
+     "hdfc_optima_secure_pw#p42",
+     "hdfc_optima_secure_pw#p35",
+     "hdfc_optima_secure_pw#p32"
+    ],
+    "OS09": [
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_optima_secure_pw#p11",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_pw#p6"
+    ],
+    "SF01": [
+     "star_family_health_optima_pw#p9",
+     "hdfc_optima_secure_pw#p52",
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p51"
+    ],
+    "SF02": [
+     "hdfc_optima_secure_pw#p52",
+     "star_family_health_optima_pw#p9",
+     "hdfc_optima_secure_pw#p28",
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p10"
+    ],
+    "SF03": [
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p13",
+     "hdfc_optima_secure_pw#p52",
+     "hdfc_optima_secure_pw#p28",
+     "star_family_health_optima_pw#p11"
+    ],
+    "SF04": [
+     "star_family_health_optima_pw#p20",
+     "niva_reassure2_pw#p4",
+     "star_family_health_optima_pw#p29",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF05": [
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p21",
+     "star_family_health_optima_pw#p22"
+    ],
+    "SF06": [
+     "star_family_health_optima_pw#p8",
+     "hdfc_optima_secure_cis#p5",
+     "star_family_health_optima_pw#p32",
+     "star_family_health_optima_pw#p20",
+     "star_family_health_optima_pw#p1"
+    ],
+    "SF07": [
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p10",
+     "hdfc_optima_secure_pw#p52",
+     "star_family_health_optima_pw#p9",
+     "hdfc_optima_secure_pw#p51"
+    ],
+    "SF08": [
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p22",
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p7"
+    ],
+    "SF09": [
+     "star_family_health_optima_pw#p22",
+     "hdfc_optima_secure_pw#p28",
+     "care_supreme_pw#p34",
+     "hdfc_optima_secure_pw#p29",
+     "tata_medicare_pw#p22"
+    ],
+    "SF10": [
+     "star_family_health_optima_pw#p12",
+     "hdfc_optima_secure_pw#p18",
+     "star_family_health_optima_pw#p20",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p15"
+    ],
+    "SF11": [
+     "star_family_health_optima_pw#p26",
+     "star_family_health_optima_pw#p27",
+     "tata_medicare_pw#p38",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p29"
+    ],
+    "SF12": [
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p26",
+     "star_family_health_optima_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "care_supreme_pw#p18"
+    ],
+    "SF13": [
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p15",
+     "star_family_health_optima_pw#p16",
+     "care_supreme_pw#p33",
+     "care_supreme_pw#p47"
+    ],
+    "SF14": [
+     "niva_reassure2_pw#p13",
+     "star_family_health_optima_pw#p30",
+     "hdfc_optima_secure_pw#p35",
+     "care_supreme_pw#p48",
+     "hdfc_arogya_sanjeevani_pw#p15"
+    ],
+    "SF16": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p52",
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p7"
+    ],
+    "NR01": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p18"
+    ],
+    "NR02": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p13"
+    ],
+    "NR03": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "care_supreme_pw#p15",
+     "hdfc_optima_secure_pw#p15",
+     "niva_reassure2_pw#p4"
+    ],
+    "NR04": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p20",
+     "star_family_health_optima_pw#p8"
+    ],
+    "NR05": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p3",
+     "tata_medicare_pw#p22"
+    ],
+    "NR06": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p12",
+     "hdfc_optima_secure_pw#p29"
+    ],
+    "NR07": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p7",
+     "niva_reassure2_pw#p8",
+     "niva_reassure2_pw#p18"
+    ],
+    "NR08": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p7",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p9",
+     "niva_reassure2_pw#p6"
+    ],
+    "NR09": [
+     "niva_reassure2_pw#p13",
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "care_supreme_pw#p48",
+     "hdfc_optima_secure_pw#p35"
+    ],
+    "NR10": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p4"
+    ],
+    "NR11": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p16",
+     "care_supreme_pw#p26",
+     "niva_reassure2_pw#p10"
+    ],
+    "NR12": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p16"
+    ],
+    "CS01": [
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p23",
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "care_supreme_pw#p58"
+    ],
+    "CS02": [
+     "care_supreme_pw#p22",
+     "tata_medicare_pw#p1",
+     "niva_reassure2_pw#p13",
+     "care_supreme_pw#p21",
+     "care_supreme_pw#p27"
+    ],
+    "CS03": [
+     "care_supreme_pw#p15",
+     "care_supreme_pw#p32",
+     "care_supreme_pw#p21",
+     "care_supreme_pw#p27",
+     "tata_medicare_pw#p18"
+    ],
+    "CS04": [
+     "care_supreme_pw#p34",
+     "star_family_health_optima_pw#p5",
+     "tata_medicare_pw#p22",
+     "care_supreme_pw#p24",
+     "niva_reassure2_pw#p10"
+    ],
+    "CS05": [
+     "niva_reassure2_pw#p4",
+     "tata_medicare_pw#p12",
+     "care_supreme_pw#p36",
+     "care_supreme_pw#p45",
+     "care_supreme_pw#p54"
+    ],
+    "CS06": [
+     "care_supreme_pw#p15",
+     "care_supreme_pw#p20",
+     "star_family_health_optima_pw#p8",
+     "care_supreme_pw#p31",
+     "niva_reassure2_pw#p4"
+    ],
+    "CS07": [
+     "care_supreme_pw#p24",
+     "care_supreme_pw#p34",
+     "care_supreme_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "care_supreme_pw#p9"
+    ],
+    "CS08": [
+     "niva_reassure2_pw#p13",
+     "care_supreme_pw#p48",
+     "hdfc_optima_secure_pw#p35",
+     "hdfc_arogya_sanjeevani_pw#p15",
+     "hdfc_optima_secure_cis#p7"
+    ],
+    "TM01": [
+     "tata_medicare_pw#p12",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p24",
+     "tata_medicare_pw#p31"
+    ],
+    "TM02": [
+     "tata_medicare_pw#p12",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p40",
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p34"
+    ],
+    "TM03": [
+     "tata_medicare_pw#p14",
+     "tata_medicare_pw#p42",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p19",
+     "tata_medicare_pw#p17"
+    ],
+    "TM04": [
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p19",
+     "tata_medicare_pw#p16",
+     "tata_medicare_pw#p36"
+    ],
+    "TM05": [
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p8",
+     "tata_medicare_pw#p9",
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p5"
+    ],
+    "TM06": [
+     "tata_medicare_pw#p33",
+     "niva_reassure2_pw#p13",
+     "tata_medicare_pw#p1",
+     "care_supreme_pw#p48",
+     "tata_medicare_pw#p18"
+    ],
+    "TM07": [
+     "tata_medicare_pw#p18",
+     "tata_medicare_pw#p19",
+     "tata_medicare_pw#p33",
+     "tata_medicare_pw#p16",
+     "tata_medicare_pw#p14"
+    ],
+    "TM08": [
+     "tata_medicare_pw#p26",
+     "tata_medicare_pw#p12",
+     "tata_medicare_pw#p24",
+     "tata_medicare_pw#p20",
+     "tata_medicare_pw#p22"
+    ]
+   }
+  },
+  "rapidocr|clean|my_policy": {
+   "reader": "rapidocr",
+   "condition": "clean",
+   "mode": "my_policy",
+   "coverage": 1.0,
+   "R@1": [
+    0.7272727272727273,
+    0.6212121212121212,
+    0.8333333333333334
+   ],
+   "R@3": [
+    0.9090909090909091,
+    0.8333333333333334,
+    0.9696969696969697
+   ],
+   "R@5": [
+    0.9696969696969697,
+    0.9242424242424242,
+    1.0
+   ],
+   "MRR@10": [
+    0.8214646464646465,
+    0.7464646464646465,
+    0.8904040404040404
+   ],
+   "top5": {
+    "AS01": [
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p6",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS02": [
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p8"
+    ],
+    "AS03": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p11"
+    ],
+    "AS04": [
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p6"
+    ],
+    "AS05": [
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p14",
+     "hdfc_arogya_sanjeevani_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p21"
+    ],
+    "AS06": [
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p16"
+    ],
+    "AS07": [
+     "hdfc_arogya_sanjeevani_pw#p23",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p26"
+    ],
+    "AS08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p18"
+    ],
+    "AS09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p6",
+     "hdfc_arogya_sanjeevani_pw#p5",
+     "hdfc_arogya_sanjeevani_pw#p21"
+    ],
+    "AS10": [
+     "hdfc_arogya_sanjeevani_pw#p22",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p16",
+     "hdfc_arogya_sanjeevani_pw#p15",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS11": [
+     "hdfc_arogya_sanjeevani_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p7"
+    ],
+    "AS12": [
+     "hdfc_arogya_sanjeevani_pw#p15",
+     "hdfc_arogya_sanjeevani_pw#p14",
+     "hdfc_arogya_sanjeevani_pw#p16",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p19"
+    ],
+    "AS13": [
+     "hdfc_arogya_sanjeevani_pw#p13",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p23",
+     "hdfc_arogya_sanjeevani_pw#p18"
+    ],
+    "AS14": [
+     "hdfc_arogya_sanjeevani_pw#p11",
+     "hdfc_arogya_sanjeevani_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9"
+    ],
+    "OS01": [
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p11",
+     "hdfc_optima_secure_cis#p6",
+     "hdfc_optima_secure_pw#p26"
+    ],
+    "OS02": [
+     "hdfc_optima_secure_pw#p13",
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p43",
+     "hdfc_optima_secure_pw#p42"
+    ],
+    "OS03": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p7",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_cis#p5",
+     "hdfc_optima_secure_pw#p39"
+    ],
+    "OS04": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_cis#p8",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p30",
+     "hdfc_optima_secure_pw#p10"
+    ],
+    "OS05": [
+     "hdfc_optima_secure_pw#p35",
+     "hdfc_optima_secure_cis#p7",
+     "hdfc_optima_secure_pw#p37",
+     "hdfc_optima_secure_pw#p36",
+     "hdfc_optima_secure_pw#p4"
+    ],
+    "OS06": [
+     "hdfc_optima_secure_pw#p15",
+     "hdfc_optima_secure_pw#p51",
+     "hdfc_optima_secure_pw#p32",
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p24"
+    ],
+    "OS07": [
+     "hdfc_optima_secure_pw#p17",
+     "hdfc_optima_secure_pw#p39",
+     "hdfc_optima_secure_pw#p52",
+     "hdfc_optima_secure_pw#p19",
+     "hdfc_optima_secure_pw#p27"
+    ],
+    "OS08": [
+     "hdfc_optima_secure_pw#p49",
+     "hdfc_optima_secure_pw#p42",
+     "hdfc_optima_secure_cis#p5",
+     "hdfc_optima_secure_pw#p35",
+     "hdfc_optima_secure_pw#p32"
+    ],
+    "OS09": [
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_optima_secure_pw#p11",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_cis#p6",
+     "hdfc_optima_secure_pw#p6"
+    ],
+    "SF01": [
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p12",
+     "star_family_health_optima_pw#p11",
+     "star_family_health_optima_pw#p14"
+    ],
+    "SF02": [
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p10",
+     "star_family_health_optima_pw#p13"
+    ],
+    "SF03": [
+     "star_family_health_optima_pw#p13",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p11",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p9"
+    ],
+    "SF04": [
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p30",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p23"
+    ],
+    "SF05": [
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p21"
+    ],
+    "SF06": [
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p32"
+    ],
+    "SF07": [
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p10",
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p12",
+     "star_family_health_optima_pw#p13"
+    ],
+    "SF08": [
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p28"
+    ],
+    "SF09": [
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p23",
+     "star_family_health_optima_pw#p28",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF10": [
+     "star_family_health_optima_pw#p12",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p15",
+     "star_family_health_optima_pw#p22"
+    ],
+    "SF11": [
+     "star_family_health_optima_pw#p26",
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p10"
+    ],
+    "SF12": [
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p26",
+     "star_family_health_optima_pw#p21",
+     "star_family_health_optima_pw#p31",
+     "star_family_health_optima_pw#p22"
+    ],
+    "SF13": [
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p15",
+     "star_family_health_optima_pw#p21",
+     "star_family_health_optima_pw#p16",
+     "star_family_health_optima_pw#p30"
+    ],
+    "SF14": [
+     "star_family_health_optima_pw#p30",
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p8"
+    ],
+    "SF16": [
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p13",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p14"
+    ],
+    "NR01": [
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p8"
+    ],
+    "NR02": [
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p13",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p14"
+    ],
+    "NR03": [
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p20",
+     "niva_reassure2_pw#p21",
+     "niva_reassure2_pw#p6",
+     "niva_reassure2_pw#p8"
+    ],
+    "NR04": [
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p20",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p24"
+    ],
+    "NR05": [
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p12"
+    ],
+    "NR06": [
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p12",
+     "niva_reassure2_pw#p17",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p2"
+    ],
+    "NR07": [
+     "niva_reassure2_pw#p7",
+     "niva_reassure2_pw#p8",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p20"
+    ],
+    "NR08": [
+     "niva_reassure2_pw#p7",
+     "niva_reassure2_pw#p9",
+     "niva_reassure2_pw#p6",
+     "niva_reassure2_pw#p13",
+     "niva_reassure2_pw#p4"
+    ],
+    "NR09": [
+     "niva_reassure2_pw#p13",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p14"
+    ],
+    "NR10": [
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p11",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p9"
+    ],
+    "NR11": [
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p14",
+     "niva_reassure2_pw#p17",
+     "niva_reassure2_pw#p23"
+    ],
+    "NR12": [
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p13",
+     "niva_reassure2_pw#p7"
+    ],
+    "CS01": [
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p23",
+     "care_supreme_pw#p58",
+     "care_supreme_pw#p10",
+     "care_supreme_pw#p11"
+    ],
+    "CS02": [
+     "care_supreme_pw#p22",
+     "care_supreme_pw#p21",
+     "care_supreme_pw#p27",
+     "care_supreme_pw#p26",
+     "care_supreme_pw#p25"
+    ],
+    "CS03": [
+     "care_supreme_pw#p15",
+     "care_supreme_pw#p32",
+     "care_supreme_pw#p21",
+     "care_supreme_pw#p27",
+     "care_supreme_pw#p22"
+    ],
+    "CS04": [
+     "care_supreme_pw#p34",
+     "care_supreme_pw#p24",
+     "care_supreme_pw#p9",
+     "care_supreme_pw#p35",
+     "care_supreme_pw#p10"
+    ],
+    "CS05": [
+     "care_supreme_pw#p36",
+     "care_supreme_pw#p54",
+     "care_supreme_pw#p45",
+     "care_supreme_pw#p17",
+     "care_supreme_pw#p56"
+    ],
+    "CS06": [
+     "care_supreme_pw#p15",
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p31",
+     "care_supreme_pw#p30",
+     "care_supreme_pw#p11"
+    ],
+    "CS07": [
+     "care_supreme_pw#p24",
+     "care_supreme_pw#p34",
+     "care_supreme_pw#p10",
+     "care_supreme_pw#p9",
+     "care_supreme_pw#p35"
+    ],
+    "CS08": [
+     "care_supreme_pw#p48",
+     "care_supreme_pw#p45",
+     "care_supreme_pw#p46",
+     "care_supreme_pw#p29",
+     "care_supreme_pw#p47"
+    ],
+    "TM01": [
+     "tata_medicare_pw#p12",
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p24"
+    ],
+    "TM02": [
+     "tata_medicare_pw#p12",
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p40",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p22"
+    ],
+    "TM03": [
+     "tata_medicare_pw#p14",
+     "tata_medicare_pw#p20",
+     "tata_medicare_pw#p42",
+     "tata_medicare_pw#p17",
+     "tata_medicare_pw#p33"
+    ],
+    "TM04": [
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p19",
+     "tata_medicare_pw#p16",
+     "tata_medicare_pw#p36"
+    ],
+    "TM05": [
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p8",
+     "tata_medicare_pw#p9",
+     "tata_medicare_pw#p32"
+    ],
+    "TM06": [
+     "tata_medicare_pw#p33",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p14",
+     "tata_medicare_pw#p18",
+     "tata_medicare_pw#p19"
+    ],
+    "TM07": [
+     "tata_medicare_pw#p18",
+     "tata_medicare_pw#p19",
+     "tata_medicare_pw#p33",
+     "tata_medicare_pw#p14",
+     "tata_medicare_pw#p16"
+    ],
+    "TM08": [
+     "tata_medicare_pw#p26",
+     "tata_medicare_pw#p20",
+     "tata_medicare_pw#p12",
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p28"
+    ]
+   }
+  },
+  "rapidocr|clean|library": {
+   "reader": "rapidocr",
+   "condition": "clean",
+   "mode": "library",
+   "coverage": 1.0,
+   "R@1": [
+    0.4090909090909091,
+    0.2878787878787879,
+    0.5303030303030303
+   ],
+   "R@3": [
+    0.7727272727272727,
+    0.6666666666666666,
+    0.8787878787878788
+   ],
+   "R@5": [
+    0.8636363636363636,
+    0.7727272727272727,
+    0.9393939393939394
+   ],
+   "MRR@10": [
+    0.6082431457431458,
+    0.5257756132756133,
+    0.6966089466089466
+   ],
+   "top5": {
+    "AS01": [
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p6",
+     "hdfc_arogya_sanjeevani_pw#p24"
+    ],
+    "AS02": [
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS03": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p11"
+    ],
+    "AS04": [
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p7"
+    ],
+    "AS05": [
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p14"
+    ],
+    "AS06": [
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p25",
+     "hdfc_arogya_sanjeevani_pw#p16"
+    ],
+    "AS07": [
+     "hdfc_arogya_sanjeevani_pw#p23",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p26",
+     "hdfc_arogya_sanjeevani_pw#p22",
+     "hdfc_arogya_sanjeevani_pw#p25"
+    ],
+    "AS08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p20",
+     "care_supreme_pw#p17"
+    ],
+    "AS09": [
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p6",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS10": [
+     "hdfc_arogya_sanjeevani_pw#p22",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p16",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p28"
+    ],
+    "AS11": [
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p25",
+     "hdfc_arogya_sanjeevani_pw#p1"
+    ],
+    "AS12": [
+     "hdfc_arogya_sanjeevani_pw#p15",
+     "niva_reassure2_pw#p13",
+     "hdfc_arogya_sanjeevani_pw#p16",
+     "hdfc_arogya_sanjeevani_pw#p14",
+     "hdfc_arogya_sanjeevani_pw#p19"
+    ],
+    "AS13": [
+     "hdfc_arogya_sanjeevani_pw#p13",
+     "hdfc_arogya_sanjeevani_pw#p23",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p8"
+    ],
+    "AS14": [
+     "hdfc_arogya_sanjeevani_pw#p11",
+     "hdfc_arogya_sanjeevani_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p7"
+    ],
+    "OS01": [
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_pw#p11",
+     "hdfc_arogya_sanjeevani_pw#p7"
+    ],
+    "OS02": [
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_pw#p13",
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p43",
+     "hdfc_optima_secure_cis#p1"
+    ],
+    "OS03": [
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p7",
+     "hdfc_optima_secure_pw#p39",
+     "hdfc_arogya_sanjeevani_pw#p9"
+    ],
+    "OS04": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p30",
+     "hdfc_optima_secure_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p10"
+    ],
+    "OS05": [
+     "hdfc_optima_secure_pw#p35",
+     "niva_reassure2_pw#p13",
+     "hdfc_optima_secure_cis#p7",
+     "hdfc_arogya_sanjeevani_pw#p15",
+     "care_supreme_pw#p48"
+    ],
+    "OS06": [
+     "hdfc_optima_secure_pw#p15",
+     "hdfc_optima_secure_pw#p51",
+     "hdfc_optima_secure_pw#p32",
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p24"
+    ],
+    "OS07": [
+     "hdfc_optima_secure_pw#p17",
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p39",
+     "hdfc_optima_secure_pw#p52",
+     "hdfc_optima_secure_pw#p27"
+    ],
+    "OS08": [
+     "hdfc_optima_secure_pw#p49",
+     "tata_medicare_pw#p15",
+     "hdfc_optima_secure_pw#p42",
+     "hdfc_optima_secure_pw#p32",
+     "hdfc_optima_secure_pw#p35"
+    ],
+    "OS09": [
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p11",
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_pw#p6"
+    ],
+    "SF01": [
+     "hdfc_optima_secure_pw#p52",
+     "star_family_health_optima_pw#p9",
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p51",
+     "star_family_health_optima_pw#p15"
+    ],
+    "SF02": [
+     "hdfc_optima_secure_pw#p52",
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p15",
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p51"
+    ],
+    "SF03": [
+     "star_family_health_optima_pw#p13",
+     "hdfc_optima_secure_pw#p52",
+     "star_family_health_optima_pw#p8",
+     "hdfc_optima_secure_pw#p28",
+     "star_family_health_optima_pw#p15"
+    ],
+    "SF04": [
+     "star_family_health_optima_pw#p20",
+     "niva_reassure2_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "star_family_health_optima_pw#p17",
+     "tata_medicare_pw#p39"
+    ],
+    "SF05": [
+     "star_family_health_optima_pw#p19",
+     "star_family_health_optima_pw#p17",
+     "star_family_health_optima_pw#p32",
+     "niva_reassure2_pw#p4",
+     "star_family_health_optima_pw#p20"
+    ],
+    "SF06": [
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p32",
+     "star_family_health_optima_pw#p19",
+     "star_family_health_optima_pw#p20",
+     "hdfc_optima_secure_cis#p5"
+    ],
+    "SF07": [
+     "star_family_health_optima_pw#p8",
+     "hdfc_optima_secure_pw#p52",
+     "hdfc_optima_secure_pw#p51",
+     "star_family_health_optima_pw#p10",
+     "star_family_health_optima_pw#p15"
+    ],
+    "SF08": [
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p29",
+     "hdfc_optima_secure_pw#p7",
+     "tata_medicare_pw#p31"
+    ],
+    "SF09": [
+     "star_family_health_optima_pw#p22",
+     "hdfc_optima_secure_pw#p28",
+     "care_supreme_pw#p34",
+     "hdfc_optima_secure_pw#p29",
+     "care_supreme_pw#p35"
+    ],
+    "SF10": [
+     "hdfc_optima_secure_pw#p18",
+     "star_family_health_optima_pw#p12",
+     "star_family_health_optima_pw#p20",
+     "star_family_health_optima_pw#p15",
+     "star_family_health_optima_pw#p32"
+    ],
+    "SF11": [
+     "star_family_health_optima_pw#p26",
+     "tata_medicare_pw#p38",
+     "star_family_health_optima_pw#p19",
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p17"
+    ],
+    "SF12": [
+     "star_family_health_optima_pw#p27",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "star_family_health_optima_pw#p32",
+     "star_family_health_optima_pw#p19",
+     "care_supreme_pw#p18"
+    ],
+    "SF13": [
+     "star_family_health_optima_pw#p15",
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p16",
+     "care_supreme_pw#p33",
+     "star_family_health_optima_pw#p20"
+    ],
+    "SF14": [
+     "niva_reassure2_pw#p13",
+     "hdfc_optima_secure_pw#p35",
+     "care_supreme_pw#p48",
+     "hdfc_optima_secure_cis#p7",
+     "hdfc_arogya_sanjeevani_pw#p15"
+    ],
+    "SF16": [
+     "hdfc_optima_secure_pw#p52",
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "star_family_health_optima_pw#p13",
+     "star_family_health_optima_pw#p7"
+    ],
+    "NR01": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p18"
+    ],
+    "NR02": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p13"
+    ],
+    "NR03": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5",
+     "care_supreme_pw#p15",
+     "hdfc_optima_secure_pw#p15"
+    ],
+    "NR04": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p20"
+    ],
+    "NR05": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p18"
+    ],
+    "NR06": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p12"
+    ],
+    "NR07": [
+     "niva_reassure2_pw#p7",
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p8"
+    ],
+    "NR08": [
+     "niva_reassure2_pw#p7",
+     "niva_reassure2_pw#p9",
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p6"
+    ],
+    "NR09": [
+     "niva_reassure2_pw#p13",
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "care_supreme_pw#p48",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR10": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p4"
+    ],
+    "NR11": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p16"
+    ],
+    "NR12": [
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p5"
+    ],
+    "CS01": [
+     "care_supreme_pw#p20",
+     "hdfc_optima_secure_pw#p12",
+     "care_supreme_pw#p23",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "care_supreme_pw#p58"
+    ],
+    "CS02": [
+     "care_supreme_pw#p22",
+     "niva_reassure2_pw#p13",
+     "care_supreme_pw#p21",
+     "tata_medicare_pw#p1",
+     "care_supreme_pw#p26"
+    ],
+    "CS03": [
+     "care_supreme_pw#p15",
+     "care_supreme_pw#p32",
+     "care_supreme_pw#p21",
+     "care_supreme_pw#p27",
+     "tata_medicare_pw#p18"
+    ],
+    "CS04": [
+     "care_supreme_pw#p34",
+     "star_family_health_optima_pw#p5",
+     "niva_reassure2_pw#p10",
+     "care_supreme_pw#p9",
+     "star_family_health_optima_pw#p22"
+    ],
+    "CS05": [
+     "tata_medicare_pw#p12",
+     "niva_reassure2_pw#p4",
+     "care_supreme_pw#p36",
+     "care_supreme_pw#p17",
+     "care_supreme_pw#p45"
+    ],
+    "CS06": [
+     "care_supreme_pw#p15",
+     "care_supreme_pw#p20",
+     "star_family_health_optima_pw#p8",
+     "niva_reassure2_pw#p4",
+     "hdfc_optima_secure_pw#p11"
+    ],
+    "CS07": [
+     "care_supreme_pw#p24",
+     "care_supreme_pw#p34",
+     "care_supreme_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "care_supreme_pw#p9"
+    ],
+    "CS08": [
+     "niva_reassure2_pw#p13",
+     "care_supreme_pw#p48",
+     "hdfc_optima_secure_pw#p35",
+     "hdfc_optima_secure_cis#p7",
+     "care_supreme_pw#p45"
+    ],
+    "TM01": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p12",
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p24"
+    ],
+    "TM02": [
+     "tata_medicare_pw#p12",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p34",
+     "tata_medicare_pw#p22"
+    ],
+    "TM03": [
+     "tata_medicare_pw#p14",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p42",
+     "tata_medicare_pw#p33",
+     "tata_medicare_pw#p19"
+    ],
+    "TM04": [
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p16",
+     "tata_medicare_pw#p19",
+     "tata_medicare_pw#p36"
+    ],
+    "TM05": [
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p8",
+     "tata_medicare_pw#p9",
+     "tata_medicare_pw#p32"
+    ],
+    "TM06": [
+     "niva_reassure2_pw#p13",
+     "tata_medicare_pw#p33",
+     "tata_medicare_pw#p1",
+     "care_supreme_pw#p48",
+     "hdfc_optima_secure_pw#p35"
+    ],
+    "TM07": [
+     "tata_medicare_pw#p18",
+     "tata_medicare_pw#p19",
+     "tata_medicare_pw#p33",
+     "tata_medicare_pw#p16",
+     "tata_medicare_pw#p14"
+    ],
+    "TM08": [
+     "tata_medicare_pw#p26",
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p20"
+    ]
+   }
+  },
+  "patram_card|clean|my_policy": {
+   "reader": "patram_card",
+   "condition": "clean",
+   "mode": "my_policy",
+   "coverage": 0.014,
+   "R@1": [
+    0.10606060606060606,
+    0.030303030303030304,
+    0.18181818181818182
+   ],
+   "R@3": [
+    0.10606060606060606,
+    0.030303030303030304,
+    0.18181818181818182
+   ],
+   "R@5": [
+    0.18181818181818182,
+    0.09090909090909091,
+    0.2727272727272727
+   ],
+   "MRR@10": [
+    0.1571969696969697,
+    0.08674242424242423,
+    0.23344155844155842
+   ],
+   "top5": {
+    "AS01": [
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS02": [
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS03": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS04": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS05": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS06": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS07": [
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS10": [
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS11": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS12": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS13": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS14": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "OS01": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS02": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS03": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS04": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS05": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS06": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS07": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS08": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS09": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "SF01": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF02": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF03": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF04": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF05": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF06": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF07": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF08": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF09": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF10": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF11": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF12": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF13": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF14": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF16": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "NR01": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR02": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR03": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR04": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR05": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR06": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR07": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR08": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR09": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR10": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR11": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR12": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "CS01": [
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4"
+    ],
+    "CS02": [
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4",
+     "care_supreme_pw#p5"
+    ],
+    "CS03": [
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4"
+    ],
+    "CS04": [
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4",
+     "care_supreme_pw#p5"
+    ],
+    "CS05": [
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4"
+    ],
+    "CS06": [
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4"
+    ],
+    "CS07": [
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4",
+     "care_supreme_pw#p5"
+    ],
+    "CS08": [
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4",
+     "care_supreme_pw#p5"
+    ],
+    "TM01": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4",
+     "tata_medicare_pw#p5"
+    ],
+    "TM02": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4",
+     "tata_medicare_pw#p5"
+    ],
+    "TM03": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4",
+     "tata_medicare_pw#p5"
+    ],
+    "TM04": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4",
+     "tata_medicare_pw#p5"
+    ],
+    "TM05": [
+     "tata_medicare_pw#p10",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4"
+    ],
+    "TM06": [
+     "tata_medicare_pw#p10",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4"
+    ],
+    "TM07": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4",
+     "tata_medicare_pw#p5"
+    ],
+    "TM08": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4",
+     "tata_medicare_pw#p5"
+    ]
+   }
+  },
+  "patram_card|clean|library": {
+   "reader": "patram_card",
+   "condition": "clean",
+   "mode": "library",
+   "coverage": 0.014,
+   "R@1": [
+    0.09090909090909091,
+    0.030303030303030304,
+    0.16666666666666666
+   ],
+   "R@3": [
+    0.10606060606060606,
+    0.030303030303030304,
+    0.18181818181818182
+   ],
+   "R@5": [
+    0.10606060606060606,
+    0.030303030303030304,
+    0.18181818181818182
+   ],
+   "MRR@10": [
+    0.09932659932659932,
+    0.03535353535353535,
+    0.17003367003367
+   ],
+   "top5": {
+    "AS01": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS02": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS03": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS04": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS05": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS06": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS07": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS08": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS10": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS11": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS12": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS13": [
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS14": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "OS01": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "OS02": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "OS03": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "OS04": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "OS05": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "OS06": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "OS07": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "OS08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "OS09": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "SF01": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "SF02": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF03": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "SF04": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF05": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF06": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "SF07": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF08": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "SF10": [
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF11": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "SF12": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "SF13": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "SF14": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF16": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "NR01": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "NR02": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "NR03": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "NR04": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "NR05": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "NR06": [
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "NR07": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "NR08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "NR09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "NR10": [
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "NR11": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "NR12": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "CS01": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "CS02": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "CS03": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "CS04": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "CS05": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "CS06": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "CS07": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "CS08": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "TM01": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "TM02": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "TM03": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "TM04": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "TM05": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "TM06": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "TM07": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "TM08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ]
+   }
+  },
+  "rapidocr|photo|my_policy": {
+   "reader": "rapidocr",
+   "condition": "photo",
+   "mode": "my_policy",
+   "coverage": 1.0,
+   "R@1": [
+    0.5303030303030303,
+    0.4090909090909091,
+    0.6515151515151515
+   ],
+   "R@3": [
+    0.696969696969697,
+    0.5909090909090909,
+    0.803030303030303
+   ],
+   "R@5": [
+    0.7878787878787878,
+    0.6818181818181818,
+    0.8787878787878788
+   ],
+   "MRR@10": [
+    0.6417207792207792,
+    0.5457792207792208,
+    0.7365440115440115
+   ],
+   "top5": {
+    "AS01": [
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p18",
+     "hdfc_arogya_sanjeevani_pw#p24"
+    ],
+    "AS02": [
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p25"
+    ],
+    "AS03": [
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p11",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p15"
+    ],
+    "AS04": [
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p15",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p6"
+    ],
+    "AS05": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p5",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p11"
+    ],
+    "AS06": [
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p5",
+     "hdfc_arogya_sanjeevani_pw#p21"
+    ],
+    "AS07": [
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p18",
+     "hdfc_arogya_sanjeevani_pw#p25",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p18",
+     "hdfc_arogya_sanjeevani_pw#p7"
+    ],
+    "AS09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p6",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p21",
+     "hdfc_arogya_sanjeevani_pw#p10"
+    ],
+    "AS10": [
+     "hdfc_arogya_sanjeevani_pw#p22",
+     "hdfc_arogya_sanjeevani_pw#p6",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p13",
+     "hdfc_arogya_sanjeevani_pw#p19"
+    ],
+    "AS11": [
+     "hdfc_arogya_sanjeevani_pw#p12",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p15"
+    ],
+    "AS12": [
+     "hdfc_arogya_sanjeevani_pw#p15",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p19",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS13": [
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p15",
+     "hdfc_arogya_sanjeevani_pw#p11"
+    ],
+    "AS14": [
+     "hdfc_arogya_sanjeevani_pw#p11",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p15",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "OS01": [
+     "hdfc_optima_secure_cis#p6",
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_optima_secure_pw#p11",
+     "hdfc_optima_secure_pw#p25",
+     "hdfc_optima_secure_pw#p10"
+    ],
+    "OS02": [
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_cis#p2",
+     "hdfc_optima_secure_pw#p13",
+     "hdfc_optima_secure_pw#p7"
+    ],
+    "OS03": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_cis#p5",
+     "hdfc_optima_secure_pw#p29",
+     "hdfc_optima_secure_pw#p39",
+     "hdfc_optima_secure_cis#p2"
+    ],
+    "OS04": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_cis#p5",
+     "hdfc_optima_secure_cis#p8",
+     "hdfc_optima_secure_pw#p39",
+     "hdfc_optima_secure_pw#p37"
+    ],
+    "OS05": [
+     "hdfc_optima_secure_cis#p7",
+     "hdfc_optima_secure_pw#p35",
+     "hdfc_optima_secure_pw#p37",
+     "hdfc_optima_secure_cis#p8",
+     "hdfc_optima_secure_pw#p40"
+    ],
+    "OS06": [
+     "hdfc_optima_secure_pw#p15",
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p24",
+     "hdfc_optima_secure_pw#p51",
+     "hdfc_optima_secure_cis#p2"
+    ],
+    "OS07": [
+     "hdfc_optima_secure_pw#p17",
+     "hdfc_optima_secure_pw#p27",
+     "hdfc_optima_secure_pw#p39",
+     "hdfc_optima_secure_pw#p19",
+     "hdfc_optima_secure_pw#p16"
+    ],
+    "OS08": [
+     "hdfc_optima_secure_pw#p49",
+     "hdfc_optima_secure_cis#p5",
+     "hdfc_optima_secure_pw#p36",
+     "hdfc_optima_secure_pw#p32",
+     "hdfc_optima_secure_pw#p51"
+    ],
+    "OS09": [
+     "hdfc_optima_secure_pw#p11",
+     "hdfc_optima_secure_pw#p6",
+     "hdfc_optima_secure_cis#p6",
+     "hdfc_optima_secure_cis#p5",
+     "hdfc_optima_secure_pw#p43"
+    ],
+    "SF01": [
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p10",
+     "star_family_health_optima_pw#p12",
+     "star_family_health_optima_pw#p11"
+    ],
+    "SF02": [
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p10",
+     "star_family_health_optima_pw#p12",
+     "star_family_health_optima_pw#p8"
+    ],
+    "SF03": [
+     "star_family_health_optima_pw#p13",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p10",
+     "star_family_health_optima_pw#p12"
+    ],
+    "SF04": [
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p20",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p23"
+    ],
+    "SF05": [
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p29"
+    ],
+    "SF06": [
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p35",
+     "star_family_health_optima_pw#p10"
+    ],
+    "SF07": [
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p10",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p11",
+     "star_family_health_optima_pw#p12"
+    ],
+    "SF08": [
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p28"
+    ],
+    "SF09": [
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p23",
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p3"
+    ],
+    "SF10": [
+     "star_family_health_optima_pw#p12",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p28",
+     "star_family_health_optima_pw#p32",
+     "star_family_health_optima_pw#p14"
+    ],
+    "SF11": [
+     "star_family_health_optima_pw#p26",
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p8"
+    ],
+    "SF12": [
+     "star_family_health_optima_pw#p27",
+     "star_family_health_optima_pw#p31",
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p30",
+     "star_family_health_optima_pw#p8"
+    ],
+    "SF13": [
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p15",
+     "star_family_health_optima_pw#p16",
+     "star_family_health_optima_pw#p21",
+     "star_family_health_optima_pw#p30"
+    ],
+    "SF14": [
+     "star_family_health_optima_pw#p30",
+     "star_family_health_optima_pw#p9",
+     "star_family_health_optima_pw#p29",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p28"
+    ],
+    "SF16": [
+     "star_family_health_optima_pw#p13",
+     "star_family_health_optima_pw#p8",
+     "star_family_health_optima_pw#p7",
+     "star_family_health_optima_pw#p14",
+     "star_family_health_optima_pw#p10"
+    ],
+    "NR01": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p21",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4"
+    ],
+    "NR02": [
+     "niva_reassure2_pw#p13",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p20",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p14"
+    ],
+    "NR03": [
+     "niva_reassure2_pw#p20",
+     "niva_reassure2_pw#p6",
+     "niva_reassure2_pw#p21",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2"
+    ],
+    "NR04": [
+     "niva_reassure2_pw#p20",
+     "niva_reassure2_pw#p24",
+     "niva_reassure2_pw#p23",
+     "niva_reassure2_pw#p22",
+     "niva_reassure2_pw#p1"
+    ],
+    "NR05": [
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p12",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p1"
+    ],
+    "NR06": [
+     "niva_reassure2_pw#p12",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p14",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p1"
+    ],
+    "NR07": [
+     "niva_reassure2_pw#p7",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p14",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2"
+    ],
+    "NR08": [
+     "niva_reassure2_pw#p6",
+     "niva_reassure2_pw#p9",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p18"
+    ],
+    "NR09": [
+     "niva_reassure2_pw#p13",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p14",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p12"
+    ],
+    "NR10": [
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p12",
+     "niva_reassure2_pw#p20",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR11": [
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p24",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p23",
+     "niva_reassure2_pw#p17"
+    ],
+    "NR12": [
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p7",
+     "niva_reassure2_pw#p14",
+     "niva_reassure2_pw#p13",
+     "niva_reassure2_pw#p16"
+    ],
+    "CS01": [
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p23",
+     "care_supreme_pw#p58",
+     "care_supreme_pw#p24",
+     "care_supreme_pw#p14"
+    ],
+    "CS02": [
+     "care_supreme_pw#p22",
+     "care_supreme_pw#p59",
+     "care_supreme_pw#p32",
+     "care_supreme_pw#p15",
+     "care_supreme_pw#p27"
+    ],
+    "CS03": [
+     "care_supreme_pw#p21",
+     "care_supreme_pw#p27",
+     "care_supreme_pw#p59",
+     "care_supreme_pw#p15",
+     "care_supreme_pw#p22"
+    ],
+    "CS04": [
+     "care_supreme_pw#p34",
+     "care_supreme_pw#p35",
+     "care_supreme_pw#p10",
+     "care_supreme_pw#p8",
+     "care_supreme_pw#p46"
+    ],
+    "CS05": [
+     "care_supreme_pw#p54",
+     "care_supreme_pw#p45",
+     "care_supreme_pw#p36",
+     "care_supreme_pw#p16",
+     "care_supreme_pw#p17"
+    ],
+    "CS06": [
+     "care_supreme_pw#p15",
+     "care_supreme_pw#p31",
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p11",
+     "care_supreme_pw#p21"
+    ],
+    "CS07": [
+     "care_supreme_pw#p24",
+     "care_supreme_pw#p10",
+     "care_supreme_pw#p35",
+     "care_supreme_pw#p13",
+     "care_supreme_pw#p9"
+    ],
+    "CS08": [
+     "care_supreme_pw#p48",
+     "care_supreme_pw#p46",
+     "care_supreme_pw#p47",
+     "care_supreme_pw#p18",
+     "care_supreme_pw#p36"
+    ],
+    "TM01": [
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p28",
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p29",
+     "tata_medicare_pw#p27"
+    ],
+    "TM02": [
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p18",
+     "tata_medicare_pw#p27",
+     "tata_medicare_pw#p31"
+    ],
+    "TM03": [
+     "tata_medicare_pw#p42",
+     "tata_medicare_pw#p17",
+     "tata_medicare_pw#p16",
+     "tata_medicare_pw#p14",
+     "tata_medicare_pw#p33"
+    ],
+    "TM04": [
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p41",
+     "tata_medicare_pw#p18",
+     "tata_medicare_pw#p36"
+    ],
+    "TM05": [
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p5",
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p32",
+     "tata_medicare_pw#p11"
+    ],
+    "TM06": [
+     "tata_medicare_pw#p33",
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p32",
+     "tata_medicare_pw#p5",
+     "tata_medicare_pw#p13"
+    ],
+    "TM07": [
+     "tata_medicare_pw#p18",
+     "tata_medicare_pw#p32",
+     "tata_medicare_pw#p33",
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p16"
+    ],
+    "TM08": [
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p20",
+     "tata_medicare_pw#p40",
+     "tata_medicare_pw#p28"
+    ]
+   }
+  },
+  "rapidocr|photo|library": {
+   "reader": "rapidocr",
+   "condition": "photo",
+   "mode": "library",
+   "coverage": 1.0,
+   "R@1": [
+    0.21212121212121213,
+    0.12121212121212122,
+    0.3181818181818182
+   ],
+   "R@3": [
+    0.42424242424242425,
+    0.30303030303030304,
+    0.5454545454545454
+   ],
+   "R@5": [
+    0.48484848484848486,
+    0.36363636363636365,
+    0.6060606060606061
+   ],
+   "MRR@10": [
+    0.3419312169312169,
+    0.2550805675805676,
+    0.43394059644059646
+   ],
+   "top5": {
+    "AS01": [
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p7",
+     "hdfc_arogya_sanjeevani_pw#p13",
+     "hdfc_optima_secure_cis#p6",
+     "hdfc_optima_secure_pw#p12"
+    ],
+    "AS02": [
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p25",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8"
+    ],
+    "AS03": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "care_supreme_pw#p35",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS04": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p13"
+    ],
+    "AS05": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p5",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_pw#p30"
+    ],
+    "AS06": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p5",
+     "care_supreme_pw#p18",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p17"
+    ],
+    "AS07": [
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p13",
+     "hdfc_arogya_sanjeevani_pw#p28",
+     "hdfc_arogya_sanjeevani_pw#p25",
+     "star_family_health_optima_pw#p8"
+    ],
+    "AS08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p13",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_arogya_sanjeevani_pw#p5",
+     "hdfc_arogya_sanjeevani_pw#p13",
+     "hdfc_arogya_sanjeevani_pw#p8"
+    ],
+    "AS10": [
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p13",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p17"
+    ],
+    "AS11": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS12": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p17",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS13": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_optima_secure_pw#p51",
+     "hdfc_arogya_sanjeevani_pw#p5",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS14": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p24",
+     "hdfc_arogya_sanjeevani_pw#p11",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "OS01": [
+     "hdfc_optima_secure_pw#p12",
+     "hdfc_optima_secure_pw#p11",
+     "care_supreme_pw#p20",
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_pw#p52"
+    ],
+    "OS02": [
+     "hdfc_optima_secure_pw#p13",
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p30",
+     "hdfc_optima_secure_pw#p36"
+    ],
+    "OS03": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_optima_secure_pw#p29",
+     "hdfc_optima_secure_pw#p23",
+     "hdfc_optima_secure_pw#p37"
+    ],
+    "OS04": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p37",
+     "hdfc_optima_secure_pw#p23",
+     "hdfc_optima_secure_pw#p40",
+     "care_supreme_pw#p34"
+    ],
+    "OS05": [
+     "hdfc_optima_secure_pw#p35",
+     "hdfc_optima_secure_cis#p7",
+     "hdfc_optima_secure_pw#p37",
+     "care_supreme_pw#p48",
+     "tata_medicare_pw#p33"
+    ],
+    "OS06": [
+     "hdfc_optima_secure_pw#p15",
+     "hdfc_optima_secure_pw#p24",
+     "hdfc_optima_secure_pw#p50",
+     "hdfc_optima_secure_pw#p23",
+     "hdfc_optima_secure_pw#p51"
+    ],
+    "OS07": [
+     "hdfc_optima_secure_pw#p27",
+     "hdfc_optima_secure_pw#p23",
+     "hdfc_optima_secure_pw#p17",
+     "hdfc_optima_secure_pw#p52",
+     "hdfc_optima_secure_pw#p37"
+    ],
+    "OS08": [
+     "tata_medicare_pw#p15",
+     "hdfc_optima_secure_pw#p49",
+     "hdfc_optima_secure_pw#p36",
+     "hdfc_optima_secure_pw#p26",
+     "care_supreme_pw#p39"
+    ],
+    "OS09": [
+     "hdfc_optima_secure_pw#p11",
+     "hdfc_optima_secure_pw#p26",
+     "hdfc_optima_secure_pw#p52",
+     "hdfc_optima_secure_pw#p43",
+     "hdfc_optima_secure_pw#p13"
+    ],
+    "SF01": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p51",
+     "care_supreme_pw#p79",
+     "care_supreme_pw#p81",
+     "care_supreme_pw#p80"
+    ],
+    "SF02": [
+     "hdfc_optima_secure_pw#p51",
+     "care_supreme_pw#p81",
+     "hdfc_optima_secure_pw#p28",
+     "care_supreme_pw#p79",
+     "care_supreme_pw#p80"
+    ],
+    "SF03": [
+     "hdfc_optima_secure_pw#p28",
+     "niva_reassure2_pw#p6",
+     "care_supreme_pw#p79",
+     "care_supreme_pw#p81",
+     "care_supreme_pw#p80"
+    ],
+    "SF04": [
+     "star_family_health_optima_pw#p20",
+     "tata_medicare_pw#p39",
+     "tata_medicare_pw#p31",
+     "star_family_health_optima_pw#p29",
+     "hdfc_optima_secure_pw#p50"
+    ],
+    "SF05": [
+     "care_supreme_pw#p18",
+     "star_family_health_optima_pw#p20",
+     "care_supreme_pw#p79",
+     "care_supreme_pw#p80",
+     "care_supreme_pw#p81"
+    ],
+    "SF06": [
+     "star_family_health_optima_pw#p20",
+     "star_family_health_optima_pw#p8",
+     "hdfc_optima_secure_cis#p5",
+     "star_family_health_optima_pw#p19",
+     "hdfc_optima_secure_pw#p15"
+    ],
+    "SF07": [
+     "care_supreme_pw#p81",
+     "care_supreme_pw#p79",
+     "star_family_health_optima_pw#p8",
+     "care_supreme_pw#p80",
+     "hdfc_optima_secure_pw#p15"
+    ],
+    "SF08": [
+     "care_supreme_pw#p34",
+     "hdfc_optima_secure_pw#p28",
+     "tata_medicare_pw#p31",
+     "star_family_health_optima_pw#p5",
+     "star_family_health_optima_pw#p29"
+    ],
+    "SF09": [
+     "care_supreme_pw#p34",
+     "hdfc_optima_secure_pw#p28",
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p20",
+     "star_family_health_optima_pw#p4"
+    ],
+    "SF10": [
+     "star_family_health_optima_pw#p20",
+     "hdfc_optima_secure_pw#p18",
+     "care_supreme_pw#p79",
+     "care_supreme_pw#p81",
+     "care_supreme_pw#p80"
+    ],
+    "SF11": [
+     "star_family_health_optima_pw#p20",
+     "care_supreme_pw#p2",
+     "tata_medicare_pw#p39",
+     "star_family_health_optima_pw#p4",
+     "care_supreme_pw#p46"
+    ],
+    "SF12": [
+     "care_supreme_pw#p18",
+     "star_family_health_optima_pw#p20",
+     "care_supreme_pw#p54",
+     "hdfc_optima_secure_pw#p42",
+     "care_supreme_pw#p79"
+    ],
+    "SF13": [
+     "star_family_health_optima_pw#p15",
+     "star_family_health_optima_pw#p20",
+     "star_family_health_optima_pw#p22",
+     "star_family_health_optima_pw#p16",
+     "star_family_health_optima_pw#p17"
+    ],
+    "SF14": [
+     "hdfc_optima_secure_cis#p7",
+     "tata_medicare_pw#p33",
+     "hdfc_optima_secure_pw#p35",
+     "star_family_health_optima_pw#p20",
+     "care_supreme_pw#p48"
+    ],
+    "SF16": [
+     "hdfc_optima_secure_pw#p28",
+     "hdfc_optima_secure_pw#p51",
+     "care_supreme_pw#p79",
+     "care_supreme_pw#p81",
+     "care_supreme_pw#p80"
+    ],
+    "NR01": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p23",
+     "niva_reassure2_pw#p19",
+     "niva_reassure2_pw#p18"
+    ],
+    "NR02": [
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p23",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR03": [
+     "niva_reassure2_pw#p15",
+     "hdfc_optima_secure_pw#p15",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p23",
+     "niva_reassure2_pw#p20"
+    ],
+    "NR04": [
+     "niva_reassure2_pw#p23",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p20",
+     "niva_reassure2_pw#p19"
+    ],
+    "NR05": [
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p23",
+     "star_family_health_optima_pw#p5"
+    ],
+    "NR06": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p23",
+     "niva_reassure2_pw#p18"
+    ],
+    "NR07": [
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p7",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p23"
+    ],
+    "NR08": [
+     "niva_reassure2_pw#p6",
+     "niva_reassure2_pw#p9",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR09": [
+     "niva_reassure2_pw#p15",
+     "hdfc_optima_secure_cis#p7",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p23",
+     "niva_reassure2_pw#p13"
+    ],
+    "NR10": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p23",
+     "niva_reassure2_pw#p5",
+     "niva_reassure2_pw#p19"
+    ],
+    "NR11": [
+     "niva_reassure2_pw#p23",
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p16"
+    ],
+    "NR12": [
+     "niva_reassure2_pw#p15",
+     "niva_reassure2_pw#p10",
+     "niva_reassure2_pw#p16",
+     "niva_reassure2_pw#p18",
+     "niva_reassure2_pw#p7"
+    ],
+    "CS01": [
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p23",
+     "care_supreme_pw#p58",
+     "hdfc_optima_secure_pw#p12"
+    ],
+    "CS02": [
+     "care_supreme_pw#p22",
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p15",
+     "niva_reassure2_pw#p6",
+     "hdfc_optima_secure_pw#p51"
+    ],
+    "CS03": [
+     "care_supreme_pw#p15",
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p21",
+     "care_supreme_pw#p27",
+     "hdfc_optima_secure_pw#p27"
+    ],
+    "CS04": [
+     "star_family_health_optima_pw#p5",
+     "care_supreme_pw#p34",
+     "star_family_health_optima_pw#p22",
+     "hdfc_optima_secure_pw#p28",
+     "care_supreme_pw#p1"
+    ],
+    "CS05": [
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p16",
+     "tata_medicare_pw#p31",
+     "care_supreme_pw#p54",
+     "hdfc_optima_secure_pw#p50"
+    ],
+    "CS06": [
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p15",
+     "star_family_health_optima_pw#p8",
+     "hdfc_optima_secure_pw#p15",
+     "care_supreme_pw#p20"
+    ],
+    "CS07": [
+     "care_supreme_pw#p10",
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p24",
+     "care_supreme_pw#p13",
+     "hdfc_arogya_sanjeevani_pw#p10"
+    ],
+    "CS08": [
+     "hdfc_optima_secure_cis#p7",
+     "care_supreme_pw#p48",
+     "hdfc_optima_secure_pw#p35",
+     "care_supreme_pw#p1",
+     "tata_medicare_pw#p33"
+    ],
+    "TM01": [
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p39",
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p28",
+     "tata_medicare_pw#p22"
+    ],
+    "TM02": [
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p16",
+     "care_supreme_pw#p18",
+     "tata_medicare_pw#p27"
+    ],
+    "TM03": [
+     "tata_medicare_pw#p16",
+     "tata_medicare_pw#p49",
+     "tata_medicare_pw#p14",
+     "tata_medicare_pw#p33",
+     "tata_medicare_pw#p1"
+    ],
+    "TM04": [
+     "tata_medicare_pw#p13",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p16",
+     "tata_medicare_pw#p49",
+     "tata_medicare_pw#p36"
+    ],
+    "TM05": [
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p5",
+     "tata_medicare_pw#p31",
+     "tata_medicare_pw#p32",
+     "star_family_health_optima_pw#p5"
+    ],
+    "TM06": [
+     "tata_medicare_pw#p33",
+     "hdfc_optima_secure_cis#p7",
+     "care_supreme_pw#p48",
+     "hdfc_optima_secure_pw#p35",
+     "tata_medicare_pw#p13"
+    ],
+    "TM07": [
+     "tata_medicare_pw#p18",
+     "care_supreme_pw#p22",
+     "tata_medicare_pw#p33",
+     "tata_medicare_pw#p16",
+     "tata_medicare_pw#p22"
+    ],
+    "TM08": [
+     "tata_medicare_pw#p22",
+     "tata_medicare_pw#p20",
+     "tata_medicare_pw#p16",
+     "tata_medicare_pw#p40",
+     "tata_medicare_pw#p1"
+    ]
+   }
+  },
+  "patram_card|photo|my_policy": {
+   "reader": "patram_card",
+   "condition": "photo",
+   "mode": "my_policy",
+   "coverage": 0.014,
+   "R@1": [
+    0.09090909090909091,
+    0.030303030303030304,
+    0.16666666666666666
+   ],
+   "R@3": [
+    0.09090909090909091,
+    0.030303030303030304,
+    0.16666666666666666
+   ],
+   "R@5": [
+    0.16666666666666666,
+    0.09090909090909091,
+    0.25757575757575757
+   ],
+   "MRR@10": [
+    0.14204545454545456,
+    0.0804112554112554,
+    0.21298701298701297
+   ],
+   "top5": {
+    "AS01": [
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS02": [
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS03": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS04": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS05": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS06": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS07": [
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS10": [
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "AS11": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS12": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS13": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS14": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "OS01": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS02": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS03": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS04": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS05": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS06": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS07": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS08": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "OS09": [
+     "hdfc_optima_secure_pw#p1",
+     "hdfc_optima_secure_pw#p2",
+     "hdfc_optima_secure_pw#p3",
+     "hdfc_optima_secure_pw#p4",
+     "hdfc_optima_secure_pw#p5"
+    ],
+    "SF01": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF02": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF03": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF04": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF05": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF06": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF07": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF08": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF09": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF10": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF11": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF12": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF13": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF14": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "SF16": [
+     "star_family_health_optima_pw#p1",
+     "star_family_health_optima_pw#p2",
+     "star_family_health_optima_pw#p3",
+     "star_family_health_optima_pw#p4",
+     "star_family_health_optima_pw#p5"
+    ],
+    "NR01": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR02": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR03": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR04": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR05": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR06": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR07": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR08": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR09": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR10": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR11": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "NR12": [
+     "niva_reassure2_pw#p1",
+     "niva_reassure2_pw#p2",
+     "niva_reassure2_pw#p3",
+     "niva_reassure2_pw#p4",
+     "niva_reassure2_pw#p5"
+    ],
+    "CS01": [
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4",
+     "care_supreme_pw#p5"
+    ],
+    "CS02": [
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4",
+     "care_supreme_pw#p5"
+    ],
+    "CS03": [
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4"
+    ],
+    "CS04": [
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4",
+     "care_supreme_pw#p5"
+    ],
+    "CS05": [
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4"
+    ],
+    "CS06": [
+     "care_supreme_pw#p20",
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4"
+    ],
+    "CS07": [
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4",
+     "care_supreme_pw#p5"
+    ],
+    "CS08": [
+     "care_supreme_pw#p1",
+     "care_supreme_pw#p2",
+     "care_supreme_pw#p3",
+     "care_supreme_pw#p4",
+     "care_supreme_pw#p5"
+    ],
+    "TM01": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4",
+     "tata_medicare_pw#p5"
+    ],
+    "TM02": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4",
+     "tata_medicare_pw#p5"
+    ],
+    "TM03": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4",
+     "tata_medicare_pw#p5"
+    ],
+    "TM04": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4",
+     "tata_medicare_pw#p5"
+    ],
+    "TM05": [
+     "tata_medicare_pw#p10",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4"
+    ],
+    "TM06": [
+     "tata_medicare_pw#p10",
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4"
+    ],
+    "TM07": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4",
+     "tata_medicare_pw#p5"
+    ],
+    "TM08": [
+     "tata_medicare_pw#p1",
+     "tata_medicare_pw#p2",
+     "tata_medicare_pw#p3",
+     "tata_medicare_pw#p4",
+     "tata_medicare_pw#p5"
+    ]
+   }
+  },
+  "patram_card|photo|library": {
+   "reader": "patram_card",
+   "condition": "photo",
+   "mode": "library",
+   "coverage": 0.014,
+   "R@1": [
+    0.030303030303030304,
+    0.0,
+    0.07575757575757576
+   ],
+   "R@3": [
+    0.09090909090909091,
+    0.030303030303030304,
+    0.16666666666666666
+   ],
+   "R@5": [
+    0.09090909090909091,
+    0.030303030303030304,
+    0.16666666666666666
+   ],
+   "MRR@10": [
+    0.06418350168350168,
+    0.020622895622895623,
+    0.1191077441077441
+   ],
+   "top5": {
+    "AS01": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS02": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS03": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS04": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS05": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS06": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS07": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS08": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "AS09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS10": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "AS11": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS12": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS13": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "AS14": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "OS01": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "OS02": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "OS03": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "OS04": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "OS05": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "OS06": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "OS07": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "OS08": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "OS09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "SF01": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "SF02": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "SF03": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "SF04": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF05": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF06": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "SF07": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF08": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "SF10": [
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF11": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "SF12": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "SF13": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "SF14": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "SF16": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "NR01": [
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "NR02": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "NR03": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "NR04": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "NR05": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "NR06": [
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "NR07": [
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "NR08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "NR09": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "NR10": [
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "NR11": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "NR12": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "CS01": [
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4",
+     "hdfc_arogya_sanjeevani_pw#p5"
+    ],
+    "CS02": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "CS03": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "CS04": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "CS05": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "CS06": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "CS07": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "CS08": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "TM01": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "TM02": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "TM03": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3",
+     "hdfc_arogya_sanjeevani_pw#p4"
+    ],
+    "TM04": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ],
+    "TM05": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "TM06": [
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "tata_medicare_pw#p10",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "TM07": [
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "hdfc_arogya_sanjeevani_pw#p9",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2"
+    ],
+    "TM08": [
+     "hdfc_arogya_sanjeevani_pw#p8",
+     "care_supreme_pw#p20",
+     "hdfc_arogya_sanjeevani_pw#p1",
+     "hdfc_arogya_sanjeevani_pw#p2",
+     "hdfc_arogya_sanjeevani_pw#p3"
+    ]
+   }
+  }
+ },
+ "paired_R@3": {
+  "patram_card|photo|my_policy - rapidocr|photo|my_policy": [
+   -0.6060606060606061,
+   -0.7424242424242424,
+   -0.4696969696969697
+  ],
+  "patram_card|photo|library - rapidocr|photo|library": [
+   -0.3333333333333333,
+   -0.4696969696969697,
+   -0.19696969696969696
+  ],
+  "patram_card|clean|my_policy - text_layer|clean|my_policy": [
+   -0.8181818181818182,
+   -0.9090909090909091,
+   -0.7272727272727273
+  ],
+  "patram_card|clean|library - text_layer|clean|library": [
+   -0.7121212121212122,
+   -0.8181818181818182,
+   -0.6060606060606061
+  ]
+ }
+}

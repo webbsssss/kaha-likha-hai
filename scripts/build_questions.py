@@ -318,6 +318,31 @@ Q = [
 ]
 
 
+NEG = "NEG"  # the answer must say no / not covered / excluded
+N30, N60, N90, N36 = r"\b30\b|thirty", r"\b60\b|sixty", r"\b90\b|ninety", r"\b36\b|thirty[- ]six"
+KEYS = {
+    "AS01": [r"\b2\s?%", r"5,?000"], "AS02": [r"\b5\s?%", r"10,?000"], "AS03": [r"25\s?%", r"40,?000"],
+    "AS04": [r"\b24\b|twenty[- ]four"], "AS05": [N30], "AS06": [N60], "AS07": [r"2,?000"], "AS08": [r"50\s?%"],
+    "AS09": [N36], "AS10": [r"\b5\s?%"], "AS11": [NEG], "AS12": [N30], "AS13": [NEG], "AS14": [NEG],
+    "OS01": [r"actual|no (fixed )?limit|no cap"], "OS02": [r"\b180\b"], "OS03": [N36], "OS04": [N30],
+    "OS05": [N30], "OS06": [r"emergen|yes|cover"], "OS07": [r"additional|extra|another|more"],
+    "OS08": [r"protect|yes|cover"], "OS09": [r"actual"],
+    "SF01": [r"single", r"a/?c|air[- ]?condition"], "SF02": [r"5,?000"], "SF03": [r"40,?000"], "SF04": [N60],
+    "SF05": [N90], "SF06": [r"\b750\b"], "SF07": [NEG], "SF08": [N36], "SF09": [r"\b24\b|twenty[- ]four"],
+    "SF10": [r"\b3\b|three"], "SF11": [r"\b24\b"], "SF12": [r"\b15\b|fifteen"], "SF13": [r"20\s?%"],
+    "SF14": [N30], "SF16": [NEG, r"5,?000"],
+    "NR01": [r"no (room )?(rent )?limit|any room|don.t limit|not limit|no restriction|no cap|room you like"],
+    "NR02": [N60, r"\b180\b"], "NR03": [r"2,?50,?000|250000|2\.5 lakh"], "NR04": [r"sum insured"],
+    "NR05": [N36], "NR06": [r"\b24\b|twenty[- ]four"], "NR07": [r"30\s?%"], "NR08": [r"\b10\b"],
+    "NR09": [r"\b15\b|fifteen"], "NR10": [r"yes|cover|home care|domiciliary"], "NR11": [NEG], "NR12": [N30],
+    "CS01": [r"no limit|no (room )?rent limit|any room|no restriction|no cap|no separate"],
+    "CS02": [r"unlimited"], "CS03": [r"100\s?%"], "CS04": [N36], "CS05": [N60], "CS06": [r"sum insured"],
+    "CS07": [r"yes|\b24\b|named ailment|waiting"], "CS08": [N30],
+    "TM01": [N60], "TM02": [N90], "TM03": [r"3,?000"], "TM04": [r"once|one time|\b1\b|single"], "TM05": [N36],
+    "TM06": [N30], "TM07": [r"50\s?%"], "TM08": [NEG],
+}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--show", action="store_true")
@@ -343,9 +368,12 @@ def main() -> int:
         if answerable and not gold:
             print(f"NO GOLD PAGE for {qid}: {evidence}")
             problems += 1
+        if answerable and qid not in KEYS:
+            print(f"NO ANSWER KEYS for {qid}")
+            problems += 1
         out.append({"qid": qid, "docs": docs, "product": PRODUCTS[docs[0]], "question_en": q_en,
                     "question_hi": q_hi, "answerable": answerable, "answer": answer, "gold_pages": gold,
-                    "evidence": evidence, "kind": kind,
+                    "evidence": evidence, "answer_keys": KEYS.get(qid, []), "kind": kind,
                     "source": "policy text layer", "checked_by": None})
     dst = ROOT / "data" / "questions" / "questions.jsonl"
     with open(dst, "w", encoding="utf-8") as f:
