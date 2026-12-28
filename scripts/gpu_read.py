@@ -171,6 +171,7 @@ def main() -> int:
         spec = json.loads(Path(a.spec).read_text(encoding="utf-8"))
     batch_size = spec.get("batch", {})
     max_minutes = float(spec.get("max_minutes", 0))
+    MAX_NEW_TOKENS.update({k: int(v) for k, v in spec.get("max_new_tokens", {}).items()})
 
     gpus = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
     log(f"torch {torch.__version__}, transformers {transformers.__version__}, gpus {gpus}")

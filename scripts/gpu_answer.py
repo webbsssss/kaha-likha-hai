@@ -302,6 +302,7 @@ def main() -> int:
     ap.add_argument("--pipelines", default="", help="comma list of answer pipelines to run (P1,P2,P3); default all")
     ap.add_argument("--conditions", default="", help="comma list of conditions to answer (clean,photo,mmlb)")
     ap.add_argument("--fill-cards", default="", help="read missing Patram cards first, for these conditions")
+    ap.add_argument("--fill-minutes", type=float, default=90, help="time budget for reading missing cards")
     ap.add_argument("--reader", default="/tmp/gpu_read.py", help="path to scripts/gpu_read.py (for --fill-cards)")
     a = ap.parse_args()
     data, out = Path(a.data), Path(a.out)
@@ -323,7 +324,8 @@ def main() -> int:
         reads = [r for r in reads if r["pages"]]
         if reads:
             spec = out / "fill_spec.json"
-            spec.write_text(json.dumps({"reads": reads, "batch": {"card": 4}, "max_minutes": 80}), encoding="utf-8")
+            spec.write_text(json.dumps({"reads": reads, "batch": {"card": 4}, "max_minutes": a.fill_minutes,
+                                        "max_new_tokens": {"card": 512}}), encoding="utf-8")
             log(f"stage 0: reading {sum(len(r['pages']) for r in reads)} missing cards")
             subprocess.run([sys.executable, a.reader, "--pages", str(data / "data" / "pages"), "--out", str(out),
                             "--model", a.patram, "--spec", str(spec)], check=False)
