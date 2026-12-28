@@ -50,7 +50,8 @@ def scenes(h: dict) -> list[tuple[str, list[tuple[str, str]]]]:
         ("06_results", [(N, f"We tested on two hundred and eighty one pages from seven real policies, each also as a "
                             f"phone photo, with seventy seven questions in Hindi and English, and on the public "
                             f"MMLongBench Doc benchmark. On photos, classic OCR keeps {h['ocr_nums_photo_sample']} of "
-                            f"the numbers on a page. Patram keeps {h['md_nums_photo']}. Given the same pages, Patram "
+                            f"the numbers on a page. Patram keeps {h['md_nums_photo']}. "
+                            f"{'Given the same pages' if h['photo_comparison'] == 'same 3 pages' else 'On photos'}, Patram "
                             f"reading the image answers {h['img_photo_correct']} correctly, against "
                             f"{h['ocr_photo_correct']} from OCR text. Every number comes from one script you can "
                             f"rerun.")]),

@@ -37,8 +37,8 @@ p, li { font-size: 40px; line-height: 1.35; }
         box-shadow: 0 8px 30px rgba(0,0,0,.08); font-size: 32px; line-height: 1.3; }
 .step b { display: block; font-size: 38px; margin-bottom: 12px; color: #0b3d2e; }
 .arrow { font-size: 70px; color: #0b3d2e; align-self: center; }
-table { border-collapse: collapse; width: 100%; font-size: 34px; }
-td, th { padding: 18px 22px; border-bottom: 2px solid #ddd8cc; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 31px; }
+td, th { padding: 12px 20px; border-bottom: 2px solid #ddd8cc; text-align: left; }
 th { font-size: 30px; color: #5b6b63; font-weight: 600; }
 td.num { font-weight: 800; font-size: 40px; text-align: right; white-space: nowrap; }
 .good { color: #1a7f37; } .bad { color: #c0392b; }
@@ -115,14 +115,14 @@ def main() -> None:
 </div>
 <p class='foot' style='font-size: 30px'>Open weights only. Runs on 2x T4 (free Kaggle) or one 24 GB GPU, on the insurer's own servers.</p>""")
     slides["06_results"] = page(f"""
-<h2>Tested on 281 pages of 7 real policies, each also as a phone photo</h2>
+<h2 style='margin-bottom: 24px'>Tested on 281 pages of 7 real policies, each also as a phone photo</h2>
 <table>
 <tr><th>What we measured (77 questions in Hindi + English; 11 not answerable)</th><th></th><th style='text-align:right'>Result</th></tr>
 <tr><td>Numbers on the page kept, phone photo: classic OCR (RapidOCR) → Patram 1.5</td><td></td>
     <td class='num'><span class='bad'>{h['ocr_nums_photo_sample']}</span> → <span class='good'>{h['md_nums_photo']}</span></td></tr>
-<tr><td>Right page in top 3, phone photo, English question (fused search)</td><td></td><td class='num good'>{h['r3_fused_photo_en']}</td></tr>
+<tr><td>Right page in top 3, phone photo, English question (fused search; OCR text alone)</td><td></td><td class='num'><span class='good'>{h['r3_fused_photo_en']}</span> · {h['r3_hybrid_ocr_photo_en']}</td></tr>
 <tr><td>Same, Hindi question (translated → found)</td><td></td><td class='num'>{h['r3_fused_photo_hi2en']}</td></tr>
-<tr><td>Correct answers on photos, same pages: Patram reads image vs Patram reads OCR text</td><td></td>
+<tr><td>Correct answers on photos ({h['photo_comparison']}): Patram reads image vs Patram reads OCR text</td><td></td>
     <td class='num'><span class='good'>{h['img_photo_correct']}</span> vs <span class='bad'>{h['ocr_photo_correct']}</span></td></tr>
 <tr><td>Says “not written here” when the policy doesn't say it</td><td></td><td class='num good'>{h['img_photo_abstain']}</td></tr>
 <tr><td>Public benchmark MMLongBench-Doc (6 docs, 59 Q): correct · correct “not found”</td><td></td>
