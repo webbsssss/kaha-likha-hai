@@ -216,4 +216,11 @@ if __name__ == "__main__":
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--share", action="store_true")
     a = ap.parse_args()
+    if not (ROOT / "data" / "pdfs").exists() or not any((ROOT / "data" / "pdfs").glob("*.pdf")):
+        import subprocess
+        import threading
+
+        # The public policy PDFs are fetched from the insurers' own URLs (checked against sha256), not stored here.
+        threading.Thread(target=lambda: subprocess.run([sys.executable, str(ROOT / "scripts" / "fetch_corpus.py")]),
+                         daemon=True).start()
     build(a.live).launch(share=a.share, css=CSS)

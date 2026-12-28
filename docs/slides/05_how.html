@@ -13,11 +13,11 @@ p, li { font-size: 40px; line-height: 1.35; }
        font-size: 30px; font-weight: 700; margin-right: 14px; }
 .row { display: flex; gap: 60px; align-items: stretch; flex: 1; }
 .card { background: #fff; border-radius: 22px; padding: 40px 44px; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
-.flow { display: flex; gap: 26px; align-items: center; margin-top: 30px; }
+.flow { display: flex; gap: 26px; align-items: stretch; margin-top: 30px; }
 .step { background: #fff; border-radius: 20px; padding: 30px; width: 380px; min-height: 300px;
         box-shadow: 0 8px 30px rgba(0,0,0,.08); font-size: 32px; line-height: 1.3; }
 .step b { display: block; font-size: 38px; margin-bottom: 12px; color: #0b3d2e; }
-.arrow { font-size: 70px; color: #0b3d2e; }
+.arrow { font-size: 70px; color: #0b3d2e; align-self: center; }
 table { border-collapse: collapse; width: 100%; font-size: 34px; }
 td, th { padding: 18px 22px; border-bottom: 2px solid #ddd8cc; text-align: left; }
 th { font-size: 30px; color: #5b6b63; font-weight: 600; }
@@ -35,7 +35,7 @@ td.num { font-weight: 800; font-size: 40px; text-align: right; white-space: nowr
   <div class='arrow'>→</div>
   <div class='step'><b>2 · Find</b>Hindi or English question. IndicTrans2 + BM25 over card and page text, Param2-Embedding by meaning, fused: top 3 pages.</div>
   <div class='arrow'>→</div>
-  <div class='step'><b>3 · Answer</b>Patram reads the 3 page images: answer, page and exact quote as JSON, or <b>NOT_FOUND</b>.</div>
+  <div class='step'><b>3 · Answer</b>Patram reads the 3 page images: answer, page and exact quote as JSON, or <span style='font-weight:800'>NOT_FOUND</span>.</div>
   <div class='arrow'>→</div>
   <div class='step'><b>4 · Show</b>Answer in Hindi with every number kept as printed, the quoted words boxed on the page.</div>
 </div>

@@ -58,8 +58,15 @@ def scenes(h: dict) -> list[tuple[str, list[tuple[str, str]]]]:
 
 
 def tts(voice: str, text: str, dst: Path) -> None:
-    subprocess.run([EDGE, "--voice", voice, "--rate", "+4%", "--text", text, "--write-media", str(dst)],
-                   check=True, capture_output=True)
+    import time
+
+    for attempt in range(4):
+        r = subprocess.run([EDGE, "--voice", voice, "--rate=+4%", "--text", text, "--write-media", str(dst)],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if r.returncode == 0 and dst.exists() and dst.stat().st_size > 1000:
+            return
+        time.sleep(3 * (attempt + 1))
+    raise RuntimeError(f"edge-tts failed for {dst.name}: {(r.stderr or r.stdout)[-400:]}")
 
 
 def duration(path: Path) -> float:
