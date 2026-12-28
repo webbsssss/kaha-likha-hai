@@ -48,8 +48,12 @@ NUM_MASK = re.compile(r"(Rs\.?\s?[\d,]+(?:/-)?|₹\s?[\d,]+|\d[\d,]*(?:\.\d+)?\s
 class Page:
     page_id: str
     image: object                 # PIL image
-    text: str = ""                # what search uses: Patram's card (or the PDF text layer, if chosen)
-    card: str = ""
+    text: str = ""                # page text for search: PDF text layer, or classic OCR of a photo
+    card: str = ""                # Patram 1.5's reading of the page (OCR 3.0 card)
+
+    @property
+    def search_text(self) -> str:
+        return f"{self.card}\n{self.text}"
 
 
 @dataclass
@@ -65,6 +69,7 @@ class Pipeline:
         self.embedder, self.emb_tok = embedder, emb_tok
         self.to_en, self.to_hi = to_en, to_hi
         self.lib = Library()
+        self.source_pdf: str | None = None
 
     # ------------------------------------------------------------------ loading
     @classmethod
@@ -129,23 +134,45 @@ class Pipeline:
         return np.asarray(v.float().cpu(), dtype=np.float32)
 
     def index(self, pages: list[Page]) -> None:
+        """Fused index, the best setting in our evaluation: BM25 over Patram's card + the page text,
+        Param2-Embedding over the page text (falls back to the card when a page has no text)."""
         import numpy as np
 
         self.lib.pages = pages
-        vecs = [self._embed([p.text for p in pages[i:i + 16]], query=False) for i in range(0, len(pages), 16)]
+        dense_texts = [p.text if p.text.strip() else p.card for p in pages]
+        vecs = [self._embed(dense_texts[i:i + 16], query=False) for i in range(0, len(pages), 16)]
         self.lib.vecs = np.concatenate(vecs) if vecs else None
-        self.lib.bm25 = BM25({p.page_id: p.text for p in pages})
+        self.lib.bm25 = BM25({p.page_id: p.search_text for p in pages})
 
-    def add_images(self, images: list, name: str = "upload", cards: dict[int, str] | None = None) -> list[Page]:
+    @staticmethod
+    def _ocr(images: list) -> list[str]:
+        """Classic OCR (RapidOCR, CPU) of photos: used only to help search; Patram still reads the page."""
+        try:
+            import numpy as np
+            from rapidocr_onnxruntime import RapidOCR
+        except ImportError:
+            return [""] * len(images)
+        engine = RapidOCR()
+        out = []
+        for im in images:
+            result, _ = engine(np.asarray(im))
+            out.append(" ".join(t for _, t, _ in (result or [])))
+        return out
+
+    def add_images(self, images: list, name: str = "upload", cards: dict[int, str] | None = None,
+                   texts: list[str] | None = None) -> list[Page]:
         """Phone photos or rendered pages. Patram reads each page into a card unless cards are given."""
+        if texts is None:
+            self.source_pdf = None
+        texts = texts if texts is not None else self._ocr(images)
         pages = []
         for i, im in enumerate(images, 1):
             card = (cards or {}).get(i) or self.read_card(im)
-            pages.append(Page(f"{name}#p{i}", im, text=card, card=card))
+            pages.append(Page(f"{name}#p{i}", im, text=texts[i - 1], card=card))
         self.index(pages)
         return pages
 
-    def add_pdf(self, path: str, use_text_layer_if_present: bool = False, max_pages: int = 80) -> list[Page]:
+    def add_pdf(self, path: str, max_pages: int = 80) -> list[Page]:
         import pypdfium2 as pdfium
 
         pdf = pdfium.PdfDocument(path)
@@ -158,21 +185,22 @@ class Pipeline:
             layers.append(tp.get_text_bounded())
             tp.close()
         name = Path(path).stem
-        if use_text_layer_if_present and sum(len(t) > 200 for t in layers) > 0.8 * len(layers):
-            pages = [Page(f"{name}#p{i + 1}", im, text=t) for i, (im, t) in enumerate(zip(images, layers))]
-            self.index(pages)
-            return pages
-        return self.add_images(images, name)
+        self.source_pdf = path
+        if sum(len(t.strip()) < 50 for t in layers) > len(layers) / 2:   # a scanned PDF: no usable text layer
+            layers = None
+        return self.add_images(images, name, texts=layers)
 
     # ------------------------------------------------------------------ answering
     def search(self, question_en: str, question_raw: str, k: int = 3) -> list[Page]:
         import numpy as np
 
-        bm = self.lib.bm25.rank(question_en)[:50]
+        from kahaan.search import tokenize
+
+        bm = self.lib.bm25.rank(question_en)[:50] if tokenize(question_en) else []
         q = self._embed([question_raw], query=True)[0]
         order = [self.lib.pages[j].page_id for j in np.argsort(-(self.lib.vecs @ q))[:50]]
         by_id = {p.page_id: p for p in self.lib.pages}
-        return [by_id[i] for i in rrf([bm, order])[:k]]
+        return [by_id[i] for i in rrf([r for r in (bm, order) if r])[:k]]
 
     def ask(self, question: str, answer_language: str | None = None, k: int = 3) -> dict:
         t0 = time.time()

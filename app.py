@@ -46,6 +46,7 @@ def offline_data():
              "niva_reassure2_pw": "Niva Bupa ReAssure 2.0", "care_supreme_pw": "Care Supreme",
              "tata_medicare_pw": "Tata AIG MediCare"}
     cards = load_texts("patram_card", "clean")
+    layer = load_texts("text_layer", "clean")
     qs = [json.loads(line) for line in open(ROOT / "data" / "questions" / "questions.jsonl", encoding="utf-8")]
     recorded = {}
     for f in sorted((ROOT / "results").glob("**/answers.jsonl")):
@@ -54,7 +55,7 @@ def offline_data():
             qid, pipe, cond, lang = r["job"].split("|")
             if pipe == "P1" and cond == "clean" and lang == "en":
                 recorded[qid] = r
-    return names, cards, qs, recorded
+    return names, cards, layer, qs, recorded
 
 
 def page_image(page_id: str, condition: str = "clean"):
@@ -76,6 +77,18 @@ def page_image(page_id: str, condition: str = "clean"):
         return None
 
 
+def boxed(page_id: str, quote: str):
+    """The page with Patram's quoted words boxed (digital PDFs); the plain page if the quote is not found."""
+    doc, p = page_id.split("#p")
+    pdf = ROOT / "data" / "pdfs" / f"{doc}.pdf"
+    if quote and pdf.exists():
+        from kahaan.highlight import highlight
+        img, found = highlight(pdf, int(p), quote)
+        if found:
+            return img
+    return page_image(page_id)
+
+
 def facts_of(card: str) -> str:
     m = re.search(r"FACTS:(.*?)(UNCLEAR:|$)", card, re.S)
     body = (m.group(1) if m else card).strip()
@@ -84,7 +97,7 @@ def facts_of(card: str) -> str:
 
 
 def offline_ask(question: str, product: str):
-    names, cards, qs, recorded = offline_data()
+    names, cards, layer, qs, recorded = offline_data()
     if not question.strip():
         return "Type a question.", None, ""
     docs = {d for d, n in names.items() if n == product}
@@ -95,7 +108,7 @@ def offline_ask(question: str, product: str):
     norm = question.strip().lower()
     match = next((q for q in qs if q["product"] == product and norm in (q["question_en"].lower(), q["question_hi"])),
                  None)
-    bm = BM25(pool)
+    bm = BM25({pid: t + "\n" + layer.get(pid, "") for pid, t in pool.items()})
     ranking = bm.rank(question if not DEVANAGARI.search(question) else (match["question_en"] if match else question))
     top = ranking[:3]
     if match and match["qid"] in recorded:
@@ -110,9 +123,11 @@ def offline_ask(question: str, product: str):
                     f"({', '.join(p.split('#p')[1] for p in r['top_pages'])}) and did not find it. "
                     "Ask the insurer in writing.</div>")
             return html, page_image(r["top_pages"][0]), "Recorded Patram 1.5 answer (GPU run)"
+        q_m = re.search(r'"quote"\s*:\s*"([^"]*)"', reply)
+        quote = q_m.group(1) if q_m else ""
         html = (f"<div class='found answer'><b>{ans}</b><br>Written on page {cited.split('#p')[1]} of "
-                f"{cited.split('#')[0]}.</div>")
-        return html, page_image(cited), "Recorded Patram 1.5 answer (GPU run)"
+                f"{cited.split('#')[0]}: <i>\u201c{quote}\u201d</i></div>")
+        return html, boxed(cited, quote), "Recorded Patram 1.5 answer (GPU run); the box shows the quoted words"
     best = top[0]
     html = (f"<div class='notfound answer'>This free page has no GPU, so Patram cannot answer new questions here. "
             f"The most relevant page is <b>page {best.split('#p')[1]}</b> of {best.split('#')[0]}; "
@@ -154,7 +169,11 @@ def live_ask(question):
                 f"{r['cited_page'].split('#p')[1]}: <i>\u201c{r['quote']}\u201d</i></div>")
     else:
         html = f"<div class='notfound answer'><b>{r['answer']}</b></div>"
-    return html, r["cited_image"], f"Searched pages {', '.join(p.split('#p')[1] for p in r['searched_pages'])} " \
+    image = r["cited_image"]
+    if r["found"] and PIPE.source_pdf:
+        from kahaan.highlight import highlight
+        image, _ = highlight(PIPE.source_pdf, int(r["cited_page"].split("#p")[1]), r["quote"])
+    return html, image, f"Searched pages {', '.join(p.split('#p')[1] for p in r['searched_pages'])} " \
                                    f"in {r['seconds']} s"
 
 
