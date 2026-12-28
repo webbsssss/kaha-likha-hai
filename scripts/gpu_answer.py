@@ -33,7 +33,7 @@ def read_jsonl(p: Path) -> list[dict]:
 
 
 # ----------------------------------------------------------------------------- inputs
-def load_inputs(data: Path, cards_dir: Path):
+def load_inputs(data: Path, card_dirs: list[Path]):
     corpus = read_jsonl(next(data.rglob("corpus_pages.jsonl")))
     mmlb = read_jsonl(next(data.rglob("mmlb_pages.jsonl")))
     qs = read_jsonl(next(data.rglob("questions.jsonl")))
@@ -43,9 +43,10 @@ def load_inputs(data: Path, cards_dir: Path):
         f = next(data.rglob(f"rapidocr_{cond}.jsonl"))
         texts[("rapidocr", cond)] = {r["page_id"]: r["text"] for r in read_jsonl(f)}
         texts[("patram_card", cond)] = {}
-        for f in (cards_dir.rglob(f"reads/card/{cond}/*/p*.json") if cards_dir else []):
-            r = json.loads(f.read_text(encoding="utf-8"))
-            texts[("patram_card", cond)][r["page_id"]] = r["text"]
+        for d in card_dirs:
+            for f in d.rglob(f"reads/card/{cond}/*/p*.json"):
+                r = json.loads(f.read_text(encoding="utf-8"))
+                texts[("patram_card", cond)].setdefault(r["page_id"], r["text"])
     texts[("text_layer", "mmlb")] = {p["page_id"]: p["text_layer"] for p in mmlb}
     for k, v in texts.items():
         log(f"reader {k}: {len(v)} pages")
@@ -155,14 +156,16 @@ def rankings(texts, qs, mq, translations, emb, search_mod, out: Path) -> dict:
                 for mode in (("my_policy",) if cond == "mmlb" else ("my_policy", "library")):
                     qtext = text if mode == "my_policy" else f"{q['product']} {text}"
                     allow = allowed if mode == "my_policy" else None
-                    bm_rank = bm.rank(qtext, allow)[:50]
+                    # A Hindi question in Devanagari gives BM25 nothing to match; leave it to Param2.
+                    has_terms = bool(search_mod.tokenize(text))
+                    bm_rank = bm.rank(qtext, allow)[:50] if has_terms else []
                     qkey = f"{q['qid']}|{lang}|{mode}"
                     if qkey in qindex:
                         s = P @ qvecs[qindex[qkey]].astype(np.float32)
                         order = [ids[j] for j in np.argsort(-s) if allow is None or ids[j] in allow][:50]
                     else:
                         order = []
-                    hyb = search_mod.rrf([bm_rank, order])[:50] if order else bm_rank
+                    hyb = search_mod.rrf([r for r in (bm_rank, order) if r])[:50]
                     res[f"{key}|{qkey}"] = {"bm25": bm_rank[:10], "dense": order[:10], "hybrid": hyb[:10]}
     dst.write_text(json.dumps(res), encoding="utf-8")
     log(f"wrote {len(res)} rankings")
@@ -298,6 +301,8 @@ def main() -> int:
     ap.add_argument("--skip", default="", help="comma list of stages to skip: translate,answers")
     ap.add_argument("--pipelines", default="", help="comma list of answer pipelines to run (P1,P2,P3); default all")
     ap.add_argument("--conditions", default="", help="comma list of conditions to answer (clean,photo,mmlb)")
+    ap.add_argument("--fill-cards", default="", help="read missing Patram cards first, for these conditions")
+    ap.add_argument("--reader", default="/tmp/gpu_read.py", help="path to scripts/gpu_read.py (for --fill-cards)")
     a = ap.parse_args()
     data, out = Path(a.data), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -307,7 +312,22 @@ def main() -> int:
     search_mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(search_mod)
 
-    corpus, mmlb, qs, mq, texts = load_inputs(data, Path(a.cards) if a.cards else None)
+    card_dirs = [Path(d) for d in a.cards.split(",") if d] + [out]
+    corpus, mmlb, qs, mq, texts = load_inputs(data, card_dirs)
+    if a.fill_cards:  # stage 0: Patram cards for pages the card run did not reach (same reader, same prompt)
+        import subprocess
+
+        ids = [p["page_id"] for p in corpus]
+        reads = [{"task": "card", "conditions": [c], "pages": [i for i in ids if i not in texts[("patram_card", c)]]}
+                 for c in a.fill_cards.split(",")]
+        reads = [r for r in reads if r["pages"]]
+        if reads:
+            spec = out / "fill_spec.json"
+            spec.write_text(json.dumps({"reads": reads, "batch": {"card": 4}, "max_minutes": 80}), encoding="utf-8")
+            log(f"stage 0: reading {sum(len(r['pages']) for r in reads)} missing cards")
+            subprocess.run([sys.executable, a.reader, "--pages", str(data / "data" / "pages"), "--out", str(out),
+                            "--model", a.patram, "--spec", str(spec)], check=False)
+            corpus, mmlb, qs, mq, texts = load_inputs(data, card_dirs)
     skip = set(filter(None, a.skip.split(",")))
     translations = {}
     if "translate" not in skip:
