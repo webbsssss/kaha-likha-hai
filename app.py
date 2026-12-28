@@ -20,7 +20,7 @@ import gradio as gr
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from kahaan.search import BM25, load_texts, rrf  # noqa: E402
+from kahaan.search import BM25, load_texts  # noqa: E402
 
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 CSS = ".answer {font-size: 1.15rem} .found {border-left: 6px solid #1a7f37; padding-left: 10px} " \
