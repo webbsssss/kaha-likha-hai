@@ -8,7 +8,20 @@ from __future__ import annotations
 
 import re
 
-from rapidfuzz import fuzz
+try:
+    from rapidfuzz import fuzz
+
+    def _partial(a: str, b: str) -> float:
+        return fuzz.partial_ratio(a, b)
+except ImportError:  # the check must never break an answer: fall back to the standard library
+    from difflib import SequenceMatcher
+
+    def _partial(a: str, b: str) -> float:
+        if not a or not b:
+            return 0.0
+        m = SequenceMatcher(None, b, a, autojunk=False).find_longest_match(0, len(b), 0, len(a))
+        window = b[max(0, m.a - m.b): max(0, m.a - m.b) + len(a)]
+        return 100.0 * SequenceMatcher(None, window, a, autojunk=False).ratio()
 
 QUOTE_MIN = 90
 
@@ -28,7 +41,7 @@ def quote_on_page(quote: str, page: str) -> bool:
     q, p = squash(quote), squash(page)
     if len(q) < 8:
         return False
-    return q in p or fuzz.partial_ratio(q, p) >= QUOTE_MIN
+    return q in p or _partial(q, p) >= QUOTE_MIN
 
 
 def verify(answer: str, quote: str, page_text: str, digital: bool) -> dict:

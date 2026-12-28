@@ -23,7 +23,7 @@ from kaggle_launch import BUILD, MODEL_ID, MODEL_REVISION, ROOT, kaggle, signed_
 EN_INDIC = ("ai4bharat/indictrans2-en-indic-dist-200M", "2cfd0a20057756d756bf3e53528f492afc52f91a")
 DATASET = "kaha-models-small"
 PIP = ["torch==2.10.0", "torchvision", "transformers==4.57.6", "accelerate", "einops", "sentencepiece",
-       "sacremoses", "IndicTransToolkit", "pypdfium2", "rapidocr-onnxruntime"]
+       "sacremoses", "IndicTransToolkit", "pypdfium2", "rapidocr-onnxruntime", "rapidfuzz"]
 
 BOOT = r'''
 import base64, hashlib, json, os, shutil, subprocess, sys, time

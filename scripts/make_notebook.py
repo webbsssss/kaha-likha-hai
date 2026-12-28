@@ -40,7 +40,7 @@ Then *Run all*. Code and evaluation: {REPO}
     code(f"""
 !git clone -q {REPO} /kaggle/working/kaha
 %cd /kaggle/working/kaha
-!pip install -q "torch==2.10.0" torchvision "transformers==4.57.6" accelerate einops sentencepiece sacremoses IndicTransToolkit pypdfium2 rapidocr-onnxruntime
+!pip install -q "torch==2.10.0" torchvision "transformers==4.57.6" accelerate einops sentencepiece sacremoses IndicTransToolkit pypdfium2 rapidocr-onnxruntime rapidfuzz
 !pip install -q "transformers==4.57.6"
 """),
     code("""
