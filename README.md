@@ -11,7 +11,7 @@ Track 2 (Read, then retrieve) of the Patram Innovision Hackathon by BharatGen. P
 - Patram reading the photo answers **82%** correctly vs 68% when it reads OCR text
   (same 3 pages: +13.6 points [+3.0, +25.8]), with fewer silent errors (8% vs 18%).
 - Hindi questions (translated with IndicTrans2) are answered correctly 76% of the time vs 82% in English (-6.1 points [-15.2, +3.0]); on the public MMLongBench-Doc
-  benchmark, image reading beats the text layer 39% vs 23% (+15.9 points [+6.8, +27.3]).
+  benchmark, image reading beats the text layer 36% vs 23% (+13.6 points [+4.5, +25.0]).
 - Free to run: 19 s per page on Kaggle's 2× T4, $3.78 per 1,000 pages at cloud rates.
 - **Browse every answer with its boxed page:** [results explorer](https://huggingface.co/spaces/beingwebs/kaha-likha-hai-results)
 - Video: [docs/video.mp4](docs/video.mp4) · Write-up: [docs/writeup.pdf](docs/writeup.pdf) · Try your own policy:
@@ -100,8 +100,19 @@ Intervals: photo image 81.8% [71.2, 90.9], photo OCR text 68.2% [57.6, 78.8],
 clean image 80.3% [71.2, 89.4], clean text layer 81.8% [72.7, 90.9].
 
 **Public benchmark, MMLongBench-Doc** (6 administration/industry documents, 96 pages, 59 questions; search on the text layer):
-Patram on page images 39% correct vs Patram on the text layer 23%; correct "not found"
+Patram on page images 36% correct vs Patram on the text layer 23%; correct "not found"
 60% vs 67%. Scored with our rule-based checker, not the official GPT-4o protocol.
+
+**Trust check** (`kaha/trust.py`; the app shows it as a badge). Is the answer really on the cited page? On digital PDFs the
+quote and every number must be on the page: it verifies 85% of answerable questions, 93%
+of verified answers are correct, and silent errors go 9% → 5%. On photos only the numbers can be checked
+(OCR garbles whole lines): 88% verified, 91% correct among them, silent errors
+8% → 8%. So the check helps on PDFs; on photos it confirms the numbers but cannot catch more errors.
+
+**Is the scorer right?** We re-read 40 randomly sampled scored answers against the policy text
+(`scripts/audit_scorer.py`, `docs/scorer_audit.csv`): the automatic verdict agreed on 40/40, after fixing one rule the
+audit exposed (an over-long list was counted as correct on MMLongBench-Doc). Reading the answer text alone, without the quote
+shown next to it, photo answers are 74% (image) vs 61% (OCR text): the gap holds.
 
 **Speed and cost (Kaggle 2× T4, fp16):** 19 s per page for a card (186 output tokens),
 44 s for full Markdown (668 tokens); $3.78 per 1,000 pages at a $0.70/h rate for

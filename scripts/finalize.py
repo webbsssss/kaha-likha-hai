@@ -34,6 +34,8 @@ def main() -> None:
     run("scripts/eval_retrieval.py")
     run("scripts/eval_search.py")
     run("scripts/score_answers.py")
+    run("scripts/trust_check.py")
+    run("scripts/audit_scorer.py")
     run("-c", "import runpy, sys; sys.argv=['evaluate.py']; runpy.run_path('evaluate.py')['speed']()")
     for group in ("insurance|F1|photo|en", "insurance|P1|clean|en", "insurance|F2|photo|en"):
         run("scripts/failures.py", group)

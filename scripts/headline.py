@@ -93,6 +93,18 @@ def main() -> None:
         "answer_s": f"{t.get(photo_img, {}).get('seconds', 0):.0f}",
     }
     s_card = speed.get("card|clean", {}).get("seconds_per_page", 0)
+    trust = load("trust_check.json").get("summary", {})
+    audit = load("scorer_audit.json")
+    tc, tp = trust.get("P1|clean|en", {}), trust.get("F1|photo|en", {})
+    h["trust_clean_verified"] = pct(tc.get("verified_share"))
+    h["trust_clean_acc"] = pct(tc.get("accuracy_verified"))
+    h["trust_clean_silent"] = f"{pct(tc.get('silent_before'))} → {pct(tc.get('silent_after'))}"
+    h["trust_photo_verified"] = pct(tp.get("verified_share"))
+    h["trust_photo_acc"] = pct(tp.get("accuracy_verified"))
+    h["trust_photo_silent"] = f"{pct(tp.get('silent_before'))} → {pct(tp.get('silent_after'))}"
+    h["audit"] = f"{audit.get('agree', '?')}/{audit.get('n', '?')}"
+    h["strict_img_photo"] = pct(a(photo_img, "correct_strict"))
+    h["strict_ocr_photo"] = pct(a(photo_ocr, "correct_strict"))
     h["cost_per_1000"] = f"${1000 * s_card / 3600 * 0.70:.2f}"
     h["minutes_50_pages"] = f"{50 * s_card / 60:.0f}"
     h["ci"] = {"img_photo_correct": ci(a(photo_img, "correct")), "ocr_photo_correct": ci(a(photo_ocr, "correct")),

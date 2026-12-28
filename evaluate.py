@@ -7,7 +7,9 @@ What it runs, in order:
   2. scripts/eval_retrieval.py  BM25 search over each reader's text (RQ1)
   3. scripts/eval_search.py     BM25 vs Param2 vs hybrid; English vs Hindi vs translated Hindi (RQ2)
   4. scripts/score_answers.py   answers, page citations, "not found", silent errors (RQ3 + MMLongBench-Doc)
-  5. speed and cost of reading pages with Patram on the GPU we used
+  5. scripts/trust_check.py     is each answer really on the page it cites? (the app's badge)
+  6. scripts/audit_scorer.py    agreement of the automatic scorer with a careful reading of 40 sampled answers
+  7. speed and cost of reading pages with Patram on the GPU we used
 
 To re-create the GPU results themselves (Patram reads and answers), see README "Reproduce the GPU steps".
 """
@@ -20,7 +22,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-STEPS = ["eval_reading.py", "eval_retrieval.py", "eval_search.py", "score_answers.py"]
+STEPS = ["eval_reading.py", "eval_retrieval.py", "eval_search.py", "score_answers.py", "trust_check.py",
+         "audit_scorer.py"]
 
 
 def speed() -> None:

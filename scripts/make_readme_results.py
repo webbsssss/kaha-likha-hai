@@ -69,6 +69,17 @@ clean image {ci.get('img_clean_correct', 'n/a')}, clean text layer {ci.get('txt_
 Patram on page images {h['mmlb_img_correct']} correct vs Patram on the text layer {h['mmlb_txt_correct']}; correct "not found"
 {h['mmlb_img_abstain']} vs {h['mmlb_txt_abstain']}. Scored with our rule-based checker, not the official GPT-4o protocol.
 
+**Trust check** (`kaha/trust.py`; the app shows it as a badge). Is the answer really on the cited page? On digital PDFs the
+quote and every number must be on the page: it verifies {h['trust_clean_verified']} of answerable questions, {h['trust_clean_acc']}
+of verified answers are correct, and silent errors go {h['trust_clean_silent']}. On photos only the numbers can be checked
+(OCR garbles whole lines): {h['trust_photo_verified']} verified, {h['trust_photo_acc']} correct among them, silent errors
+{h['trust_photo_silent']}. So the check helps on PDFs; on photos it confirms the numbers but cannot catch more errors.
+
+**Is the scorer right?** We re-read {h['audit'].split('/')[1]} randomly sampled scored answers against the policy text
+(`scripts/audit_scorer.py`, `docs/scorer_audit.csv`): the automatic verdict agreed on {h['audit']}, after fixing one rule the
+audit exposed (an over-long list was counted as correct on MMLongBench-Doc). Reading the answer text alone, without the quote
+shown next to it, photo answers are {h['strict_img_photo']} (image) vs {h['strict_ocr_photo']} (OCR text): the gap holds.
+
 **Speed and cost (Kaggle 2× T4, fp16):** {h['card_s_per_page']} s per page for a card ({h['card_tokens']} output tokens),
 {h['md_s_per_page']} s for full Markdown ({h['md_tokens']} tokens); {h['cost_per_1000']} per 1,000 pages at a $0.70/h rate for
 two T4s; a 50-page policy is indexed once in about {h['minutes_50_pages']} minutes.
