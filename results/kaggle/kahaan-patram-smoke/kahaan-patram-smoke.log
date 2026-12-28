@@ -1,0 +1,367 @@
+[{"stream_name":"stdout","time":2.404307479,"data":"[boot      0s] python 3.13.16\n"}
+,{"stream_name":"stdout","time":2.446241844,"data":"name, memory.total [MiB], driver_version\n"}
+,{"stream_name":"stdout","time":2.446269548,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":2.446275608,"data":"Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":2.446280067,"data":"\n"}
+,{"stream_name":"stdout","time":379.394269979,"data":"[boot    377s] pip install exit 0 \n"}
+,{"stream_name":"stdout","time":386.915432739,"data":"[boot    385s] inputs: /kaggle/input/datasets/weebss/kahaan-inputs/pages | /kaggle/input/datasets/weebss/kahaan-inputs/patram_small\n"}
+,{"stream_name":"stdout","time":514.816712361,"data":"[boot    512s] model-00001-of-00003.safetensors 5.35 GB ok\n"}
+,{"stream_name":"stdout","time":514.81679215,"data":"[boot    512s] model-00002-of-00003.safetensors 5.36 GB ok\n"}
+,{"stream_name":"stdout","time":514.816800589,"data":"[boot    512s] model-00003-of-00003.safetensors 4.81 GB ok\n"}
+,{"stream_name":"stdout","time":514.819064741,"data":"[boot    512s] starting reader\n"}
+,{"stream_name":"stdout","time":529.603414601,"data":"[   13.6s] torch 2.10.0+cu128, transformers 4.57.6, gpus ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":571.185215838,"data":"Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.\n"}
+,{"stream_name":"stderr","time":620.527912191,"data":"\rLoading checkpoint shards:   0%|          | 0/3 [00:00\u003c?, ?it/s]\rLoading checkpoint shards:  33%|███▎      | 1/3 [00:12\u003c00:24, 12.39s/it]\rLoading checkpoint shards:  67%|██████▋   | 2/3 [00:28\u003c00:14, 14.57s/it]\rLoading checkpoint shards: 100%|██████████| 3/3 [00:47\u003c00:00, 16.65s/it]\rLoading checkpoint shards: 100%|██████████| 3/3 [00:47\u003c00:00, 15.87s/it]\n"}
+,{"stream_name":"stdout","time":621.034802189,"data":"[  105.0s] model loaded as float16; GiB per GPU [6.8, 7.66]\n"}
+,{"stream_name":"stdout","time":622.031260351,"data":"[  106.0s] card/clean: 4 to read in 3 size groups\n"}
+,{"stream_name":"stderr","time":623.143263655,"data":"The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n"}
+,{"stream_name":"stdout","time":657.196289435,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":657.196325244,"data":"hdfc_arogya_sanjeevani_pw#p8 clean card | 217 tokens, 17.026s/read in batch 2, limit hit: False\n"}
+,{"stream_name":"stdout","time":657.196333552,"data":"TOPICS: Associated Medical Expenses definition; 1.2 AYUSH Treatment; 1.3 Cataract Treatment; 1.4 Pre Hospitalization; 1.5 Post Hospitalisation; 1.6 Covered procedures; 1.7 Expenses not covered / subsumed lists; 2 Cumulative Bonus (CB)\n"}
+,{"stream_name":"stdout","time":657.196339637,"data":"FACTS: 1.3 Cataract: 25% of Sum Insured or Rs.40,000/-, whichever is lower, per eye in one policy year; 1.4 Pre Hospitalization: 30 days prior to the date of admissible hospitalization; 1.5 Post Hospitalisation: 60 days from the date of discharge from the hospital; 1.6 Covered procedures: up to 50% of Sum Insured; 2 Cumulative Bonus: 5% of the Base Sum Insured of the expiring Policy maximum upto 50%; Notes a: The maximum CB will not exceed 50% of the Basic Sum Insured in any Policy Year\n"}
+,{"stream_name":"stdout","time":657.196346483,"data":"UNCLEAR: none\n"}
+,{"stream_name":"stdout","time":657.19659446,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":657.196633574,"data":"hdfc_arogya_sanjeevani_pw#p9 clean card | 205 tokens, 17.026s/read in batch 2, limit hit: False\n"}
+,{"stream_name":"stdout","time":657.196646086,"data":"TOPICS: CB (Cash Benefit) eligibility and carry-forward rules (clauses b–k); Pre-Existing Diseases exclusion (Code- Excl01) (clauses 1.1a–d); First Thirty Days Waiting Period exclusion (Code- Excl03) (clause 1.2i); waiting period conditions (clauses 1.1b, 1.1c, 1.2i); IRDAI (Health Insurance) Regulations portability norms (clause 1.1c); renewal/Grace Period conditions (clauses d, f, g, h, i, j, k); Policy Schedule conditions (clauses b, c, e, k); Arogya Sanjeevani Policy, HDFC ERGO (clauses b–k, Section C, footer)\n"}
+,{"stream_name":"stdout","time":657.196661956,"data":"\n"}
+,{"stream_name":"stdout","time":657.196666041,"data":"FACTS: 25 years (clause f); 36 months (clause 1.1a); 30 days (clause 1.2i)\n"}
+,{"stream_name":"stdout","time":657.196669907,"data":"\n"}
+,{"stream_name":"stdout","time":657.19667349,"data":"UNCLEAR: none\n"}
+,{"stream_name":"stdout","time":657.196677211,"data":"[  141.2s] 2 reads done; last batch 2 x card/clean (1132, 1600): 35.2s\n"}
+,{"stream_name":"stdout","time":662.656984043,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":662.657008744,"data":"care_supreme_pw#p20 clean card | 39 tokens, 5.099s/read in batch 1, limit hit: False\n"}
+,{"stream_name":"stdout","time":662.657013166,"data":"TOPICS: Organ Donor; Benefit 'Hospitalization Expenses'; Benefit 'Road Ambulance Cover'; Benefit 'Cumulative Bonus'\n"}
+,{"stream_name":"stdout","time":662.657016916,"data":"FACTS: No limit; No limit\n"}
+,{"stream_name":"stdout","time":662.657020304,"data":"UNCLEAR: None\n"}
+,{"stream_name":"stdout","time":662.657023891,"data":"[  146.6s] 3 reads done; last batch 1 x card/clean (875, 1236): 5.5s\n"}
+,{"stream_name":"stdout","time":671.093515067,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":671.093546912,"data":"tata_medicare_pw#p10 clean card | 55 tokens, 7.902s/read in batch 1, limit hit: False\n"}
+,{"stream_name":"stdout","time":671.093551622,"data":"TOPICS: Unproven/Experimental treatment (41); Specific Definitions (ii); Age (42); Modern Treatment Methods and Advancement in Technologies (43); Policy (44); Policy Period (45); Policy Schedule (46)\n"}
+,{"stream_name":"stdout","time":671.093559009,"data":"FACTS: none\n"}
+,{"stream_name":"stdout","time":671.093566438,"data":"UNCLEAR: none\n"}
+,{"stream_name":"stdout","time":671.093569076,"data":"[  155.0s] 4 reads done; last batch 1 x card/clean (1237, 1600): 8.4s\n"}
+,{"stream_name":"stdout","time":671.783582903,"data":"[  155.7s] card/photo: 4 to read in 3 size groups\n"}
+,{"stream_name":"stdout","time":701.290082902,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":701.290123762,"data":"hdfc_arogya_sanjeevani_pw#p8 photo card | 200 tokens, 14.373s/read in batch 2, limit hit: False\n"}
+,{"stream_name":"stdout","time":701.290130417,"data":"TOPICS: Associated Medical Expenses; 1.2 AYUSH Treatment; 1.3 Cataract Treatment; 1.4 Pre Hospitalization; 1.5 Post Hospitalisation; 1.6 Procedures covered; 1.7 Expenses not covered; 2 Cumulative Bonus (CB)\n"}
+,{"stream_name":"stdout","time":701.290143355,"data":"FACTS: 1.3 Cataract: 25% of Sum Insured or Rs.40,000/-, whichever is lower, per eye in one policy year; 1.4 Pre Hospitalization: 30 days prior to the date of admissible hospitalization; 1.5 Post Hospitalisation: 60 days from the date of discharge from the hospital; 1.6 Procedures: up to 50% of Sum Insured; 2 Cumulative Bonus: 5% of the Base Sum Insured; Notes: The maximum CB will not exceed 50% of the Basic Sum Insured in any Policy Year\n"}
+,{"stream_name":"stdout","time":701.290186795,"data":"UNCLEAR: none\n"}
+,{"stream_name":"stdout","time":701.290236658,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":701.290243148,"data":"hdfc_arogya_sanjeevani_pw#p9 photo card | 209 tokens, 14.373s/read in batch 2, limit hit: False\n"}
+,{"stream_name":"stdout","time":701.29024742,"data":"TOPICS: CB (Cash Benefit) availability and calculation rules (clauses b–k); Standard Waiting Period (clause 1); Pre-Existing Diseases exclusion (clause 1.1); First Thirty Days Waiting Period exclusion (clause 1.2); IRDAI (Health Insurance) Regulations (clause 1.1c); Policy Schedule (clauses b, e, k); Grace Period (clause d); Policy Period (clause i); New Insured Person (clause j); ERGO UIN (footer); IRDAI Reg. No. (footer); CIN (footer); Registered \u0026 Corporate Office address (footer); page number (footer); Arogya Sanjeevani Policy, HDFC ERGO (header); HDFC ERGO logo (header); \"HDFC ERGO General Insurance Company Limited\" (header)\n"}
+,{"stream_name":"stdout","time":701.2902551,"data":"\n"}
+,{"stream_name":"stdout","time":701.290258727,"data":"FACTS: 25 years (clause f); 36 months (clause 1.1a); 30 days (clause 1.2i)\n"}
+,{"stream_name":"stdout","time":701.29026264,"data":"\n"}
+,{"stream_name":"stdout","time":701.290266191,"data":"UNCLEAR: none\n"}
+,{"stream_name":"stdout","time":701.290269809,"data":"[  185.2s] 6 reads done; last batch 2 x card/photo (1040, 1400): 29.5s\n"}
+,{"stream_name":"stdout","time":708.087531939,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":708.087590953,"data":"care_supreme_pw#p20 photo card | 43 tokens, 6.461s/read in batch 1, limit hit: False\n"}
+,{"stream_name":"stdout","time":708.087597374,"data":"TOPICS: Organ Donor; Benefit 'Hospitalization Expenses' (conditions i and ii); Benefit : Road Ambulance Cover (conditions i, ii and iii); Benefit: Cumulative Bonus; UNCLEAR: none\n"}
+,{"stream_name":"stdout","time":708.087601582,"data":"[  192.0s] 7 reads done; last batch 1 x card/photo (1041, 1400): 6.8s\n"}
+,{"stream_name":"stdout","time":715.483700224,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":715.483764276,"data":"tata_medicare_pw#p10 photo card | 51 tokens, 7.113s/read in batch 1, limit hit: False\n"}
+,{"stream_name":"stdout","time":715.483773617,"data":"TOPICS: Unproven/Experimental treatment (41); Specific Definitions (42); Modern Treatment Methods and Advancement in Technologies (43); Policy (44); Policy Period (45); Policy Schedule (46)\n"}
+,{"stream_name":"stdout","time":715.483778192,"data":"FACTS: none\n"}
+,{"stream_name":"stdout","time":715.483782274,"data":"UNCLEAR: none\n"}
+,{"stream_name":"stdout","time":715.483786109,"data":"[  199.4s] 8 reads done; last batch 1 x card/photo (1121, 1400): 7.4s\n"}
+,{"stream_name":"stdout","time":715.488354582,"data":"[  199.4s] markdown/clean: 4 to read in 3 size groups\n"}
+,{"stream_name":"stdout","time":819.313248158,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":819.313300092,"data":"hdfc_arogya_sanjeevani_pw#p8 clean markdown | 757 tokens, 51.66s/read in batch 2, limit hit: False\n"}
+,{"stream_name":"stdout","time":819.313308348,"data":"```markdown\n"}
+,{"stream_name":"stdout","time":819.313314086,"data":"HDFC ERGO General Insurance Company Limited\n"}
+,{"stream_name":"stdout","time":819.313319097,"data":"\n"}
+,{"stream_name":"stdout","time":819.313336291,"data":"Policy Wording\n"}
+,{"stream_name":"stdout","time":819.313353057,"data":"Arogya Sanjeevani Policy, HDFC ERGO\n"}
+,{"stream_name":"stdout","time":819.31337252,"data":"\n"}
+,{"stream_name":"stdout","time":819.313376135,"data":"Associated Medical Expenses means Consultation fees, charges on Operation theatre, surgical appliances \u0026 nursing, and expenses on Anesthesia, blood, oxygen incurred during Hospitalization of the Insured Person\n"}
+,{"stream_name":"stdout","time":819.313382623,"data":"\n"}
+,{"stream_name":"stdout","time":819.313385965,"data":"1.2. AYUSH Treatment\n"}
+,{"stream_name":"stdout","time":819.313389706,"data":"The Company shall indemnify medical expenses incurred only for inpatient care treatment under Ayurveda, Yoga and Naturopathy, Unani, Siddha and Homeopathy systems of medicines during each Policy Year up to the limit of sum insured as specified in the policy schedule in any AYUSH Hospital.\n"}
+,{"stream_name":"stdout","time":819.313393711,"data":"\n"}
+,{"stream_name":"stdout","time":819.313396817,"data":"1.3. Cataract Treatment\n"}
+,{"stream_name":"stdout","time":819.313400151,"data":"The Company shall indemnify medical expenses incurred for treatment of Cataract, subject to a limit of 25% of Sum Insured or Rs.40,000/-, whichever is lower, per each eye in one policy year.\n"}
+,{"stream_name":"stdout","time":819.313403863,"data":"\n"}
+,{"stream_name":"stdout","time":819.313407008,"data":"1.4. Pre Hospitalization\n"}
+,{"stream_name":"stdout","time":819.313414894,"data":"The company shall indemnify pre-hospitalization medical expenses incurred, related to an admissible hospitalization requiring inpatient care, for a fixed period of 30 days prior to the date of admissible hospitalization covered under the policy.\n"}
+,{"stream_name":"stdout","time":819.313417684,"data":"\n"}
+,{"stream_name":"stdout","time":819.31341975,"data":"1.5. Post Hospitalisation\n"}
+,{"stream_name":"stdout","time":819.313422061,"data":"The company shall indemnify post hospitalization medical expenses incurred, related to an admissible hospitalization requiring inpatient care, for a fixed period of 60 days from the date of discharge from the hospital, following an admissible hospitalization covered under the policy.\n"}
+,{"stream_name":"stdout","time":819.313424618,"data":"\n"}
+,{"stream_name":"stdout","time":819.313426766,"data":"1.6. The following procedures will be covered (wherever medically indicated) either as in patient or as part of day care treatment in a hospital up to 50% of Sum Insured, specified in the policy schedule, during the policy period:\n"}
+,{"stream_name":"stdout","time":819.313429234,"data":"\n"}
+,{"stream_name":"stdout","time":819.313432245,"data":"A. Uterine Artery Embolization and HIFU (High intensity focused ultrasound)\n"}
+,{"stream_name":"stdout","time":819.313445729,"data":"B. Balloon Sinuplasty\n"}
+,{"stream_name":"stdout","time":819.313449778,"data":"C. Deep Brain stimulation\n"}
+,{"stream_name":"stdout","time":819.313453543,"data":"D. Oral chemotherapy\n"}
+,{"stream_name":"stdout","time":819.313457016,"data":"E. Immunotherapy- Monoclonal Antibody to be given as injection\n"}
+,{"stream_name":"stdout","time":819.31346259,"data":"F. Intra vitreal injections\n"}
+,{"stream_name":"stdout","time":819.313465899,"data":"G. Robotic surgeries\n"}
+,{"stream_name":"stdout","time":819.313469293,"data":"H. Stereotactic radio surgeries\n"}
+,{"stream_name":"stdout","time":819.313473134,"data":"I. Bronchical Thermoplasty\n"}
+,{"stream_name":"stdout","time":819.313476246,"data":"J. Vaporisation of the prostate (Green laser treatment or holmium laser treatment)\n"}
+,{"stream_name":"stdout","time":819.313479841,"data":"K. IONM - (Intra Operative Neuro Monitoring)\n"}
+,{"stream_name":"stdout","time":819.313488363,"data":"L. Stem cell therapy: Hematopoietic stem cells for bone marrow transplant for haematological conditions to be covered.\n"}
+,{"stream_name":"stdout","time":819.313491786,"data":"\n"}
+,{"stream_name":"stdout","time":819.313494934,"data":"1.7. The expenses that are not covered in this policy are placed under List-I of Annexure A. The list of expenses that are to be subsumed into room charges, or procedure charges or costs of treatment are placed under List-II, List-III and List-IV of Annexure-A respectivel\n"}
+,{"stream_name":"stdout","time":819.31349882,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":819.313502222,"data":"hdfc_arogya_sanjeevani_pw#p9 clean markdown | 814 tokens, 51.66s/read in batch 2, limit hit: False\n"}
+,{"stream_name":"stdout","time":819.313505725,"data":"```markdown\n"}
+,{"stream_name":"stdout","time":819.313509346,"data":"HDFC ERGO General Insurance Company Limited\n"}
+,{"stream_name":"stdout","time":819.313513062,"data":"\n"}
+,{"stream_name":"stdout","time":819.313516327,"data":"Policy Wording\n"}
+,{"stream_name":"stdout","time":819.313519474,"data":"Arogya Sanjeevani Policy, HDFC ERGO\n"}
+,{"stream_name":"stdout","time":819.313522961,"data":"\n"}
+,{"stream_name":"stdout","time":819.313526283,"data":"b. In case where the Policy is on individual basis as specified in the Policy Schedule, the CB shall be added and available individually to the Insured Person.\n"}
+,{"stream_name":"stdout","time":819.313530211,"data":"c. In case where the Policy is on floater basis, the CB shall be added and available to the family on floater basis.\n"}
+,{"stream_name":"stdout","time":819.313533904,"data":"d. CB shall be available only if the Policy is renewed/ premium paid within the Grace Period.\n"}
+,{"stream_name":"stdout","time":819.313538319,"data":"e. If the Insured Persons in the expiring policy are covered on an individual basis as specified in the Policy Schedule and there is an accumulated CB for such Insured Persons under the expiring policy, and such expiring policy has been Renewed on a floater policy basis as specified in the Policy Schedule then the CB to be carried forward for credit in such Renewed Policy shall be the lowest one that is applicable among all the Insured Persons.\n"}
+,{"stream_name":"stdout","time":819.313544652,"data":"f. In case of floater policies where the Insured Persons Renew their expiring policy by splitting the Sum Insured in to two or more floater policies/individual policies or in cases where the Policy is split due to the child attaining the Age of 25 years, the CB of the expiring policy shall be apportioned to such Renewed Policies in the proportion of the Sum Insured of each Renewed Policy\n"}
+,{"stream_name":"stdout","time":819.313549226,"data":"g. If the Sum Insured has been reduced at the time of Renewal, the applicable CB shall be reduced in the same proportion to the Sum Insured in current Policy.\n"}
+,{"stream_name":"stdout","time":819.313553171,"data":"h. If the Sum Insured under the Policy has been increased at the time of Renewal, the CB shall be calculated on the Sum Insured of the last completed Policy Year.\n"}
+,{"stream_name":"stdout","time":819.313557332,"data":"i. If the Policy Period is of two/three years, any CB that has accrued for the first/second Policy Year shall be credited post completion of each Policy Year.\n"}
+,{"stream_name":"stdout","time":819.313561151,"data":"j. New Insured Person added to the Policy during subsequent Renewals will be eligible for CB as per their Renewal terms.\n"}
+,{"stream_name":"stdout","time":819.313564847,"data":"k. CB shall be available only if the Cover is specified to be applicable in the Policy Schedule.\n"}
+,{"stream_name":"stdout","time":819.313568411,"data":"\n"}
+,{"stream_name":"stdout","time":819.313575597,"data":"## SECTION C. EXCLUSION \u0026 WAITING PERIOD\n"}
+,{"stream_name":"stdout","time":819.313579149,"data":"\n"}
+,{"stream_name":"stdout","time":819.313582516,"data":"### 1. Standard Waiting Period\n"}
+,{"stream_name":"stdout","time":819.313586154,"data":"The Company shall not be liable to make any payment under the policy in connection with or in respect of following expenses till the expiry of waiting period mentioned below:\n"}
+,{"stream_name":"stdout","time":819.313590159,"data":"\n"}
+,{"stream_name":"stdout","time":819.31359328,"data":"#### 1.1. Pre-Existing Diseases (Code- Excl01)\n"}
+,{"stream_name":"stdout","time":819.313596657,"data":"a) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36months of continuous coverage after the date o\n"}
+,{"stream_name":"stdout","time":853.308018201,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":853.308159727,"data":"care_supreme_pw#p20 clean markdown | 415 tokens, 33.88s/read in batch 1, limit hit: False\n"}
+,{"stream_name":"stdout","time":853.308169112,"data":"```markdown\n"}
+,{"stream_name":"stdout","time":853.308178432,"data":"Organ Donor.\n"}
+,{"stream_name":"stdout","time":853.308182232,"data":"\n"}
+,{"stream_name":"stdout","time":853.308185754,"data":"(iii) The Company will not be liable to pay the Medical Expenses incurred by the Insured Person towards benefit 'Pre-Hospitalization Medical Expenses and Post Hospitalization Medical Expenses' or any other Medical Expenses in respect of the donor consequent to the harvesting.\n"}
+,{"stream_name":"stdout","time":853.308190212,"data":"\n"}
+,{"stream_name":"stdout","time":853.308193688,"data":"(ix) Conditions applicable for Benefit 'Hospitalization Expenses'\n"}
+,{"stream_name":"stdout","time":853.308197265,"data":"\n"}
+,{"stream_name":"stdout","time":853.308200619,"data":"Room, boarding and nursing expenses as charged by the Hospital where the Insured Person availed medical treatment (Room Rent / Room Category):\n"}
+,{"stream_name":"stdout","time":853.308205114,"data":"\n"}
+,{"stream_name":"stdout","time":853.308225362,"data":"i. The eligible Room Rent or Room Category applicable for the Insured Person under the Policy is 'No limit', which means that there is no separate restriction on Room Charges incurred towards stay during Hospitalization\n"}
+,{"stream_name":"stdout","time":853.30823159,"data":"\n"}
+,{"stream_name":"stdout","time":853.308237324,"data":"ii. Intensive Care Unit Charges (ICU Charges): The eligible ICU Charges applicable for the Insured Person under the Policy is 'No limit', which means that there is no separate restriction on ICU Charges incurred towards stay in ICU during Hospitalization.\n"}
+,{"stream_name":"stdout","time":853.308243856,"data":"\n"}
+,{"stream_name":"stdout","time":853.308250212,"data":"### 3.1.2 Benefit : Road Ambulance Cover\n"}
+,{"stream_name":"stdout","time":853.308254951,"data":"\n"}
+,{"stream_name":"stdout","time":853.308259792,"data":"The Company will indemnify the Insured Person, through Cashless or Reimbursement Facility, up to the Sum Insured, provided that the Medical Expenses so incurred are related to the Illness or Injury for which the Company has accepted the Insured Person's Claim under Benefit 'Hospitalization Expenses' and subject to conditions as specified below:\n"}
+,{"stream_name":"stdout","time":853.308266376,"data":"\n"}
+,{"stream_name":"stdout","time":853.308270544,"data":"(i) Such road ambulance transportation is offered by a Hospital or by an Ambulance service provider for the Insured Person's necessary transportation; and\n"}
+,{"stream_name":"stdout","time":853.308304767,"data":"\n"}
+,{"stream_name":"stdout","time":853.308309673,"data":"(ii) Such Transportation is from the place of occurrence of Medical Emergency of the Insured Person, to the nearest Hospital; and/or\n"}
+,{"stream_name":"stdout","time":853.308314608,"data":"\n"}
+,{"stream_name":"stdout","time":853.308320526,"data":"(iii) Such Transportation is from one Hospital to another Hospital for the purpose of providing advanced/better equipped medical support/aid to the Insured Person which is medically necessary subject to treating Medical Practitioner certification.\n"}
+,{"stream_name":"stdout","time":853.308325373,"data":"\n"}
+,{"stream_name":"stdout","time":853.30832969,"data":"### 3.1.3 Benefit: Cumulative Bonus\n"}
+,{"stream_name":"stdout","time":853.308334013,"data":"\n"}
+,{"stream_name":"stdout","time":853.30833803,"data":"At the end of each Policy Year, the Company will enhance the Sum\n"}
+,{"stream_name":"stdout","time":853.308342546,"data":"\n"}
+,{"stream_name":"stdout","time":853.308346765,"data":"Care Supreme- UIN:CHIHLIP27061V032627\n"}
+,{"stream_name":"stdout","time":853.308350371,"data":"19\n"}
+,{"stream_name":"stdout","time":853.308354193,"data":"```\n"}
+,{"stream_name":"stdout","time":900.793946678,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":900.793989492,"data":"tata_medicare_pw#p10 clean markdown | 528 tokens, 47.248s/read in batch 1, limit hit: False\n"}
+,{"stream_name":"stdout","time":900.793995053,"data":"```markdown\n"}
+,{"stream_name":"stdout","time":900.793998244,"data":"TATA AIG\n"}
+,{"stream_name":"stdout","time":900.794001406,"data":"MediCare\n"}
+,{"stream_name":"stdout","time":900.794004251,"data":"\n"}
+,{"stream_name":"stdout","time":900.794007168,"data":"TATA\n"}
+,{"stream_name":"stdout","time":900.79401001,"data":"AIG\n"}
+,{"stream_name":"stdout","time":900.794012866,"data":"INSURANCE\n"}
+,{"stream_name":"stdout","time":900.794018151,"data":"WITH YOU ALWAYS\n"}
+,{"stream_name":"stdout","time":900.794021098,"data":"\n"}
+,{"stream_name":"stdout","time":900.794023948,"data":"**41. Unproven/Experimental treatment**\n"}
+,{"stream_name":"stdout","time":900.794026952,"data":"Unproven/Experimental treatment means the treatment including drug experimental therapy which is not based on established medical practice in India, is treatment experimental or unproven.\n"}
+,{"stream_name":"stdout","time":900.79403045,"data":"\n"}
+,{"stream_name":"stdout","time":900.794033271,"data":"ii. **Specific Definitions (Definitions other than as mentioned under Section 1 (i) above)**\n"}
+,{"stream_name":"stdout","time":900.794036355,"data":"\n"}
+,{"stream_name":"stdout","time":900.794039164,"data":"**42. Age**\n"}
+,{"stream_name":"stdout","time":900.79404226,"data":"Means the completed age of the Insured Person on his / her most recent birthday as per the English calendar, regardless of the actual time of birth.\n"}
+,{"stream_name":"stdout","time":900.7940453,"data":"\n"}
+,{"stream_name":"stdout","time":900.79404805,"data":"**43. Modern Treatment Methods and Advancement in Technologies**\n"}
+,{"stream_name":"stdout","time":900.794050996,"data":"The following Procedures shall be considered for Modern Treatment Methods and Advancement in Technologies:\n"}
+,{"stream_name":"stdout","time":900.794054016,"data":"\n"}
+,{"stream_name":"stdout","time":900.794056765,"data":"A. Uterine Artery Embolization and HIFU\n"}
+,{"stream_name":"stdout","time":900.794059626,"data":"B. Balloon Sinuplasty\n"}
+,{"stream_name":"stdout","time":900.794062471,"data":"C. Deep Brain stimulation\n"}
+,{"stream_name":"stdout","time":900.794073119,"data":"D. Oral chemotherapy\n"}
+,{"stream_name":"stdout","time":900.794075528,"data":"E. Immunotherapy-Monoclonal Antibody to be given as injection\n"}
+,{"stream_name":"stdout","time":900.794077766,"data":"F. Intra vitreal injections\n"}
+,{"stream_name":"stdout","time":900.79407996,"data":"G. Robotic surgeries\n"}
+,{"stream_name":"stdout","time":900.794082114,"data":"H. Stereotactic radiosurgeries\n"}
+,{"stream_name":"stdout","time":900.794084337,"data":"I. Bronchial Thermoplasty\n"}
+,{"stream_name":"stdout","time":900.794086575,"data":"J. Vaporisation of the prostate (Green laser treatment or holmium laser treatment)\n"}
+,{"stream_name":"stdout","time":900.794089025,"data":"K. IONM - (Intra Operative Neuro Monitoring)\n"}
+,{"stream_name":"stdout","time":900.79409226,"data":"L. Stem cell therapy: Hematopoietic stem cells for bone marrow transplant for haematological conditions to be covered.\n"}
+,{"stream_name":"stdout","time":900.794095861,"data":"\n"}
+,{"stream_name":"stdout","time":900.794098742,"data":"**44. Policy**\n"}
+,{"stream_name":"stdout","time":900.794101995,"data":"Policy means the contract of insurance including but not limited to Policy Schedule, Endorsements, Policy Wordings and Riders\n"}
+,{"stream_name":"stdout","time":900.794104484,"data":"\n"}
+,{"stream_name":"stdout","time":900.794106548,"data":"**45. Policy Period**\n"}
+,{"stream_name":"stdout","time":900.794108838,"data":"Policy Period means the time during which this Policy is in effect. Such period commences from Commencement Date and ends on the Expiry Date and specifically appears in the Policy Schedule.\n"}
+,{"stream_name":"stdout","time":900.79411135,"data":"\n"}
+,{"stream_name":"stdout","time":900.794113402,"data":"**46. Policy Schedule**\n"}
+,{"stream_name":"stdout","time":900.794115568,"data":"Policy Schedule means the Policy Schedule attached to and forming part of Policy.\n"}
+,{"stream_name":"stdout","time":900.794117865,"data":"\n"}
+,{"stream_name":"stdout","time":900.794119986,"data":"TATA AIG General Insurance Company Limited\n"}
+,{"stream_name":"stdout","time":900.794123266,"data":"Registered office: Peninsula Business Park, Tower A, 15th Floor, G.K Marg, Lower Parel, Mumbai - 400013, Maharashtra, India 24*7 Customer Support No. 022 6489 8282/1800 267 1955 (For Senior Citizens) • Email: customersupport@tataaig.com • Website: www.tataaig.com IRDA of India\n"}
+,{"stream_name":"stdout","time":900.794126574,"data":"Registration No.: 108 • CIN: U85110MH2000PLC128425 • TATA AIG MediCare UIN: TATHLIP26053V042526\n"}
+,{"stream_name":"stdout","time":900.794128932,"data":"Page 10 of 49\n"}
+,{"stream_name":"stdout","time":900.794131092,"data":"```\n"}
+,{"stream_name":"stdout","time":900.798928054,"data":"[  384.8s] markdown/photo: 4 to read in 3 size groups\n"}
+,{"stream_name":"stdout","time":998.548690486,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":998.548758949,"data":"hdfc_arogya_sanjeevani_pw#p8 photo markdown | 760 tokens, 48.683s/read in batch 2, limit hit: False\n"}
+,{"stream_name":"stdout","time":998.548767711,"data":"```markdown\n"}
+,{"stream_name":"stdout","time":998.548772863,"data":"HDFC ERGO General Insurance Company Limited\n"}
+,{"stream_name":"stdout","time":998.548777791,"data":"\n"}
+,{"stream_name":"stdout","time":998.548781852,"data":"Policy Wording\n"}
+,{"stream_name":"stdout","time":998.548786581,"data":"Arogya Sanjeevani Policy, HDFC ERGO\n"}
+,{"stream_name":"stdout","time":998.548790517,"data":"\n"}
+,{"stream_name":"stdout","time":998.548794279,"data":"Associated Medical Expenses means Consultation fees, charges on Operation theatre, surgical appliances \u0026 nursing, and expenses on Anesthesia, blood, oxygen incurred during Hospitalization of the Insured Person\n"}
+,{"stream_name":"stdout","time":998.548809341,"data":"\n"}
+,{"stream_name":"stdout","time":998.548812677,"data":"1.2. AYUSH Treatment\n"}
+,{"stream_name":"stdout","time":998.548818763,"data":"The Company shall indemnify medical expenses incurred only for inpatient care treatment under Ayurveda, Yoga and Naturopathy, Unani, Siddha and Homeopathy systems of medicines during each Policy Year up to the limit of sum insured as specified in the policy schedule in any AYUSH Hospital.\n"}
+,{"stream_name":"stdout","time":998.548822831,"data":"\n"}
+,{"stream_name":"stdout","time":998.548825714,"data":"1.3. Cataract Treatment\n"}
+,{"stream_name":"stdout","time":998.548829396,"data":"The Company shall indemnify medical expenses incurred for treatment of Cataract, subject to a limit of 25% of Sum Insured or Rs.40,000/-, whichever is lower, per each eye in one policy year.\n"}
+,{"stream_name":"stdout","time":998.54883326,"data":"\n"}
+,{"stream_name":"stdout","time":998.548836424,"data":"1.4. Pre Hospitalization\n"}
+,{"stream_name":"stdout","time":998.548839755,"data":"The company shall indemnify pre-hospitalization medical expenses incurred, related to an admissible hospitalization requiring inpatient care, for a fixed period of 30 days prior to the date of admissible hospitalization covered under the policy.\n"}
+,{"stream_name":"stdout","time":998.548843334,"data":"\n"}
+,{"stream_name":"stdout","time":998.548846578,"data":"1.5. Post Hospitalisation\n"}
+,{"stream_name":"stdout","time":998.548850389,"data":"The company shall indemnify post hospitalization medical expenses incurred, related to an admissible hospitalization requiring inpatient care, for a fixed period of 60 days from the date of discharge from the hospital, following an admissible hospitalization covered under the policy.\n"}
+,{"stream_name":"stdout","time":998.548854466,"data":"\n"}
+,{"stream_name":"stdout","time":998.548858194,"data":"1.6. The following procedures will be covered (wherever medically indicated) either as in patient or as part of day care treatment in a hospital up to 50% of Sum Insured, specified in the policy schedule, during the policy period:\n"}
+,{"stream_name":"stdout","time":998.548861795,"data":"A. Uterine Artery Embolization and HIFU (High intensity focused ultrasound)\n"}
+,{"stream_name":"stdout","time":998.548865564,"data":"B. Balloon Sinuplasty\n"}
+,{"stream_name":"stdout","time":998.548869144,"data":"C. Deep Brain stimulation\n"}
+,{"stream_name":"stdout","time":998.548872956,"data":"D. Oral chemotherapy\n"}
+,{"stream_name":"stdout","time":998.548876353,"data":"E. Immunotherapy- Monoclonal Antibody to be given as injection\n"}
+,{"stream_name":"stdout","time":998.548881659,"data":"F. Intra vitreal injections\n"}
+,{"stream_name":"stdout","time":998.548884923,"data":"G. Robotic surgeries\n"}
+,{"stream_name":"stdout","time":998.548888508,"data":"H. Stereotactic radio surgeries\n"}
+,{"stream_name":"stdout","time":998.548891736,"data":"I. Bronchial Thermoplasty\n"}
+,{"stream_name":"stdout","time":998.548894949,"data":"J. Vaporisation of the prostrate (Green laser treatment or holmium laser treatment)\n"}
+,{"stream_name":"stdout","time":998.548898453,"data":"K. IONM - (Intra Operative Neuro Monitoring)\n"}
+,{"stream_name":"stdout","time":998.548907669,"data":"L. Stem cell therapy: Hematopoietic stem cells for bone marrow transplant for haematological conditions to be covered.\n"}
+,{"stream_name":"stdout","time":998.548910231,"data":"\n"}
+,{"stream_name":"stdout","time":998.548912393,"data":"1.7. The expenses that are not covered in this policy are placed under List-I of Annexure A. The list of expenses that are to be subsumed into room charges, or procedure charges or costs of treatment are placed under List-II, List-III and List-IV of Annexure-A respectively\n"}
+,{"stream_name":"stdout","time":998.548918623,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":998.54892103,"data":"hdfc_arogya_sanjeevani_pw#p9 photo markdown | 812 tokens, 48.683s/read in batch 2, limit hit: False\n"}
+,{"stream_name":"stdout","time":998.548923409,"data":"```markdown\n"}
+,{"stream_name":"stdout","time":998.548925553,"data":"HDFC ERGO General Insurance Company Limited\n"}
+,{"stream_name":"stdout","time":998.5489277409999,"data":"\n"}
+,{"stream_name":"stdout","time":998.548929808,"data":"Policy Wording\n"}
+,{"stream_name":"stdout","time":998.548932044,"data":"Arogya Sanjeevani Policy, HDFC ERGO\n"}
+,{"stream_name":"stdout","time":998.548934232,"data":"\n"}
+,{"stream_name":"stdout","time":998.548949328,"data":"b. In case where the Policy is on individual basis as specified in the Policy Schedule, the CB shall be added and available individually to the Insured Person.\n"}
+,{"stream_name":"stdout","time":998.548953638,"data":"c. In case where the Policy is on floater basis, the CB shall be added and available to the family on floater basis.\n"}
+,{"stream_name":"stdout","time":998.548957665,"data":"d. CB shall be available only if the Policy is renewed/ premium paid within the Grace Period.\n"}
+,{"stream_name":"stdout","time":998.548961108,"data":"e. If the Insured Persons in the expiring policy are covered on an individual basis as specified in the Policy Schedule and there is an accumulated CB for such Insured Persons under the expiring policy, and such expiring policy has been Renewed on a floater policy basis as specified in the Policy Schedule then the CB to be carried forward for credit in such Renewed Policy shall be the lowest one that is applicable among all the Insured Persons.\n"}
+,{"stream_name":"stdout","time":998.548967688,"data":"f. In case of floater policies where the Insured Persons Renew their expiring policy by splitting the Sum Insured in to two or more floater policies/individual policies or in cases where the Policy is split due to the child attaining the Age of 25 years, the CB of the expiring policy shall be apportioned to such Renewed Policies in the proportion of the Sum Insured of each Renewed Policy\n"}
+,{"stream_name":"stdout","time":998.548972293,"data":"g. If the Sum Insured has been reduced at the time of Renewal, the applicable CB shall be reduced in the same proportion to the Sum Insured in current Policy.\n"}
+,{"stream_name":"stdout","time":998.548976036,"data":"h. If the Sum Insured under the Policy has been increased at the time of Renewal, the CB shall be calculated on the Sum Insured of the last completed Policy Year.\n"}
+,{"stream_name":"stdout","time":998.548979766,"data":"i. If the Policy Period is of two/three years, any CB that has accrued for the first/second Policy Year shall be credited post completion of each Policy Year.\n"}
+,{"stream_name":"stdout","time":998.548983623,"data":"j. New Insured Person added to the Policy during subsequent Renewals will be eligible for CB as per their Renewal terms.\n"}
+,{"stream_name":"stdout","time":998.54898708,"data":"k. CB shall be available only if the Cover is specified to be applicable in the Policy Schedule.\n"}
+,{"stream_name":"stdout","time":998.548990515,"data":"\n"}
+,{"stream_name":"stdout","time":998.548993614,"data":"## SECTION C. EXCLUSION \u0026 WAITING PERIOD\n"}
+,{"stream_name":"stdout","time":998.54899748,"data":"\n"}
+,{"stream_name":"stdout","time":998.549000513,"data":"### 1. Standard Waiting Period\n"}
+,{"stream_name":"stdout","time":998.549003831,"data":"The Company shall not be liable to make any payment under the policy in connection with or in respect of following expenses till the expiry of waiting period mentioned below:\n"}
+,{"stream_name":"stdout","time":998.549011299,"data":"\n"}
+,{"stream_name":"stdout","time":998.549014732,"data":"#### 1.1. Pre-Existing Diseases (Code- Excl01)\n"}
+,{"stream_name":"stdout","time":998.549023674,"data":"a) Expenses related to the treatment of a pre-existing Disease (PED) and its direct complications shall be excluded until the expiry of 36months of continuous coverage after the date o\n"}
+,{"stream_name":"stdout","time":1034.911794716,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":1034.911852847,"data":"care_supreme_pw#p20 photo markdown | 416 tokens, 36.192s/read in batch 1, limit hit: False\n"}
+,{"stream_name":"stdout","time":1034.91187414,"data":"```markdown\n"}
+,{"stream_name":"stdout","time":1034.911880017,"data":"Organ Donor.\n"}
+,{"stream_name":"stdout","time":1034.911885499,"data":"\n"}
+,{"stream_name":"stdout","time":1034.911891662,"data":"(iii) The Company will not be liable to pay the Medical Expenses incurred by the Insured Person towards benefit 'Pre-Hospitalization Medical Expenses and Post Hospitalization Medical Expenses' or any other Medical Expenses in respect of the donor consequent to the harvesting.\n"}
+,{"stream_name":"stdout","time":1034.911899008,"data":"\n"}
+,{"stream_name":"stdout","time":1034.911904049,"data":"(ix) Conditions applicable for Benefit 'Hospitalization Expenses'\n"}
+,{"stream_name":"stdout","time":1034.911909531,"data":"\n"}
+,{"stream_name":"stdout","time":1034.911914757,"data":"Room, boarding and nursing expenses as charged by the Hospital where the Insured Person availed medical treatment (Room Rent / Room Category):\n"}
+,{"stream_name":"stdout","time":1034.911921402,"data":"\n"}
+,{"stream_name":"stdout","time":1034.911926812,"data":"i. The eligible Room Rent or Room Category applicable for the Insured Person under the Policy is 'No limit', which means that there is no separate restriction on Room Charges incurred towards stay during Hospitalization\n"}
+,{"stream_name":"stdout","time":1034.911949725,"data":"\n"}
+,{"stream_name":"stdout","time":1034.911954482,"data":"ii. Intensive Care Unit Charges (ICU Charges): The eligible ICU Charges applicable for the Insured Person under the Policy is 'No limit', which means that there is no separate restriction on ICU Charges incurred towards stay in ICU during Hospitalization.\n"}
+,{"stream_name":"stdout","time":1034.911960383,"data":"\n"}
+,{"stream_name":"stdout","time":1034.911965709,"data":"### 3.1.2 Benefit : Road Ambulance Cover\n"}
+,{"stream_name":"stdout","time":1034.911971041,"data":"\n"}
+,{"stream_name":"stdout","time":1034.911976421,"data":"The Company will indemnify the Insured Person, through Cashless or Reimbursement Facility, up to the Sum Insured, provided that the Medical Expenses so incurred are related to the Illness or Injury for which the Company has accepted the Insured Person's Claim under Benefit 'Hospitalization Expenses' and subject to conditions as specified below:\n"}
+,{"stream_name":"stdout","time":1034.911983529,"data":"\n"}
+,{"stream_name":"stdout","time":1034.911988647,"data":"(i) Such road ambulance transportation is offered by a Hospital or by an Ambulance service provider for the Insured Person's necessary transportation; and\n"}
+,{"stream_name":"stdout","time":1034.911994464,"data":"\n"}
+,{"stream_name":"stdout","time":1034.911999872,"data":"(ii) Such Transportation is from the place of occurrence of Medical Emergency of the Insured Person, to the nearest Hospital; and/or\n"}
+,{"stream_name":"stdout","time":1034.912005907,"data":"\n"}
+,{"stream_name":"stdout","time":1034.912013855,"data":"(iii) Such Transportation is from one Hospital to another Hospital for the purpose of providing advanced/better equipped medical support/aid to the Insured Person which is medically necessary subject to treating Medical Practitioner certification.\n"}
+,{"stream_name":"stdout","time":1034.912030382,"data":"\n"}
+,{"stream_name":"stdout","time":1034.912035325,"data":"### 3.1.3 Benefit: Cumulative Bonus\n"}
+,{"stream_name":"stdout","time":1034.912039589,"data":"\n"}
+,{"stream_name":"stdout","time":1034.912043821,"data":"At the end of each Policy Year, the Company will enhance the Sum\n"}
+,{"stream_name":"stdout","time":1034.912048377,"data":"\n"}
+,{"stream_name":"stdout","time":1034.912052477,"data":"Case Supreme - UIN: CIIHLIP27061VU32627\n"}
+,{"stream_name":"stdout","time":1034.912056687,"data":"19\n"}
+,{"stream_name":"stdout","time":1034.912061152,"data":"```\n"}
+,{"stream_name":"stdout","time":1079.785458038,"data":"---------------------------------------------------------------------- \n"}
+,{"stream_name":"stdout","time":1079.785497756,"data":"tata_medicare_pw#p10 photo markdown | 521 tokens, 44.697s/read in batch 1, limit hit: False\n"}
+,{"stream_name":"stdout","time":1079.78550422,"data":"```markdown\n"}
+,{"stream_name":"stdout","time":1079.785509288,"data":"TATA AIG\n"}
+,{"stream_name":"stdout","time":1079.785514055,"data":"MediCare\n"}
+,{"stream_name":"stdout","time":1079.78551883,"data":"\n"}
+,{"stream_name":"stdout","time":1079.785523159,"data":"TATA\n"}
+,{"stream_name":"stdout","time":1079.785527127,"data":"AIG\n"}
+,{"stream_name":"stdout","time":1079.785531121,"data":"INSURANCE\n"}
+,{"stream_name":"stdout","time":1079.785535125,"data":"WITH YOU ALWAYS\n"}
+,{"stream_name":"stdout","time":1079.785539155,"data":"\n"}
+,{"stream_name":"stdout","time":1079.785543502,"data":"41. Unproven/Experimental treatment\n"}
+,{"stream_name":"stdout","time":1079.78554826,"data":"Unproven/Experimental treatment means the treatment including drug experimental therapy which is not based on established medical practice in India, is treatment experimental or unproven.\n"}
+,{"stream_name":"stdout","time":1079.785554728,"data":"\n"}
+,{"stream_name":"stdout","time":1079.78555889,"data":"ii. Specific Definitions (Definitions other than as mentioned under Section 1 (i) above)\n"}
+,{"stream_name":"stdout","time":1079.785564077,"data":"\n"}
+,{"stream_name":"stdout","time":1079.785568134,"data":"42. Age\n"}
+,{"stream_name":"stdout","time":1079.785572283,"data":"Means the completed age of the Insured Person on his / her most recent birthday as per the English calendar, regardless of the actual time of birth.\n"}
+,{"stream_name":"stdout","time":1079.785576706,"data":"\n"}
+,{"stream_name":"stdout","time":1079.785580614,"data":"43. Modern Treatment Methods and Advancement in Technologies\n"}
+,{"stream_name":"stdout","time":1079.785585372,"data":"The following Procedures shall be considered for Modern Treatment Methods and Advancement in Technologies:\n"}
+,{"stream_name":"stdout","time":1079.78559061,"data":"\n"}
+,{"stream_name":"stdout","time":1079.785594828,"data":"A. Uterine Artery Embolization and HIFU\n"}
+,{"stream_name":"stdout","time":1079.785599918,"data":"B. Balloon Sinuplasty\n"}
+,{"stream_name":"stdout","time":1079.785604015,"data":"C. Deep Brain stimulation\n"}
+,{"stream_name":"stdout","time":1079.785608056,"data":"D. Oral chemotherapy\n"}
+,{"stream_name":"stdout","time":1079.785612098,"data":"E. Immunotherapy-Monoclonal Antibody to be given as injection\n"}
+,{"stream_name":"stdout","time":1079.78561617,"data":"F. Intra vitreal injections\n"}
+,{"stream_name":"stdout","time":1079.78562016,"data":"G. Robotic surgeries\n"}
+,{"stream_name":"stdout","time":1079.785640047,"data":"H. Stereotactic radiosurgeries\n"}
+,{"stream_name":"stdout","time":1079.785642857,"data":"I. Bronchical Thermoplasty\n"}
+,{"stream_name":"stdout","time":1079.785645132,"data":"J. Vaporisation of the prostrate (Green laser treatment or holmium laser treatment)\n"}
+,{"stream_name":"stdout","time":1079.785647418,"data":"K. IONM - (Intra Operative Neuro Monitoring)\n"}
+,{"stream_name":"stdout","time":1079.785649697,"data":"L. Stem cell therapy: Hematopoietic stem cells for bone marrow transplant for haematological conditions to be covered.\n"}
+,{"stream_name":"stdout","time":1079.78565202,"data":"\n"}
+,{"stream_name":"stdout","time":1079.785654065,"data":"44. Policy\n"}
+,{"stream_name":"stdout","time":1079.785656222,"data":"Policy means the contract of insurance including but not limited to Policy Schedule, Endorsements, Policy Wordings and Riders\n"}
+,{"stream_name":"stdout","time":1079.785658597,"data":"\n"}
+,{"stream_name":"stdout","time":1079.785660664,"data":"45. Policy Period\n"}
+,{"stream_name":"stdout","time":1079.78566297,"data":"Policy Period means the time during which this Policy is in effect. Such period commences from Commencement Date and ends on the Expiry Date and specifically appears in the Policy Schedule.\n"}
+,{"stream_name":"stdout","time":1079.785681323,"data":"\n"}
+,{"stream_name":"stdout","time":1079.78568531,"data":"46. Policy Schedule\n"}
+,{"stream_name":"stdout","time":1079.785689253,"data":"Policy Schedule means the Policy Schedule attached to and forming part of Policy.\n"}
+,{"stream_name":"stdout","time":1079.785693119,"data":"\n"}
+,{"stream_name":"stdout","time":1079.785696775,"data":"TATA AIG General Insurance Company Limited\n"}
+,{"stream_name":"stdout","time":1079.785702645,"data":"Registered office: Peninsula Business Park, Tower A, 15th Floor, G.K Marg, Lower Parel, Mumbai - 400013, Maharashtra, India 24*7 Customer Support No. 022 6489 8282/1800 267 1955 (For Senior Citizens) • Email: customersupport@tataaig.com • Website: www.tataaig.com IRDA of India\n"}
+,{"stream_name":"stdout","time":1079.7857077,"data":"Registration No.: 108 • CIN: U85110MH2000PLC128425 • TATA AIG MediCare UIN: TATHLIP26053V042526\n"}
+,{"stream_name":"stdout","time":1079.785711292,"data":"Page 10 of 49\n"}
+,{"stream_name":"stdout","time":1079.78571449,"data":"```\n"}
+,{"stream_name":"stdout","time":1101.901612787,"data":"[  585.9s] batching check on hdfc_arogya_sanjeevani_pw#p8: identical=True; single 21.886s, batched 17.026s/read (batch 2)\n"}
+,{"stream_name":"stdout","time":1101.901829692,"data":"[  585.9s] summary {\"card/clean\": {\"reads\": 4, \"seconds_per_read\": 12.27, \"new_tokens_per_read\": 129.0}, \"card/photo\": {\"reads\": 4, \"seconds_per_read\": 10.92, \"new_tokens_per_read\": 125.8}, \"markdown/clean\": {\"reads\": 4, \"seconds_per_read\": 46.33, \"new_tokens_per_read\": 628.5}, \"markdown/photo\": {\"reads\": 4, \"seconds_per_read\": 44.75, \"new_tokens_per_read\": 627.2}}\n"}
+,{"stream_name":"stdout","time":1107.433071763,"data":"[boot   1105s] reader exit 0\n"}
+,{"stream_name":"stderr","time":1110.467581091,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1110.467627654,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1110.868388252,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1110.868410117,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1112.041589969,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1112.651058676,"data":"[NbConvertApp] Writing 312102 bytes to __results__.html\n"}
+]

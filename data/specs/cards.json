@@ -1,0 +1,16 @@
+{
+  "reads": [
+    {
+      "task": "card",
+      "conditions": [
+        "clean",
+        "photo"
+      ],
+      "pages": "all"
+    }
+  ],
+  "batch": {
+    "card": 4
+  },
+  "max_minutes": 200
+}

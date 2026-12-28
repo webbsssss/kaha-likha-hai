@@ -20,3 +20,8 @@ kaggle.json
 
 # gated model files (downloaded with your HF login)
 data/patram_small/
+
+# build artefacts and benchmark documents
+build/
+data/mmlb/pdfs/
+data/mmlb/pages/
